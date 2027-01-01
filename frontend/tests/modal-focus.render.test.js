@@ -88,6 +88,24 @@ describe('모달 초점', () => {
     expect(document.activeElement).toBe(opener)
   })
 
+  it.each([
+    ['창이 초점을 잃으면', () => window.dispatchEvent(new Event('blur'))],
+    ['새 키가 눌리면', (el) => el.dispatchEvent(new KeyboardEvent('keydown', { key: 'a', bubbles: true }))],
+  ])('닫은 뒤 keyup 을 못 받고 %s 나중의 Enter 가 초점을 옮기지 않는다', async (_, lose) => {
+    const input = document.createElement('input')
+    document.body.appendChild(input)
+    dialog.alert({ title: 'A', message: 'B' })
+    await settle()
+    button('확인').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+    button('확인').click()
+    await settle()
+    lose(input)
+    input.focus()
+    input.dispatchEvent(new KeyboardEvent('keyup', { key: 'Enter', bubbles: true }))
+    await settle()
+    expect(document.activeElement).toBe(input)
+  })
+
   it('Enter 로 닫으면 키를 뗄 때까지 입력칸에 초점을 돌리지 않는다', async () => {
     const input = document.createElement('input')
     let saves = 0

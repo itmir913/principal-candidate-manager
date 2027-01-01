@@ -5,7 +5,8 @@
  * - Tab 은 맨 위 모달 안에서만 돈다
  * - 닫히면 열기 전에 초점이 있던 곳으로 돌려놓는다. Enter·Esc 로 닫혔으면 그 키를 뗀 뒤에
  *   돌린다. 누른 채로 돌리면 그 keyup 이 입력칸에 떨어져 `@keyup.enter` 저장이 다시 실행되고
- *   `@keyup.esc` 취소가 입력값을 버린다
+ *   `@keyup.esc` 취소가 입력값을 버린다. 그 keyup 을 못 받은 것으로 보이면(창이 초점을 잃거나
+ *   새 키가 눌리면) 복귀를 버린다 — 남겨 두면 나중의 키 입력 때 초점을 빼앗는다
  *
  * Esc·Enter 는 건드리지 않는다.
  */
@@ -65,12 +66,20 @@ export const vModalFocus = {
     }
     const key = heldKey
     if (key !== 'Enter' && key !== 'Escape') return restore()
+    const cancel = () => {
+      document.removeEventListener('keyup', onKeyup, true)
+      document.removeEventListener('keydown', onNextKeydown, true)
+      window.removeEventListener('blur', cancel)
+    }
     const onKeyup = e => {
       if (e.key !== key) return
-      document.removeEventListener('keyup', onKeyup, true)
+      cancel()
       // capture 단계라 이 keyup 의 대상은 이미 정해졌다. 지금 옮겨도 입력칸에는 가지 않는다
       restore()
     }
+    const onNextKeydown = e => { if (!e.repeat) cancel() }
     document.addEventListener('keyup', onKeyup, true)
+    document.addEventListener('keydown', onNextKeydown, true)
+    window.addEventListener('blur', cancel)
   },
 }
