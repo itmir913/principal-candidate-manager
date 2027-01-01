@@ -8,6 +8,8 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { h, withDirectives } from 'vue'
+import { vModalFocus } from '../src/components/common/modalFocus.js'
 import { createPinia, setActivePinia } from 'pinia'
 import { settle } from './settle.js'
 import DialogHost from '../src/components/common/DialogHost.vue'
@@ -56,6 +58,35 @@ describe('모달 초점', () => {
     button('취소').click()
     await settle()
     expect(document.activeElement).toBe(opener)
+  })
+
+  it('Enter 로 닫으면 키를 뗄 때까지 입력칸에 초점을 돌리지 않는다', async () => {
+    const input = document.createElement('input')
+    let saves = 0
+    input.addEventListener('keyup', e => { if (e.key === 'Enter') saves++ })
+    document.body.appendChild(input)
+    input.focus()
+    dialog.alert({ title: 'A', message: 'B' })
+    await settle()
+    const key = (type) => document.activeElement.dispatchEvent(
+      new KeyboardEvent(type, { key: 'Enter', bubbles: true }))
+    // 브라우저의 순서: 단추 위 keydown 이 click 을 내고, 화면이 바뀐 뒤 keyup 이 온다
+    key('keydown')
+    button('확인').click()
+    await settle()
+    key('keyup')
+    expect(saves, '닫는 Enter 가 입력칸의 저장을 다시 불렀다').toBe(0)
+    await settle()
+    expect(document.activeElement).toBe(input)
+  })
+
+  it('열리면 data-autofocus 로 초점이 간다', async () => {
+    const w = mount({
+      render: () => withDirectives(
+        h('div', [h('button', '앞'), h('input', { 'data-autofocus': '' })]), [[vModalFocus]]),
+    }, { attachTo: document.body })
+    expect(document.activeElement).toBe(w.find('input').element)
+    w.unmount()
   })
 
   it('Tab 은 모달 안에서 돈다', async () => {

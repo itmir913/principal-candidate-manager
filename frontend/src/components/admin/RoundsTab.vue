@@ -243,7 +243,7 @@
                         <th class="text-base font-semibold text-left" style="padding: 13px 10px; color: var(--color-ink-soft);">구분</th>
                         <th class="text-base font-semibold text-left" style="padding: 13px 10px; color: var(--color-ink-soft);">모집단위</th>
                         <th class="text-base font-semibold text-left" style="padding: 13px 10px; color: var(--color-ink-soft);">지원 학과</th>
-                        <th class="text-base font-semibold text-left" style="right: 0; padding: 13px 10px; color: var(--color-ink-soft);">총점</th>
+                        <th class="text-base font-semibold text-left" style="padding: 13px 10px; color: var(--color-ink-soft);">총점</th>
                         <th class="text-base font-semibold text-center pin pin-edge" style="right: 100px; padding: 13px 10px; color: var(--color-ink-soft);">추천</th>
                         <th class="text-base font-semibold text-center pin" style="right: 0px; padding: 13px 6px; color: var(--color-ink-soft);">포기처리</th>
                       </tr>
@@ -300,7 +300,7 @@
                             @click="startDeptEdit(app)"
                           >{{ app.department_name || '—' }}</button>
                         </td>
-                        <td class="text-base text-left font-semibold" style="right: 0; padding: 12px 10px; color: var(--color-ink);">
+                        <td class="text-base text-left font-semibold" style="padding: 12px 10px; color: var(--color-ink);">
                           {{ appTotalScore(app) }}
                         </td>
                         <td class="text-base text-center pin pin-edge" style="right: 100px; padding: 12px 10px;">
@@ -650,7 +650,7 @@
         class="bg-surface flex flex-col"
         style="border-radius: 14px; box-shadow: var(--shadow-popover); width: 100%; max-width: 480px; margin: 0 16px; padding: 1.5rem 1.75rem;"
       >
-        <h2 class="text-lg font-semibold " style="margin: 0 0 8px; color: var(--color-caution-ink);">미선발 처리</h2>
+        <h2 class="text-lg font-semibold" style="margin: 0 0 8px; color: var(--color-caution-ink);">미선발 처리</h2>
         <p class="text-base mb-4" style="color: var(--color-ink-soft);">
           <span class="font-semibold" style="color: var(--color-ink);">{{ excludeTarget?.name }}</span> 학생을 이번 라운드에서 미선발 처리합니다.
         </p>
@@ -695,7 +695,7 @@
         class="bg-surface flex flex-col"
         style="border-radius: 14px; box-shadow: var(--shadow-popover); width: 100%; max-width: 680px; margin: 0 16px; padding: 1.5rem 1.75rem; max-height: 80vh;"
       >
-        <h2 class="text-lg font-semibold " style="margin: 0 0 8px; color: var(--color-danger-deep);">마감할 수 없습니다</h2>
+        <h2 class="text-lg font-semibold" style="margin: 0 0 8px; color: var(--color-danger-deep);">마감할 수 없습니다</h2>
         <p class="text-base mb-1" style="color: var(--color-ink-soft); line-height: 1.6;">
           아래 지원자는 추천도 미선발도 결정되지 않았습니다.<br>
           각 지원자를 추천 확정하거나 미선발 처리한 후 다시 마감하세요.
