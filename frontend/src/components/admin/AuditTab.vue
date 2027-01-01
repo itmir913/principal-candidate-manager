@@ -20,7 +20,7 @@
     <HelpBox class="mb-5" storage-key="audit" :title="HELP.title" :intro="HELP.intro" :items="HELP.items" />
 
     <!-- 필터 -->
-    <div class="flex flex-wrap items-center gap-2 mb-4">
+    <div class="panel rounded-xl mb-4 flex flex-wrap items-center gap-3 p-[14px_18px]">
       <select
         v-model.number="filterRound"
         class="text-base rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 border border-field-line py-2 pl-3 pr-8 text-slate-800 bg-surface"

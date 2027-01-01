@@ -135,3 +135,32 @@ tbody [data-role="danger"][data-weak] { --tint: #fde9e9; }
 /* 파일을 올리는 중인 가져오기 label. :disabled 가 없는 요소라 따로 표시한다 */
 [data-role][data-busy]:not([data-role="secondary"]),
 [data-role][data-busy]:not([data-role="secondary"]):hover { background: var(--color-control-busy); }
+
+/* 숨긴 파일 입력(sr-only)은 키보드로 닿는다. 초점은 겉 단추에 표시한다 */
+label:has(> input[type="file"]) { position: relative; }
+label:has(> input[type="file"]:focus-visible) { outline: 2px solid var(--color-brand-light); outline-offset: 2px; }
+
+/* 잘리면 안 되는 표는 가로 스크롤바를 보인다(style.css 의 숨김 규칙을 되돌린다) */
+.scroll-x-visible.scroll-x-visible { scrollbar-width: auto; }
+.scroll-x-visible.scroll-x-visible::-webkit-scrollbar { display: block; height: 10px; }
+.scroll-x-visible::-webkit-scrollbar-track { background: var(--color-line-soft); }
+.scroll-x-visible::-webkit-scrollbar-thumb { background: var(--color-field-line); border-radius: 999px; }
+
+/* 행동 열 고정. 표가 상자보다 넓을 때 이 열들은 오른쪽에 남는다. 상자가 좁으면
+   고정한 열이 학생 이름까지 덮으므로 걸지 않고 가로 스크롤만 둔다. 행 색은 --row-bg 를 잇는다. */
+.pin-box { container-type: inline-size; }
+@container (min-width: 560px) {
+    .pin-box .pin { position: sticky; z-index: 1; }
+    .pin-box th.pin { background-color: var(--color-surface-sunken); }
+    .pin-box td.pin.pin { background-color: var(--row-bg, var(--color-pin)); }
+    /* 고정 구역의 왼쪽 경계 — 이 선 아래로 다른 열이 지나간다 */
+    .pin-box .pin-edge::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 1px;
+        background: var(--color-line-strong);
+    }
+}

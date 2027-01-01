@@ -152,7 +152,7 @@
           <!-- overflow-x-auto 는 스크롤 컨테이너를 만들어 sticky 를 무력화한다.
                카드가 표(min-width 940px)를 담을 만큼 넓으면 가로 스크롤이 필요 없으므로 끈다.
                좁을 때는 가로 스크롤을 살리고, 그 대신 고정이 걸리지 않는다. -->
-          <div v-else class="overflow-x-auto @min-[980px]:overflow-x-visible">
+          <div v-else class="overflow-x-auto scroll-x-visible pin-box @min-[980px]:overflow-x-visible">
             <table style="border-collapse: collapse; table-layout: fixed; width: 100%; min-width: 940px;">
               <colgroup>
                 <col style="width: 160px;">
@@ -171,10 +171,11 @@
                     v-for="h in headers"
                     :key="h.label"
                     class="text-base font-semibold round-card-th"
-                    :class="h.align"
+                    :class="[h.align, h.pin]"
                     scope="col"
                     :style="{
                       padding: h.pad,
+                      right: h.right,
                       color: 'var(--color-ink-strong)', background: 'var(--color-surface-strong)',
                       boxShadow: 'inset 0 -1px 0 var(--color-line-strong)',
                     }"
@@ -255,12 +256,12 @@
                     <td class="text-base text-left font-semibold" style="padding: 12px 20px; color: var(--color-ink);">
                       {{ formatScore(r.total_score) }}
                     </td>
-                    <td class="text-center" style="padding: 12px 16px;">
+                    <td class="text-center pin pin-edge" style="right: 120px; padding: 12px 16px;">
                       <span v-if="r.abandoned" class="text-base font-semibold" style="color: var(--color-danger-ink);">포기됨</span>
                       <span v-else-if="r.recommended" class="text-base font-semibold" style="color: var(--color-success-ink);">추천 확정</span>
                       <span v-else class="text-base font-semibold" style="color: var(--color-danger-ink);">미선발</span>
                     </td>
-                    <td class="text-center" style="padding: 12px 16px;">
+                    <td class="text-center pin" style="right: 0; padding: 12px 16px;">
                       <button data-role="danger" data-weak
                         v-if="r.recommended && !r.abandoned"
                         class="text-base whitespace-nowrap"
@@ -356,8 +357,8 @@ const headers = computed(() => [
   { label: '지원 학과', align: 'text-left',   pad: '12px 16px' },
   { label: rankView.value === 'track' ? '모집단위 순위' : '대학 순위', align: 'text-center', pad: '12px 16px' },
   { label: '총점',     align: 'text-left',   pad: '12px 20px' },
-  { label: '상태',     align: 'text-center', pad: '12px 16px' },
-  { label: '비고',     align: 'text-center', pad: '12px 16px' },
+  { label: '상태',     align: 'text-center', pad: '12px 16px', pin: 'pin pin-edge', right: '120px' },
+  { label: '비고',     align: 'text-center', pad: '12px 16px', pin: 'pin', right: 0 },
 ])
 
 const hasFinalized = computed(() => rounds.value.some(r => r.status === 'FINALIZED'))

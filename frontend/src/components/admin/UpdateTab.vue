@@ -3,7 +3,7 @@
 
     <!-- 페이지 헤더 -->
     <div class="mb-5">
-      <p class="text-base mb-1" style="color: var(--color-ink-muted);">업데이트</p>
+      <p class="text-base mb-1" style="color: var(--color-ink-muted);">관리자</p>
       <h1 class="text-2xl font-semibold" style="color: var(--color-ink); margin: 0;">최신 버전 확인 및 데이터 백업·복원 안내</h1>
     </div>
 

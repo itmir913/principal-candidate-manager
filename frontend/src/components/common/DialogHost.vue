@@ -3,6 +3,7 @@
     <!-- 배경 클릭으로 닫히지 않음: backdrop에 클릭 핸들러를 달지 않는다 -->
     <div
       v-if="s.open"
+      v-modal-focus
       class="fixed inset-0 flex items-center justify-center"
       style="background: var(--color-scrim); z-index: 80;"
       role="dialog"
@@ -113,6 +114,7 @@
 </template>
 
 <script setup>
+import { vModalFocus } from './modalFocus.js'
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { AlertTriangle } from 'lucide-vue-next'
 import { dialogState as s, settleDialog } from './dialog.js'
@@ -128,6 +130,14 @@ watch(() => s.open, async (open) => {
   await nextTick()
   if (s.kind === 'alert') primaryBtn.value?.focus()
   else cancelBtn.value?.focus()
+})
+
+// danger 1단계 단추가 2단계 단추로 바뀌면 초점이 사라진다. 취소로 옮겨
+// Enter 한 번으로 최종 실행까지 가지 않게 한다.
+watch(() => s.step, async (step) => {
+  if (!s.open || step !== 2) return
+  await nextTick()
+  cancelBtn.value?.focus()
 })
 
 // ESC = 취소 (alert는 닫기). danger 2단계 상태에서도 즉시 취소.

@@ -36,10 +36,10 @@
             : (studentType === 'enrolled'
                 ? '재학생 가져오기'
                 : '졸업생 가져오기') }}
-          <input type="file" accept=".xlsx,.csv" class="hidden" :disabled="uploading" @change="onImport" />
+          <input type="file" accept=".xlsx,.csv" class="sr-only" :disabled="uploading" @change="onImport" />
         </label>
         <span style="color: var(--color-ink-ghost); user-select: none;">|</span>
-        <button data-role="primary"
+        <button data-role="primary" data-weak
             class="flex items-center gap-1.5 text-base font-medium rounded-lg disabled:opacity-40"
             style="padding: 9px 16px; cursor: pointer;"
             :disabled="showAddForm"
@@ -214,11 +214,11 @@
     <!-- 학생 목록 테이블 -->
     <div class="panel rounded-xl overflow-hidden">
       <div class="overflow-x-auto">
-        <table class="w-full" style="border-collapse: collapse; table-layout: fixed; min-width: 704px;">
+        <table class="w-full" style="border-collapse: collapse; table-layout: fixed; min-width: 724px;">
           <colgroup>
             <col style="width: 134px;">
             <col style="width: 122px;">
-            <col style="width: 68px;">
+            <col style="width: 88px;">
             <col style="width: 66px;">
             <col style="width: 54px;">
             <col style="width: 66px;">
@@ -247,7 +247,7 @@
               <td style="padding: 13px 16px;">
                 <span class="text-base font-medium"
                   :style="{ color: s.is_enrolled ? 'var(--color-brand)' : 'var(--color-ink-muted)' }">
-                  {{ s.is_enrolled ? '재학' : '졸업' }}
+                  {{ s.is_enrolled ? '재학생' : '졸업생' }}
                 </span>
               </td>
               <td class="text-base" style="padding: 13px 16px; color: var(--color-ink);">{{ s.grade ?? '-' }}</td>
@@ -320,7 +320,7 @@ const HELP = {
     '재학생은 학년·반·번호·이름, 졸업생은 학생코드·졸업연도·이름이 필요합니다.',
     '한두 명만 추가할 때는 "+ 추가" 버튼으로 직접 입력할 수 있습니다.',
     '학생 가져오기는 기존 명단을 지우지 않습니다. 같은 학생이 있으면 이름 등 정보만 업데이트되고, 없으면 새로 추가됩니다.',
-    '라운드가 마감된 동안에는 이미 결과가 있는 학생의 재학/졸업 구분을 바꿀 수 없습니다. 저장된 순위가 마감 시점의 구분을 기준으로 계산된 값이기 때문입니다. 바꾸려면 라운드를 다시 열고 명단을 반영한 뒤 다시 마감하세요(이름 수정과 신규 추가는 마감 중에도 가능합니다).',
+    '라운드가 마감된 동안에는 이미 결과가 있는 학생의 재학생/졸업생 구분을 바꿀 수 없습니다. 저장된 순위가 마감 시점의 구분을 기준으로 계산된 값이기 때문입니다. 바꾸려면 라운드를 다시 열고 명단을 반영한 뒤 다시 마감하세요(이름 수정과 신규 추가는 마감 중에도 가능합니다).',
   ],
 }
 

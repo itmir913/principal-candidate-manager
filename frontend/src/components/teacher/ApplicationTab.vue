@@ -253,7 +253,7 @@
                         <span
                           class="text-base flex-shrink-0"
                           style="padding: 2px 8px; border-radius: 6px; background: var(--color-line-soft); color: var(--color-ink-faint);"
-                        >{{ area.calc_type }}</span>
+                        >{{ calcTypeLabel(area.calc_type) }}</span>
                       </div>
                       <span
                         v-if="!area.editable"
@@ -441,6 +441,7 @@
 </template>
 
 <script setup>
+import { calcTypeLabel } from '../../data/calcTypeLabels.js'
 import { ref, computed, onMounted, onUnmounted, reactive, watch } from 'vue'
 import { onBeforeRouteLeave } from 'vue-router'
 import { registerUnsavedGuard } from './unsavedGuard.js'

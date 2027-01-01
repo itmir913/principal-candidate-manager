@@ -20,10 +20,10 @@
             style="padding: 9px 16px;"
         >
           {{ uploading ? '가져오는 중…' : '가져오기' }}
-          <input type="file" accept=".xlsx,.csv" class="hidden" :disabled="uploading" @change="onFileChange" />
+          <input type="file" accept=".xlsx,.csv" class="sr-only" :disabled="uploading" @change="onFileChange" />
         </label>
         <span style="color: var(--color-ink-ghost); user-select: none;">|</span>
-        <button data-role="primary"
+        <button data-role="primary" data-weak
             class="flex items-center gap-1.5 text-base font-medium rounded-lg disabled:opacity-40"
             style="padding: 9px 16px; cursor: pointer;"
             :disabled="showAddForm"

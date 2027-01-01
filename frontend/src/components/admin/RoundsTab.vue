@@ -224,28 +224,28 @@
             <div v-for="(group, key) in appsByUniv" :key="key" class="mb-6">
               <h4 class="text-base font-semibold mb-3" style="color: var(--color-ink);">{{ key }}</h4>
               <div class="panel rounded-xl overflow-hidden">
-                <div class="overflow-x-auto">
-                  <table style="border-collapse: collapse; table-layout: fixed; width: 100%; min-width: 910px;">
+                <div class="overflow-x-auto scroll-x-visible pin-box">
+                  <table style="border-collapse: collapse; table-layout: fixed; width: 100%; min-width: 880px;">
                     <colgroup>
-                      <col style="width: 160px;">
-                      <col style="width: 100px;">
-                      <col style="width: 90px;">
-                      <col style="width: 120px;">
                       <col style="width: 150px;">
+                      <col style="width: 90px;">
+                      <col style="width: 80px;">
                       <col style="width: 110px;">
+                      <col style="width: 150px;">
+                      <col style="width: 90px;">
                       <col style="width: 110px;">
-                      <col style="width: 70px;">
+                      <col style="width: 100px;">
                     </colgroup>
                     <thead>
                       <tr style="background: var(--color-surface-sunken); border-bottom: 1px solid var(--color-line);">
-                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">학생코드</th>
-                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">학생 이름</th>
-                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">구분</th>
-                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">모집단위</th>
-                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">지원 학과</th>
-                        <th class="text-base font-semibold text-center" style="padding: 13px 18px; color: var(--color-ink-soft);">추천</th>
-                        <th class="text-base font-semibold text-center" style="padding: 13px 18px; color: var(--color-ink-soft);">포기처리</th>
-                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">총점</th>
+                        <th class="text-base font-semibold text-left" style="padding: 13px 10px; color: var(--color-ink-soft);">학생코드</th>
+                        <th class="text-base font-semibold text-left" style="padding: 13px 10px; color: var(--color-ink-soft);">학생 이름</th>
+                        <th class="text-base font-semibold text-left" style="padding: 13px 10px; color: var(--color-ink-soft);">구분</th>
+                        <th class="text-base font-semibold text-left" style="padding: 13px 10px; color: var(--color-ink-soft);">모집단위</th>
+                        <th class="text-base font-semibold text-left" style="padding: 13px 10px; color: var(--color-ink-soft);">지원 학과</th>
+                        <th class="text-base font-semibold text-left" style="right: 0; padding: 13px 10px; color: var(--color-ink-soft);">총점</th>
+                        <th class="text-base font-semibold text-center pin pin-edge" style="right: 100px; padding: 13px 10px; color: var(--color-ink-soft);">추천</th>
+                        <th class="text-base font-semibold text-center pin" style="right: 0px; padding: 13px 6px; color: var(--color-ink-soft);">포기처리</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -254,20 +254,20 @@
                            Vue 가 갱신 때 DOM 노드를 잘못 재사용한다(실제 데이터에서 확인). -->
                       <tr v-for="app in group" :key="`${app.student_id}-${app.track_id}`"
                         style="border-bottom: 1px solid var(--color-line-soft); transition: background 0.1s;">
-                        <td class="text-base" style="padding: 12px 18px; color: var(--color-ink-soft);">
+                        <td class="text-base" style="padding: 12px 10px; color: var(--color-ink-soft);">
                           <span v-if="app.is_enrolled">{{ app.grade }}학년 {{ app.class_no }}반 {{ app.seq_no }}번</span>
                           <span v-else class="font-mono">{{ app.student_code }}</span>
                         </td>
-                        <td class="text-base font-medium" style="padding: 12px 18px; color: var(--color-ink);">{{ app.name }}</td>
-                        <td style="padding: 12px 18px;">
+                        <td class="text-base font-medium" style="padding: 12px 10px; color: var(--color-ink);">{{ app.name }}</td>
+                        <td style="padding: 12px 10px;">
                           <span class="text-base font-medium"
                             :style="{ color: app.is_enrolled ? 'var(--color-brand)' : 'var(--color-ink-muted)' }">
                             {{ app.is_enrolled ? '재학생' : '졸업생' }}
                           </span>
                         </td>
-                        <td class="text-base" style="padding: 12px 18px; color: var(--color-ink);">{{ app.track_name }}</td>
+                        <td class="text-base" style="padding: 12px 10px; color: var(--color-ink);">{{ app.track_name }}</td>
                         <!-- 학과명은 점수에 영향이 없어 라운드 상태와 무관하게 고칠 수 있다 (이슈 #32) -->
-                        <td class="text-base" style="padding: 12px 18px; color: var(--color-ink-soft);" @click.stop>
+                        <td class="text-base" style="padding: 12px 10px; color: var(--color-ink-soft);" @click.stop>
                           <div v-if="isEditingDept(app)" class="flex flex-col gap-1.5" style="min-width: 0;">
                             <input
                               v-model="editingDeptName"
@@ -300,7 +300,10 @@
                             @click="startDeptEdit(app)"
                           >{{ app.department_name || '—' }}</button>
                         </td>
-                        <td class="text-base text-center" style="padding: 12px 18px;">
+                        <td class="text-base text-left font-semibold" style="right: 0; padding: 12px 10px; color: var(--color-ink);">
+                          {{ appTotalScore(app) }}
+                        </td>
+                        <td class="text-base text-center pin pin-edge" style="right: 100px; padding: 12px 10px;">
                           <span v-if="app.abandoned" style="color: var(--color-ink-ghost);">-</span>
                           <span v-else-if="selected.status === 'FINALIZED' && app.recommended"
                             class="text-base font-semibold" style="color: var(--color-success);">추천 확정</span>
@@ -308,7 +311,7 @@
                             class="text-base font-semibold" style="color: var(--color-danger);">미선발</span>
                           <span v-else style="color: var(--color-ink-ghost);">-</span>
                         </td>
-                        <td class="text-center" style="padding: 12px 18px;">
+                        <td class="text-center pin" style="right: 0px; padding: 12px 6px;">
                           <span v-if="app.abandoned" class="text-base font-semibold" style="color: var(--color-danger);">포기됨</span>
                           <button data-role="danger" data-weak
                             v-else-if="selected.status === 'FINALIZED' && app.recommended"
@@ -317,9 +320,6 @@
                             @click="handleAbandon(app)"
                           >포기하기</button>
                           <span v-else style="color: var(--color-ink-ghost);">-</span>
-                        </td>
-                        <td class="text-base text-left font-semibold" style="padding: 12px 18px; color: var(--color-ink);">
-                          {{ appTotalScore(app) }}
                         </td>
                       </tr>
                     </tbody>
@@ -448,32 +448,32 @@
                 >{{ group.univName }} 전체 자동 추천</button>
               </div>
               <div class="panel rounded-xl overflow-hidden">
-                <div class="overflow-x-auto">
-                  <table style="border-collapse: collapse; table-layout: fixed; width: 100%; min-width: 1106px;">
+                <div class="overflow-x-auto scroll-x-visible pin-box">
+                  <table style="border-collapse: collapse; table-layout: fixed; width: 100%; min-width: 942px;">
                     <colgroup>
-                      <col style="width: 36px;">
-                      <col style="width: 70px;">
-                      <col style="width: 140px;">
-                      <col style="width: 100px;">
+                      <col style="width: 28px;">
+                      <col style="width: 48px;">
+                      <col style="width: 132px;">
+                      <col style="width: 84px;">
+                      <col style="width: 80px;">
+                      <col style="width: 176px;">
+                      <col style="width: 80px;">
+                      <col style="width: 112px;">
+                      <col style="width: 112px;">
                       <col style="width: 90px;">
-                      <col style="width: 190px;">
-                      <col style="width: 90px;">
-                      <col style="width: 120px;">
-                      <col style="width: 110px;">
-                      <col style="width: 160px;">
                     </colgroup>
                     <thead>
                       <tr style="background: var(--color-surface-sunken); border-bottom: 1px solid var(--color-line);">
-                        <th style="padding: 13px 8px;"></th>
-                        <th class="text-base font-semibold text-center" style="padding: 13px 16px; color: var(--color-ink-soft);">순위</th>
-                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">학생코드</th>
-                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">학생 이름</th>
-                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">구분</th>
-                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">{{ rankView === 'track' ? '지원 학과' : '모집단위 · 지원 학과' }}</th>
-                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">총점</th>
-                        <th class="text-base font-semibold text-center" style="padding: 13px 18px; color: var(--color-ink-soft);">추천</th>
-                        <th class="text-base font-semibold text-center" style="padding: 13px 18px; color: var(--color-ink-soft);">포기처리</th>
-                        <th class="text-base font-semibold text-center" style="padding: 13px 18px; color: var(--color-ink-soft);">미선발</th>
+                        <th style="padding: 13px 2px;"></th>
+                        <th class="text-base font-semibold text-center" style="padding: 13px 6px; color: var(--color-ink-soft);">순위</th>
+                        <th class="text-base font-semibold text-left" style="padding: 13px 10px; color: var(--color-ink-soft);">학생코드</th>
+                        <th class="text-base font-semibold text-left" style="padding: 13px 10px; color: var(--color-ink-soft);">학생 이름</th>
+                        <th class="text-base font-semibold text-left" style="padding: 13px 10px; color: var(--color-ink-soft);">구분</th>
+                        <th class="text-base font-semibold text-left" style="padding: 13px 10px; color: var(--color-ink-soft);">{{ rankView === 'track' ? '지원 학과' : '모집단위 · 지원 학과' }}</th>
+                        <th class="text-base font-semibold text-left" style="padding: 13px 10px; color: var(--color-ink-soft);">총점</th>
+                        <th class="text-base font-semibold text-center" style="padding: 13px 4px; color: var(--color-ink-soft);">미선발</th>
+                        <th class="text-base font-semibold text-center pin pin-edge" style="right: 90px; padding: 13px 4px; color: var(--color-ink-soft);">추천</th>
+                        <th class="text-base font-semibold text-center pin" style="right: 0px; padding: 13px 4px; color: var(--color-ink-soft);">포기처리</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -498,22 +498,22 @@
                           }"
                           @click="toggleRow(`${r.student_id}-${r.track_id}`)"
                         >
-                          <td class="text-base text-center" style="padding: 12px 8px; color: var(--color-ink-muted); user-select: none;">
+                          <td class="text-base text-center" style="padding: 12px 2px; color: var(--color-ink-muted); user-select: none;">
                             {{ expandedRows[`${r.student_id}-${r.track_id}`] ? '▼' : '▶' }}
                           </td>
-                          <td class="text-base text-center" style="padding: 12px 16px; color: var(--color-ink-soft);">{{ rankView === 'track' ? (r.track_rank ?? '-') : (r.ranking ?? '-') }}</td>
-                          <td class="text-base" style="padding: 12px 18px; color: var(--color-ink-soft); max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                          <td class="text-base text-center" style="padding: 12px 6px; color: var(--color-ink-soft);">{{ rankView === 'track' ? (r.track_rank ?? '-') : (r.ranking ?? '-') }}</td>
+                          <td class="text-base" style="padding: 12px 10px; color: var(--color-ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
                             <span v-if="r.is_enrolled">{{ r.grade }}학년 {{ r.class_no }}반 {{ r.seq_no }}번</span>
                             <span v-else class="font-mono">{{ r.student_code }}</span>
                           </td>
-                          <td class="text-base font-medium" style="padding: 12px 18px; color: var(--color-ink); max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ r.name }}</td>
-                          <td style="padding: 12px 18px;">
+                          <td class="text-base font-medium" style="padding: 12px 10px; color: var(--color-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ r.name }}</td>
+                          <td style="padding: 12px 10px;">
                             <span class="text-base font-medium"
                               :style="{ color: r.is_enrolled ? 'var(--color-brand)' : 'var(--color-ink-muted)' }">
                               {{ r.is_enrolled ? '재학생' : '졸업생' }}
                             </span>
                           </td>
-                          <td style="padding: 12px 18px; overflow: hidden;">
+                          <td style="padding: 12px 10px; overflow: hidden;">
                             <div v-if="rankView === 'univ'" class="text-base font-medium" style="color: var(--color-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ r.track_name }}</div>
                             <!-- 학과명 인라인 수정 (이슈 #32). 두 보기 모두 같은 편집기를 쓴다 -->
                             <div v-if="isEditingDept(r)" class="flex flex-col gap-1.5" style="min-width: 0;" @click.stop>
@@ -548,10 +548,32 @@
                               @click.stop="startDeptEdit(r)"
                             >{{ r.department_name || '—' }}</button>
                           </td>
-                          <td class="text-base text-left font-semibold" style="padding: 12px 18px; color: var(--color-ink);">
+                          <td class="text-base text-left font-semibold" style="padding: 12px 10px; color: var(--color-ink);">
                             {{ formatScore(r.total_score) }}
                           </td>
-                          <td class="text-center" style="padding: 12px 18px;" @click.stop>
+                          <td class="text-center" style="padding: 12px 4px;" @click.stop>
+                            <div class="flex flex-col items-center gap-1">
+                            <template v-if="r.excluded">
+                              <span class="text-base font-semibold" :title="r.excluded_reason" style="color: var(--color-caution-ink);">미선발</span>
+                              <button data-role="caution" data-weak
+                                v-if="selected.status === 'CLOSED'"
+                                class="text-base rounded-lg whitespace-nowrap disabled:opacity-40"
+                                style="padding: 3px 10px; cursor: pointer;"
+                                :disabled="resultActing"
+                                @click="handleClearExclusion(r)"
+                              >미선발 해제</button>
+                            </template>
+                            <button data-role="caution" data-weak
+                              v-else-if="selected.status === 'CLOSED'"
+                              class="text-base rounded-lg whitespace-nowrap disabled:opacity-40"
+                              style="padding: 5px 12px; cursor: pointer;"
+                              :disabled="resultActing"
+                              @click="startExclude(r)"
+                            >미선발 처리</button>
+                            <span v-else style="color: var(--color-ink-ghost);">-</span>
+                            </div>
+                          </td>
+                          <td class="text-center pin pin-edge" style="right: 90px; padding: 12px 4px;" @click.stop>
                             <div class="flex flex-col items-center gap-1">
                             <span v-if="r.abandoned" class="text-base font-semibold" style="color: var(--color-danger-ink);">포기됨</span>
                             <template v-else-if="r.recommended">
@@ -576,7 +598,7 @@
                             <span v-else class="text-base font-semibold" style="color: var(--color-ink-muted);">-</span>
                             </div>
                           </td>
-                          <td class="text-center" style="padding: 12px 18px;" @click.stop>
+                          <td class="text-center pin" style="right: 0px; padding: 12px 4px;" @click.stop>
                             <button data-role="danger" data-weak
                               v-if="r.recommended && !r.abandoned && selected.status === 'FINALIZED'"
                               class="text-base rounded-lg whitespace-nowrap"
@@ -584,28 +606,6 @@
                               @click="handleAbandon(r)"
                             >포기하기</button>
                             <span v-else style="color: var(--color-ink-ghost);">-</span>
-                          </td>
-                          <td class="text-center" style="padding: 12px 18px;" @click.stop>
-                            <div class="flex flex-col items-center gap-1">
-                            <template v-if="r.excluded">
-                              <span class="text-base font-semibold" :title="r.excluded_reason" style="color: var(--color-caution-ink);">미선발</span>
-                              <button data-role="caution" data-weak
-                                v-if="selected.status === 'CLOSED'"
-                                class="text-base rounded-lg whitespace-nowrap disabled:opacity-40"
-                                style="padding: 3px 10px; cursor: pointer;"
-                                :disabled="resultActing"
-                                @click="handleClearExclusion(r)"
-                              >미선발 해제</button>
-                            </template>
-                            <button data-role="caution" data-weak
-                              v-else-if="selected.status === 'CLOSED'"
-                              class="text-base rounded-lg whitespace-nowrap disabled:opacity-40"
-                              style="padding: 5px 12px; cursor: pointer;"
-                              :disabled="resultActing"
-                              @click="startExclude(r)"
-                            >미선발 처리</button>
-                            <span v-else style="color: var(--color-ink-ghost);">-</span>
-                            </div>
                           </td>
                         </tr>
                         <!-- 전형요소 점수 상세 -->
@@ -639,6 +639,7 @@
   <Teleport to="body">
     <div
       v-if="showExcludeModal"
+      v-modal-focus
       class="fixed inset-0 flex items-center justify-center"
       style="background: var(--color-scrim); z-index: 60;"
       role="dialog"
@@ -656,6 +657,7 @@
         <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">미선발 사유 <span style="color: var(--color-danger);">*</span></label>
         <input
           v-model="excludeReasonDraft"
+          data-autofocus
           type="text"
           placeholder="미선발 사유를 입력하세요"
           class="text-base w-full focus:outline-none focus:ring-2 focus:ring-blue-400"
@@ -683,6 +685,7 @@
   <Teleport to="body">
     <div
       v-if="showUndecidedModal"
+      v-modal-focus
       class="fixed inset-0 flex items-center justify-center"
       style="background: var(--color-scrim); z-index: 60;"
       role="dialog"
@@ -728,7 +731,7 @@
           </div>
         </div>
         <div class="flex justify-end mt-5">
-          <button data-role="secondary"
+          <button data-role="secondary" data-autofocus
             class="text-base font-semibold rounded-lg"
             style="padding: 9px 20px; cursor: pointer;"
             @click="showUndecidedModal = false"
@@ -740,6 +743,7 @@
 </template>
 
 <script setup>
+import { vModalFocus } from '../common/modalFocus.js'
 import { ref, computed, watch, onMounted, inject } from 'vue'
 import {
   getRounds, openRound, closeRound, reopenRound, finalizeRound,

@@ -71,7 +71,7 @@
       </div>
 
       <!-- 라운드 시작 전 준비 체크리스트 -->
-      <div v-if="!data.round && checklist" class="panel rounded-xl"
+      <div v-if="data.all_time.total_rounds === 0 && checklist" class="panel rounded-xl"
            style="padding: 20px 24px;">
         <SectionLabel title="첫 번째 라운드 시작 전 준비 체크리스트" />
 

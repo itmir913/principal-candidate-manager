@@ -492,12 +492,12 @@
               <label data-role="secondary" class="text-base rounded-lg cursor-pointer"
                 style="padding: 9px 16px;">
                 대교협 석차연명부
-                <input type="file" accept=".xlsx" class="hidden" @change="onExternalFile('daegyo', $event)" />
+                <input type="file" accept=".xlsx" class="sr-only" @change="onExternalFile('daegyo', $event)" />
               </label>
               <label data-role="secondary" class="text-base rounded-lg cursor-pointer"
                 style="padding: 9px 16px;">
                 유니브 석차연명부
-                <input type="file" accept=".xls" class="hidden" @change="onExternalFile('univ', $event)" />
+                <input type="file" accept=".xls" class="sr-only" @change="onExternalFile('univ', $event)" />
               </label>
             </div>
 
@@ -598,7 +598,7 @@
 
   <!-- ── 외부 가져오기 모달 ────────────────────────────────────── -->
   <Teleport to="body">
-    <div v-if="extModal.open"
+    <div v-if="extModal.open" v-modal-focus
          class="fixed inset-0 z-50 flex items-center justify-center"
          style="background: var(--color-scrim);">
       <div class="bg-surface flex flex-col"
@@ -613,7 +613,7 @@
         <div class="space-y-4 mb-5">
           <div>
             <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">대학명 <span style="color: var(--color-danger);">*</span></label>
-            <input v-model="extModal.univName" type="text"
+            <input v-model="extModal.univName" type="text" data-autofocus
               class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
               style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
               placeholder="예: 서울대학교" />
@@ -681,6 +681,8 @@
 </template>
 
 <script setup>
+import { calcTypeLabel } from '../../data/calcTypeLabels.js'
+import { vModalFocus } from '../common/modalFocus.js'
 import { ref, watch, onMounted, defineComponent, h, computed } from 'vue'
 import {
   getAreas, createArea, updateArea, deleteArea, getRounds,
@@ -918,11 +920,9 @@ function defaultNewArea() {
 }
 
 
-const CALC_TYPE_LABELS    = { NUMERIC: '수치형 입력', CATEGORY: '선택형 입력', MANUAL: '점수 직접 입력' }
 const LOOKUP_SCOPE_LABELS = { SIMPLE: '기본 조회', COMPOSITE: '대학별 환산점수 조회' }
 const MATCH_MODE_LABELS   = { UPPER: '▲ 이상(클수록 만점)', LOWER: '▼ 이하(작을수록 만점)', EXACT: '정확히 일치' }
 const CATEGORY_AGG_LABELS = { SUM: '중복 선택 가능(합산)', MAX: '최대 1개 선택(최고점)' }
-function calcTypeLabel(v)    { return CALC_TYPE_LABELS[v]    ?? v }
 function lookupScopeLabel(v) { return LOOKUP_SCOPE_LABELS[v] ?? v }
 function matchModeLabel(v)   { return v ? (MATCH_MODE_LABELS[v]   ?? v) : '—' }
 function categoryAggLabel(v) { return v ? (CATEGORY_AGG_LABELS[v] ?? v) : '—' }
@@ -1335,7 +1335,7 @@ const ExcelPanel = defineComponent({
                       ? '재학생 가져오기'
                       : '졸업생 가져오기')
                   : '가져오기',
-          h('input', { type: 'file', accept: '.xlsx,.csv', style: 'display: none;', disabled: uploading.value, onChange: onFile }),
+          h('input', { type: 'file', accept: '.xlsx,.csv', class: 'sr-only', disabled: uploading.value, onChange: onFile }),
         ]),
 
         h('span', { style: 'color: var(--color-ink-ghost); user-select: none;' }, '|'),

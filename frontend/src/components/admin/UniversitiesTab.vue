@@ -36,7 +36,7 @@
             style="padding: 9px 16px;"
         >
           {{ settingsBusy ? '불러오는 중…' : '대학 설정 가져오기' }}
-          <input type="file" accept=".xlsx,.csv" class="hidden" :disabled="settingsBusy" @change="onSettingsFile" />
+          <input type="file" accept=".xlsx,.csv" class="sr-only" :disabled="settingsBusy" @change="onSettingsFile" />
         </label>
       </div>
     </div>
@@ -209,15 +209,16 @@
 
         <!-- 모집단위 표 -->
         <div class="overflow-x-auto">
-          <table style="border-collapse: collapse; table-layout: fixed; width: 100%; min-width: 760px;">
+          <table style="border-collapse: collapse; table-layout: fixed; width: 100%; min-width: 700px;">
             <colgroup>
               <col>
               <col style="width: 120px;">
               <col style="width: 96px;">
               <col style="width: 96px;">
               <col style="width: 120px;">
-              <!-- 저장·취소 두 버튼이 한 줄에 들어가야 한다 (160px - 패딩 24px = 136px) -->
-              <col style="width: 160px;">
+              <!-- 저장·취소는 폭이 모자라 두 줄로 쌓인다. 한 줄로 두려고 넓히면 1024 폭에서
+                   표가 카드보다 넓어져 "취소"가 잘린다 -->
+              <col style="width: 100px;">
             </colgroup>
             <thead>
               <tr style="background: var(--color-surface-sunken); border-bottom: 1px solid var(--color-line);">
@@ -354,7 +355,7 @@
   </div>
 
   <!-- ── 추천 확정 목록 모달 ──────────────────────────────────── -->
-  <div v-if="modal.open"
+  <div v-if="modal.open" v-modal-focus
     class="fixed inset-0 flex items-center justify-center z-50"
     style="background: var(--color-scrim);"
     @click.self="modal.open = false"
@@ -391,7 +392,7 @@
                   <col style="width: 72px;">
                   <col>
                   <col style="width: 150px;">
-                  <col style="width: 70px;">
+                  <col style="width: 92px;">
                   <col style="width: 70px;">
                 </colgroup>
                 <thead>
@@ -416,7 +417,7 @@
                     <td class="text-base text-center" style="padding: 11px 14px; color: var(--color-ink-soft);">{{ e.ranking ?? '—' }}</td>
                     <td class="text-base" style="padding: 11px 14px; color: var(--color-ink);">{{ e.name }}</td>
                     <td class="text-base font-mono" style="padding: 11px 14px; color: var(--color-ink-soft);">{{ e.student_code }}</td>
-                    <td class="text-base text-center" style="padding: 11px 14px; color: var(--color-ink-soft);">{{ e.is_enrolled ? '재학' : '졸업' }}</td>
+                    <td class="text-base text-center" style="padding: 11px 14px; color: var(--color-ink-soft);">{{ e.is_enrolled ? '재학생' : '졸업생' }}</td>
                     <td class="text-base text-center font-medium" style="padding: 11px 14px;">
                       <span v-if="e.abandoned" style="color: var(--color-danger); text-decoration: none;">포기</span>
                       <span v-else style="color: var(--color-success);">확정</span>
@@ -430,7 +431,7 @@
       </div>
 
       <div class="flex justify-end flex-shrink-0" style="padding: 14px 22px; border-top: 1px solid var(--color-line-soft);">
-        <button data-role="secondary"
+        <button data-role="secondary" data-autofocus
           class="text-base rounded-lg"
           style="padding: 9px 20px; cursor: pointer;"
           @click="modal.open = false">닫기</button>
@@ -439,7 +440,7 @@
   </div>
 
   <!-- ── 설정 가져오기 미리보기(diff) 모달 ──────────────────────── -->
-  <div v-if="settings.open"
+  <div v-if="settings.open" v-modal-focus
     class="fixed inset-0 flex items-center justify-center z-50"
     style="background: var(--color-scrim-strong);"
     @keydown.escape.window="closeSettings"
@@ -547,7 +548,7 @@
         <p v-if="settings.applyError" class="text-base" style="color: var(--color-danger); margin: 0;">{{ settings.applyError }}</p>
         <span v-else></span>
         <div class="flex gap-2">
-          <button data-role="secondary" class="text-base rounded-lg"
+          <button data-role="secondary" data-autofocus class="text-base rounded-lg"
             style="padding: 9px 20px; cursor: pointer;"
             :disabled="settings.applying"
             @click="closeSettings">취소</button>
@@ -563,6 +564,7 @@
 </template>
 
 <script setup>
+import { vModalFocus } from '../common/modalFocus.js'
 import { ref, computed, onMounted, defineComponent, h } from 'vue'
 import {
   getUniversities, createUniversity, updateUniversity, deleteUniversity,
