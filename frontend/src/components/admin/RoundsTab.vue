@@ -616,8 +616,8 @@
                           <td colspan="10" style="padding: 14px 36px; background: var(--color-surface-sunken);">
                             <div class="flex flex-wrap gap-x-6 gap-y-2">
                               <div v-for="area in areas" :key="area.id" class="flex items-center gap-2">
-                                <span class="text-base" style="color: var(--color-ink-faint);">{{ area.name }}</span>
-                                <span class="text-base font-semibold" style="color: var(--color-ink);">{{ getAreaScore(r, area.id) }}</span>
+                                <span class="text-base font-semibold" style="color: var(--color-ink);">{{ area.name }}</span>
+                                <span class="text-base" style="color: var(--color-ink);">{{ getAreaScore(r, area.id) }}</span>
                               </div>
                             </div>
                           </td>
