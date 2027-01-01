@@ -149,6 +149,10 @@ label:has(> input[type="file"]:focus-visible) { outline: 2px solid var(--color-b
 /* 행동 열 고정. 표가 상자보다 넓을 때 이 열들은 오른쪽에 남는다. 상자가 좁으면
    고정한 열이 학생 이름까지 덮으므로 걸지 않고 가로 스크롤만 둔다. 행 색은 --row-bg 를 잇는다. */
 .pin-box { container-type: inline-size; }
+/* 표 안에서 편집하는 동안은 가로 고정을 푼다 — 고정 열이 입력칸과 취소 단추를 덮는다.
+   right 만 없앤다: position 까지 풀면 담임 표의 세로 고정 머리글이 함께 풀린다 */
+.pin-box:has(td input) .pin { right: auto !important; }
+.pin-box:has(td input) .pin-edge::before { display: none; }
 @container (min-width: 560px) {
     .pin-box .pin { position: sticky; z-index: 1; }
     .pin-box th.pin { background-color: var(--color-surface-sunken); }
