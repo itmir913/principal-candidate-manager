@@ -26,7 +26,7 @@
           <h2 class="text-lg font-semibold" style="color: var(--color-ink);">
             <button
               type="button"
-              class="flex items-center gap-1.5"
+              class="flex items-center gap-1.5 whitespace-nowrap"
               style="background: none; border: none; padding: 0; cursor: pointer;"
               :aria-expanded="listOpen"
               @click="listOpen = !listOpen"
@@ -381,14 +381,14 @@
               </div>
 
               <div v-if="results.length > 0" class="flex gap-2">
-                <button :data-role="rankView === 'track' ? 'primary' : 'secondary'"
+                <button :data-role="rankView === 'track' ? 'primary' : 'secondary'" data-weak
                   class="text-base font-medium rounded-lg whitespace-nowrap"
                   :style="{
                     padding: '6px 14px', cursor: 'pointer',
                   }"
                   @click="rankView = 'track'"
                 >모집단위별 순위</button>
-                <button :data-role="rankView === 'univ' ? 'primary' : 'secondary'"
+                <button :data-role="rankView === 'univ' ? 'primary' : 'secondary'" data-weak
                   class="text-base font-medium rounded-lg whitespace-nowrap"
                   :style="{
                     padding: '6px 14px', cursor: 'pointer',
@@ -439,7 +439,7 @@
                     <template v-else>모집단위 정원 무제한</template>
                   </template>
                 </span>
-                <button data-role="caution"
+                <button data-role="caution" data-weak
                   v-if="selected.status === 'CLOSED' && univAutoButtonKeys.has(key)"
                   class="text-base font-medium rounded-lg whitespace-nowrap disabled:opacity-40"
                   style="padding: 6px 14px; cursor: pointer;"
@@ -879,7 +879,7 @@ const helpBox = computed(() => {
         '"자동 추천 확정"을 누르면 모든 모집단위에서 순위 순으로 잔여 정원까지 자동 확정됩니다.',
         '동점 등으로 자동 확정하지 못한 곳은 노란색 "수동 확인 필요" 목록에 사유와 함께 표시됩니다. 사유를 확인해 추천할 수 있으면 "추천 확정", 추천하지 않을 학생은 "미선발 처리"로 정리한 뒤 "자동 추천 확정"을 다시 누르면 남은 자리를 이어서 채웁니다.',
         '잘못 확정했으면 "추천 취소"로 되돌릴 수 있습니다.',
-        { text: '확정이 모두 끝나면 위의 "마감하기"를 누르세요. 마감은 되돌릴 수 없으며, 마감하면 결과가 담임교사에게 공개됩니다.', warn: true },
+        { text: '마감은 되돌릴 수 없습니다.', warn: true, detail: '확정이 모두 끝나면 위의 "마감하기"를 누르세요. 마감하면 결과가 담임교사에게 공개됩니다.' },
         '학과명은 마감 후에도 고칠 수 있습니다 — 점수와 무관한 명단 정보이기 때문입니다. 표에서 학과명을 눌러 수정하세요. 대학·모집단위는 바꿀 수 없습니다.',
       ],
     }
@@ -890,7 +890,7 @@ const helpBox = computed(() => {
     intro: '이 라운드는 마감되어 결과가 확정되었고 담임교사에게 공개되었습니다.',
     items: [
       '[결과] 탭에서 "이 라운드 지원자 명단"(지원 학생 전원의 결과)과 "이 라운드 선발 현황"(모집단위별 지원·추천·포기·잔여석)을 엑셀로 내려받을 수 있습니다.',
-      { text: '추천 확정 학생이 추천을 포기하면 "포기하기"를 눌러 처리하세요. 포기는 되돌릴 수 없습니다.', warn: true },
+      { text: '포기는 되돌릴 수 없습니다.', warn: true, detail: '추천 확정 학생이 추천을 포기하면 "포기하기"를 눌러 처리하세요.' },
       '학생의 지원 포기 등으로 빈자리가 생겨 추가 추천이 필요하면 "+ 라운드 열기"로 다음 차수를 시작하세요.',
     ],
   }

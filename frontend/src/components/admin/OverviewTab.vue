@@ -40,7 +40,7 @@
             프로그램을 두 개 운영할 때 서로 구분됩니다.
           </p>
         </div>
-        <button data-role="primary"
+        <button data-role="primary" data-weak
             class="flex items-center gap-1 text-base font-medium rounded-lg ml-auto flex-shrink-0"
             style="padding: 7px 14px; cursor: pointer;"
             @click="setActiveTab('settings')"
@@ -55,7 +55,7 @@
             style="padding: 10px 16px; border: 1px solid var(--color-line); color: var(--color-ink); min-width: 0; overflow-x: auto; white-space: nowrap;">
             http://{{ data.server_addr }}
           </div>
-          <button :data-role="copied ? 'confirm' : 'primary'"
+          <button :data-role="copied ? 'confirm' : 'primary'" data-weak
             @click="handleCopy"
             class="flex items-center justify-center gap-1.5 text-base font-semibold rounded-lg transition-colors"
             style="padding: 10px 20px; cursor: pointer; white-space: nowrap;"
@@ -93,7 +93,7 @@
               </p>
               <p class="text-base" style="margin: 2px 0 0; color: var(--color-ink-muted);">{{ item.desc }}</p>
             </div>
-            <button data-role="primary"
+            <button data-role="primary" data-weak
                 v-if="item.count === 0"
                 class="flex items-center gap-1 text-base font-medium rounded-lg ml-auto flex-shrink-0"
                 style="padding: 7px 14px; cursor: pointer;"

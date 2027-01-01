@@ -54,14 +54,14 @@
       <!-- flex-wrap 이 없으면 좁은 폭에서 버튼들이 한 줄을 두고 다퉈 글자가 세로로
            쌓인다. (CSV 버튼은 `v-if` 라 항상 셋은 아니다.) -->
       <div v-if="results.length > 0" class="flex flex-wrap gap-2">
-        <button :data-role="rankView === 'track' ? 'primary' : 'secondary'"
+        <button :data-role="rankView === 'track' ? 'primary' : 'secondary'" data-weak
           class="text-base font-medium rounded-lg"
           :style="{
             padding: '6px 14px', cursor: 'pointer',
           }"
           @click="rankView = 'track'"
         >모집단위별 순위</button>
-        <button :data-role="rankView === 'univ' ? 'primary' : 'secondary'"
+        <button :data-role="rankView === 'univ' ? 'primary' : 'secondary'" data-weak
           class="text-base font-medium rounded-lg"
           :style="{
             padding: '6px 14px', cursor: 'pointer',
@@ -371,7 +371,7 @@ const helpBox = computed(() => {
       items: [
         '초록색 배경의 "추천 확정"은 학교장추천 대상으로 확정된 것이고, 붉은색 배경은 이번 라운드에서 추천되지 않았거나("미선발") 추천을 포기한("포기됨") 것입니다.',
         '추천이 확정된 학생이 추천을 포기하려면 "추천 포기"를 누르세요.',
-        { text: '포기는 되돌릴 수 없습니다. 반드시 학생·학부모와 확인한 뒤 처리하세요. 다시 추천받으려면 다음 라운드에서 재지원해야 합니다.', warn: true },
+        { text: '포기는 되돌릴 수 없습니다.', warn: true, detail: '반드시 학생·학부모와 확인한 뒤 처리하세요. 다시 추천받으려면 다음 라운드에서 재지원해야 합니다.' },
         '"미선발"된 학생은 다음 라운드가 열리면 다시 지원할 수 있습니다.',
         '"지원 학과"는 눌러서 고칠 수 있습니다. 학과명은 점수 산출에 쓰이지 않아 마감 후에도 수정할 수 있고, 순위·추천 결과는 바뀌지 않습니다. 대학·모집단위는 바꿀 수 없습니다.',
       ],

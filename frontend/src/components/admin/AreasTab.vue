@@ -19,14 +19,27 @@
       :items="HELP_LOCKED.items"
     />
 
-    <div class="flex flex-col lg:flex-row lg:items-start gap-6">
+    <div class="flex flex-col" :class="listOpen ? 'lg:flex-row lg:items-start gap-6' : 'gap-3'">
 
       <!-- ── 좌측: 전형요소 목록 ────────────────────────────────── -->
-      <div class="flex flex-col w-full lg:w-[300px]">
-        <div class="flex items-center justify-between mb-4">
-          <h2 class="text-lg font-semibold" style="color: var(--color-ink);">전형요소 목록</h2>
+      <div class="flex flex-col w-full" :class="{ 'lg:w-[300px]': listOpen }">
+        <div class="flex items-center justify-between" :class="{ 'mb-4': listOpen }">
+          <h2 class="text-lg font-semibold" style="color: var(--color-ink);">
+            <button
+              type="button"
+              class="flex items-center gap-1.5 whitespace-nowrap"
+              style="background: none; border: none; padding: 0; cursor: pointer;"
+              :aria-expanded="listOpen"
+              @click="listOpen = !listOpen"
+            >
+              <ChevronDown v-if="listOpen" :size="18" aria-hidden="true" />
+              <ChevronRight v-else :size="18" aria-hidden="true" />
+              전형요소 목록
+            </button>
+          </h2>
           <button data-role="primary"
             class="text-base font-medium rounded-lg"
+            :class="{ invisible: !listOpen }"
             style="padding: 7px 14px; cursor: pointer;"
             @click="openAddForm">+ 전형요소 추가</button>
         </div>
@@ -34,7 +47,7 @@
         <p v-if="error" class="text-base mb-4" style="color: var(--color-danger);">{{ error }}</p>
 
         <!-- 전형요소 카드 목록 -->
-        <div class="flex flex-col gap-2">
+        <div v-show="listOpen" class="flex flex-col gap-2">
           <div
             v-for="area in areas" :key="area.id"
             class="panel rounded-xl transition-all"
@@ -103,7 +116,7 @@
         </div>
 
         <!-- 총점 -->
-        <div v-if="areas.length > 0"
+        <div v-if="areas.length > 0" v-show="listOpen"
           class="flex items-center justify-end gap-2 mt-3 text-base font-semibold"
           style="border-top: 1px solid var(--color-line); color: var(--color-ink);">
           <span>총점</span>
@@ -680,6 +693,7 @@ import {
   blobErrMsg,
 } from '../../api/admin.js'
 import { getScoreExample, getBaseExample } from '../../data/areaSamples.js'
+import { ChevronDown, ChevronRight } from 'lucide-vue-next'
 import HelpBox from '../common/HelpBox.vue'
 import { dialog } from '../common/dialog.js'
 import ScoreDemoCard from './ScoreDemoCard.vue'
@@ -694,7 +708,7 @@ const HELP_MAIN = {
     '"+ 전형요소 추가"를 누르고 템플릿에서 골라 시작하는 것이 가장 쉽습니다.',
     '왼쪽 목록에서 전형요소를 클릭하면 오른쪽에서 점수 기준과 기초 데이터를 등록할 수 있습니다.',
     '목록 아래 총점이 학교 규정의 학교장 추천 전형 총점과 일치하는지 확인하세요.',
-    { text: '라운드 종료 이후에는 전형요소 추가·수정·삭제가 차단됩니다. 반드시 첫 라운드를 열기 전에 전형요소 설정을 끝내세요. 첫 라운드 마감 이후에 전형요소는 수정할 수 없습니다.', warn: true },
+    { text: '첫 라운드를 열기 전에 전형요소 설정을 끝내세요.', warn: true, detail: '라운드 종료 이후에는 전형요소 추가·수정·삭제가 차단됩니다. 첫 라운드 마감 이후에 전형요소는 수정할 수 없습니다.' },
     '점수 기준을 입력한 뒤 \'점수 계산 테스트\'에 값을 넣어 보면 실제 계산될 점수를 미리 확인할 수 있습니다.',
   ],
 }
@@ -872,6 +886,8 @@ const AREA_TEMPLATES = [
 ]
 
 // ── 상태 ──────────────────────────────────────────────────────
+// 전형요소 목록 접기. 화면 상태일 뿐이라 저장하지 않는다.
+const listOpen = ref(true)
 const areas    = ref([])
 const selected = ref(null)
 const error    = ref('')
