@@ -1,5 +1,6 @@
 <template>
   <div
+    v-modal-focus
     class="fixed inset-0 flex items-center justify-center z-50"
     style="background: var(--color-scrim);"
     @keydown.escape.window="$emit('close')"
@@ -30,7 +31,7 @@
 
         <!-- 기본 정보 -->
         <div class="tile-flat rounded-xl mb-5" style="padding: 14px 16px; border: 1px solid var(--color-line);">
-          <div class="grid grid-cols-1 gap-2" style="grid-template-columns: auto 1fr;">
+          <div class="grid grid-cols-1 gap-x-4 gap-y-2" style="grid-template-columns: auto 1fr;">
             <span class="text-base font-medium" style="color: var(--color-ink-faint);">대학</span>
             <span class="text-base" style="color: var(--color-ink);">{{ app.univ_name }}</span>
             <span class="text-base font-medium" style="color: var(--color-ink-faint);">모집단위</span>
@@ -84,7 +85,7 @@
                     </div>
                   </td>
                   <td class="text-base" style="padding: 10px 14px;">
-                    <span style="padding: 2px 8px; border-radius: 6px; background: var(--color-surface-muted); color: var(--color-ink-faint);">{{ area.calc_type }}</span>
+                    <span style="padding: 2px 8px; border-radius: 6px; background: var(--color-line-soft); color: var(--color-ink-faint);">{{ calcTypeLabel(area.calc_type) }}</span>
                   </td>
                   <td class="text-base" style="padding: 10px 14px;">
                     <span
@@ -125,7 +126,7 @@
         class="flex items-center justify-end gap-3 flex-shrink-0"
         style="padding: 14px 22px; border-top: 1px solid var(--color-line-soft);"
       >
-        <button data-role="secondary"
+        <button data-role="secondary" data-autofocus
           class="text-base"
           style="padding: 9px 20px; border-radius: 8px; cursor: pointer;"
           @click="$emit('close')"
@@ -147,6 +148,8 @@
 </template>
 
 <script setup>
+import { calcTypeLabel } from '../../data/calcTypeLabels.js'
+import { vModalFocus } from '../common/modalFocus.js'
 import { ref, onMounted } from 'vue'
 import { dialog } from '../common/dialog.js'
 import { teacherGetAreaContext, teacherAreaScorePreview, teacherDeleteApplication } from '../../api/teacher.js'

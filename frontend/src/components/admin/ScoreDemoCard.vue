@@ -9,7 +9,7 @@
     <div v-if="isComposite" class="mb-4">
       <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">대학 / 모집단위</label>
       <select v-model="demoTrackId" class="text-base w-full"
-        style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px; background: var(--color-surface); box-sizing: border-box;"
+        style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 36px 9px 12px; background-color: var(--color-surface); box-sizing: border-box;"
         @change="onTrackChange">
         <option :value="0">전역 기준</option>
         <option v-for="t in distinctTracks" :key="t.trackId" :value="t.trackId">{{ t.label }}</option>
@@ -30,7 +30,7 @@
     <div v-else-if="area.calc_type === 'CATEGORY' && !isMultiValue" class="mb-3">
       <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">범주 선택</label>
       <select v-model="categoryValue" class="text-base w-full"
-        style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px; background: var(--color-surface); box-sizing: border-box;"
+        style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 36px 9px 12px; background-color: var(--color-surface); box-sizing: border-box;"
         @change="onSingleCategoryChange">
         <option value="">— 선택 —</option>
         <option v-for="c in currentCategories" :key="c" :value="c">{{ c }}</option>

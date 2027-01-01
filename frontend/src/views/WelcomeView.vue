@@ -75,7 +75,7 @@
       <template v-else>
         <div
           class="rounded-xl text-base leading-relaxed mb-6"
-          style="padding: 14px 16px; background: var(--color-brand-soft); border: 1px solid var(--color-brand-line); color: var(--color-brand-strong);"
+          style="padding: 14px 16px; background: var(--color-brand-wash); border: 1px solid var(--color-brand-line); color: var(--color-brand-strong);"
         >
           처음 실행되었습니다.<br>
           관리자 비밀번호를 설정하면 시스템이 시작됩니다.

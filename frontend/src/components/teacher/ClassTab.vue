@@ -2,7 +2,7 @@
   <div class="py-8 px-4 sm:px-10">
 
     <!-- 페이지 헤더 -->
-    <div class="flex items-start justify-between flex-wrap gap-3 mb-5">
+    <div class="flex items-end justify-between flex-wrap gap-3 mb-5">
       <div>
         <p class="text-base mb-1" style="color: var(--color-ink-muted);">담임 교사</p>
         <h1 class="text-2xl font-semibold" style="color: var(--color-ink); margin: 0;">
@@ -95,7 +95,7 @@
                 <div
                   v-for="app in getStudentApps(s.id)"
                   :key="`${app.round_id}-${app.track_id}`"
-                  class="flex items-center gap-2 mb-1.5"
+                  class="flex items-center gap-2 mb-1.5 last:mb-0"
                 >
                   <span
                     class="text-base"
@@ -104,9 +104,9 @@
                   >
                     {{ app.univ_name }} — {{ app.track_name }} — {{ app.department_name }}
                   </span>
-                  <span v-if="app.abandoned" class="text-base font-semibold" style="color: var(--color-danger);">(포기됨)</span>
-                  <span v-else-if="app.recommended && app.round_status === 'FINALIZED'" class="text-base font-semibold" style="color: var(--color-success);">추천 확정</span>
-                  <span v-else-if="!app.recommended && app.round_status === 'FINALIZED'" class="text-base font-semibold" style="color: var(--color-danger);">미선발</span>
+                  <span v-if="app.abandoned" class="text-base font-semibold whitespace-nowrap" style="color: var(--color-danger);">(포기됨)</span>
+                  <span v-else-if="app.recommended && app.round_status === 'FINALIZED'" class="text-base font-semibold whitespace-nowrap" style="color: var(--color-success);">추천 확정</span>
+                  <span v-else-if="!app.recommended && app.round_status === 'FINALIZED'" class="text-base font-semibold whitespace-nowrap" style="color: var(--color-danger);">미선발</span>
                   <button data-role="danger" data-weak
                     v-if="currentRound && app.round_id === currentRound.id && !app.abandoned"
                     class="text-base"
@@ -165,7 +165,7 @@ const helpBox = computed(() => {
       '지원자를 새로 등록하려면 왼쪽 "지원자 등록" 탭으로 이동하세요.',
       '"취소" 버튼은 현재 진행 중인 라운드의 지원에만 나타납니다. 이전 라운드의 지원은 취소할 수 없습니다.',
       '가로줄이 그어진 지원은 학생이 포기했거나 마감 결과 미선발된 것입니다. 오른쪽 라벨에서 "(포기됨)"·"추천 확정"·"미선발"을 구분할 수 있습니다.',
-      '학생 추가·삭제와 재학/졸업 구분 변경은 관리자만 할 수 있습니다.',
+      '학생 추가·삭제와 재학생/졸업생 구분 변경은 관리자만 할 수 있습니다.',
     ],
   }
 })

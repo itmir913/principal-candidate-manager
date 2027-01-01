@@ -3,14 +3,14 @@
   <div class="flex flex-col">
 
     <!-- 페이지 헤더 -->
-    <div ref="pageTopRef" class="flex-shrink-0 pt-8 pb-5 px-4 sm:px-10 flex items-start justify-between gap-4 flex-wrap">
+    <div ref="pageTopRef" class="flex-shrink-0 pt-8 pb-5 px-4 sm:px-10 flex items-end justify-between gap-4 flex-wrap">
       <div>
         <p class="text-base mb-1" style="color: var(--color-ink-muted);">담임 교사</p>
         <h1 class="text-2xl font-semibold" style="color: var(--color-ink); margin: 0;">지원자 등록</h1>
       </div>
 
       <!-- 확정 영역 (OPEN 라운드 있을 때만) -->
-      <div v-if="currentRound && loaded" class="flex items-center gap-3 flex-wrap mt-2">
+      <div v-if="currentRound && loaded" class="flex items-center gap-3 flex-wrap">
         <!-- 미확정 -->
         <template v-if="!confirmation?.confirmed">
           <button data-role="confirm"
@@ -78,7 +78,7 @@
 
       <!-- ── 좌측: 학생 목록 ── -->
       <div
-        class="panel flex flex-col w-full lg:flex-shrink-0 lg:w-[220px] lg:overflow-hidden rounded-xl"
+        class="panel flex flex-col w-full lg:flex-shrink-0 lg:w-[220px] lg:self-start lg:overflow-hidden rounded-xl"
       >
         <div class="flex-shrink-0 text-base font-semibold" style="padding: 14px 16px; border-bottom: 1px solid var(--color-line); color: var(--color-ink-soft);">
           학생 목록 ({{ students.length }}명)
@@ -88,7 +88,7 @@
             v-for="s in students"
             :key="s.id"
             class="flex items-center justify-between cursor-pointer text-base"
-            style="padding: 12px 16px; border-bottom: 1px solid var(--color-line-soft); border-left: 3px solid transparent; transition: background 0.1s;"
+            style="padding: 12px 16px 12px 13px; border-bottom: 1px solid var(--color-line-soft); border-left: 3px solid transparent; transition: background 0.1s;"
             :style="{
               background: selectedStudent?.id === s.id ? 'var(--color-brand-soft)' : 'transparent',
               borderLeftColor: selectedStudent?.id === s.id ? 'var(--color-brand)' : 'transparent',
@@ -187,7 +187,7 @@
                 <select
                   v-model="form.univId"
                   class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                  style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 12px; box-sizing: border-box;"
+                  style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 36px 10px 12px; box-sizing: border-box;"
                   @change="onUnivChange"
                 >
                   <option value="">대학 선택</option>
@@ -201,7 +201,7 @@
                 <select
                   v-model="form.trackId"
                   class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                  style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 12px; box-sizing: border-box;"
+                  style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 36px 10px 12px; box-sizing: border-box;"
                   :disabled="!form.univId || tracksLoading"
                   @change="onTrackChange"
                 >
@@ -252,8 +252,8 @@
                         <span class="text-base font-semibold truncate" style="color: var(--color-ink);">{{ area.area_name }}</span>
                         <span
                           class="text-base flex-shrink-0"
-                          style="padding: 2px 8px; border-radius: 6px; background: var(--color-surface-muted); color: var(--color-ink-faint);"
-                        >{{ area.calc_type }}</span>
+                          style="padding: 2px 8px; border-radius: 6px; background: var(--color-line-soft); color: var(--color-ink-faint);"
+                        >{{ calcTypeLabel(area.calc_type) }}</span>
                       </div>
                       <span
                         v-if="!area.editable"
@@ -345,7 +345,7 @@
                         step="any"
                         class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
                         style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;"
-                        :style="{ background: area.editable ? 'var(--color-surface)' : 'var(--color-surface-muted)', color: area.editable ? 'var(--color-ink)' : 'var(--color-ink-muted)' }"
+                        :style="{ backgroundColor: area.editable ? 'var(--color-surface)' : 'var(--color-surface-muted)', color: area.editable ? 'var(--color-ink)' : 'var(--color-ink-muted)' }"
                         :disabled="!area.editable"
                         :placeholder="area.editable ? (area.unit ? `데이터 입력 (${area.unit})` : '데이터 입력') : (area.current_values[0] ?? '데이터 없음')"
                         @input="onNumericInput(area, $event.target.value)"
@@ -357,8 +357,8 @@
                       <select
                         :value="areaValues[area.area_id] ?? ''"
                         class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                        style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;"
-                        :style="{ background: area.editable ? 'var(--color-surface)' : 'var(--color-surface-muted)', color: area.editable ? 'var(--color-ink)' : 'var(--color-ink-muted)' }"
+                        style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 36px 9px 12px; box-sizing: border-box;"
+                        :style="{ backgroundColor: area.editable ? 'var(--color-surface)' : 'var(--color-surface-muted)', color: area.editable ? 'var(--color-ink)' : 'var(--color-ink-muted)' }"
                         :disabled="!area.editable"
                         @change="onCategoryChange(area, $event.target.value)"
                       >
@@ -397,7 +397,7 @@
                         step="any"
                         class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
                         style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;"
-                        :style="{ background: area.editable ? 'var(--color-surface)' : 'var(--color-surface-muted)', color: area.editable ? 'var(--color-ink)' : 'var(--color-ink-muted)' }"
+                        :style="{ backgroundColor: area.editable ? 'var(--color-surface)' : 'var(--color-surface-muted)', color: area.editable ? 'var(--color-ink)' : 'var(--color-ink-muted)' }"
                         :disabled="!area.editable"
                         :placeholder="area.editable ? '점수 직접 입력 (점)' : (area.current_values[0] ?? '데이터 없음')"
                         @input="onNumericInput(area, $event.target.value)"
@@ -441,6 +441,7 @@
 </template>
 
 <script setup>
+import { calcTypeLabel } from '../../data/calcTypeLabels.js'
 import { ref, computed, onMounted, onUnmounted, reactive, watch } from 'vue'
 import { onBeforeRouteLeave } from 'vue-router'
 import { registerUnsavedGuard } from './unsavedGuard.js'

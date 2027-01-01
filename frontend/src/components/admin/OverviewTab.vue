@@ -5,7 +5,7 @@
   <div class="py-8 px-4 sm:px-10">
 
     <!-- 페이지 헤더 -->
-    <div class="mb-6">
+    <div class="mb-5">
       <p class="text-base mb-1" style="color: var(--color-ink-muted);">관리자</p>
       <h1 class="text-2xl font-semibold" style="color: var(--color-ink); margin: 0;">개요</h1>
     </div>
@@ -40,7 +40,7 @@
             프로그램을 두 개 운영할 때 서로 구분됩니다.
           </p>
         </div>
-        <button data-role="primary"
+        <button data-role="primary" data-weak
             class="flex items-center gap-1 text-base font-medium rounded-lg ml-auto flex-shrink-0"
             style="padding: 7px 14px; cursor: pointer;"
             @click="setActiveTab('settings')"
@@ -55,7 +55,7 @@
             style="padding: 10px 16px; border: 1px solid var(--color-line); color: var(--color-ink); min-width: 0; overflow-x: auto; white-space: nowrap;">
             http://{{ data.server_addr }}
           </div>
-          <button :data-role="copied ? 'confirm' : 'primary'"
+          <button :data-role="copied ? 'confirm' : 'primary'" data-weak
             @click="handleCopy"
             class="flex items-center justify-center gap-1.5 text-base font-semibold rounded-lg transition-colors"
             style="padding: 10px 20px; cursor: pointer; white-space: nowrap;"
@@ -71,7 +71,7 @@
       </div>
 
       <!-- 라운드 시작 전 준비 체크리스트 -->
-      <div v-if="!data.round && checklist" class="panel rounded-xl"
+      <div v-if="data.all_time.total_rounds === 0 && checklist" class="panel rounded-xl"
            style="padding: 20px 24px;">
         <SectionLabel title="첫 번째 라운드 시작 전 준비 체크리스트" />
 
@@ -93,7 +93,7 @@
               </p>
               <p class="text-base" style="margin: 2px 0 0; color: var(--color-ink-muted);">{{ item.desc }}</p>
             </div>
-            <button data-role="primary"
+            <button data-role="primary" data-weak
                 v-if="item.count === 0"
                 class="flex items-center gap-1 text-base font-medium rounded-lg ml-auto flex-shrink-0"
                 style="padding: 7px 14px; cursor: pointer;"
@@ -110,7 +110,7 @@
 
         <!-- 전부 완료 시 -->
         <div v-if="allReady" class="flex items-center gap-3 rounded-lg mt-3 flex-wrap"
-             style="padding: 12px 16px; background: var(--color-brand-soft); border: 1px solid var(--color-brand-line);">
+             style="padding: 12px 16px; background: var(--color-brand-wash); border: 1px solid var(--color-brand-line);">
           <p class="text-base font-semibold" style="margin: 0; color: var(--color-brand-strong);">
             모든 준비가 끝났습니다. 이제 첫 번째 라운드를 열어 담임교사의 입력을 시작할 수 있습니다.
           </p>

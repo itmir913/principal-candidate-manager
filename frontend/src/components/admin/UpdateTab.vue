@@ -3,7 +3,7 @@
 
     <!-- 페이지 헤더 -->
     <div class="mb-5">
-      <p class="text-base mb-1" style="color: var(--color-ink-muted);">업데이트</p>
+      <p class="text-base mb-1" style="color: var(--color-ink-muted);">관리자</p>
       <h1 class="text-2xl font-semibold" style="color: var(--color-ink); margin: 0;">최신 버전 확인 및 데이터 백업·복원 안내</h1>
     </div>
 
@@ -29,7 +29,7 @@
       </div>
       <div class="px-6 py-5 space-y-5">
 
-        <div class="rounded-lg text-base" style="padding: 10px 14px; background: var(--color-brand-soft); border: 1px solid var(--color-brand-line); color: var(--color-brand-strong);">
+        <div class="rounded-lg break-keep text-base" style="padding: 10px 14px; background: var(--color-brand-wash); border: 1px solid var(--color-brand-line); color: var(--color-brand-strong);">
           이 프로그램은 학교 PC 한 대에만 데이터가 저장됩니다. 백업이 없으면 그 PC에 문제가 생겼을 때 되살릴 방법이 없습니다. <strong>라운드를 마감한 직후</strong>처럼 중요한 시점마다 백업해 두세요.
         </div>
 
@@ -42,17 +42,17 @@
           </p>
           <div
             class="rounded-lg p-3 text-base font-mono"
-            style="background:var(--color-control-ink);color:var(--color-ink-muted);"
+            style="background:var(--color-control-ink);color:var(--color-ink-invert-muted);"
           >
-            <span style="color:var(--color-ink-faint);"># 예시 경로 (프로그램을 C:\PCM에 설치한 경우)</span><br />
+            <span style="color:var(--color-ink-invert-muted);"># 예시 경로 (프로그램을 C:\PCM에 설치한 경우)</span><br />
             <span style="color:var(--color-ink-pale);">C:\PCM\</span><br />
             <span style="color:var(--color-ink-pale);">&nbsp;&nbsp;├── principal-candidate-manager.exe</span><br />
             <span style="color:var(--color-ink-pale);">&nbsp;&nbsp;└── pcm\</span><br />
-            <span style="color:var(--color-success-line-strong);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── data.db</span>&nbsp;&nbsp;<span style="color:var(--color-ink-faint);">&lt;-- 실제 데이터</span><br />
-            <span style="color:var(--color-success-line-strong);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── data.db-wal</span>&nbsp;&nbsp;<span style="color:var(--color-ink-faint);">&lt;-- 있을 수 있음(최근 저장 내용)</span><br />
+            <span style="color:var(--color-success-line-strong);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── data.db</span>&nbsp;&nbsp;<span style="color:var(--color-ink-invert-muted);">&lt;-- 실제 데이터</span><br />
+            <span style="color:var(--color-success-line-strong);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── data.db-wal</span>&nbsp;&nbsp;<span style="color:var(--color-ink-invert-muted);">&lt;-- 있을 수 있음(최근 저장 내용)</span><br />
             <span style="color:var(--color-success-line-strong);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── data.db-shm</span><br />
             <span style="color:var(--color-ink-pale);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── config.json</span><br />
-            <span style="color:var(--color-ink-pale);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── logs\</span>&nbsp;&nbsp;<span style="color:var(--color-ink-faint);">&lt;-- 진단용 로그(복원 대상 아님)</span>
+            <span style="color:var(--color-ink-pale);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── logs\</span>&nbsp;&nbsp;<span style="color:var(--color-ink-invert-muted);">&lt;-- 진단용 로그(복원 대상 아님)</span>
           </div>
         </div>
 
@@ -74,7 +74,7 @@
               </p>
             </li>
           </ol>
-          <div class="rounded-lg mt-3" style="padding: 10px 14px; background: var(--color-success-soft); border: 1px solid var(--color-success-line); color: var(--color-success-ink);">
+          <div class="rounded-lg break-keep mt-3" style="padding: 10px 14px; background: var(--color-success-soft); border: 1px solid var(--color-success-line); color: var(--color-success-ink);">
             ✓ 백업 파일은 USB, 외부 드라이브 등 안전한 곳에 보관하세요. 전교생의 개인정보와 성적 자료가 담겨 있으므로 보관·폐기에 주의해야 합니다.
           </div>
         </div>
@@ -103,7 +103,7 @@
               프로그램을 다시 실행해 데이터가 정상인지 확인한 뒤, pcm_old 폴더를 지웁니다.
             </li>
           </ol>
-          <div class="rounded-lg mt-3" style="padding: 10px 14px; background: var(--color-caution-soft); border: 1px solid var(--color-caution-line-strong); color: var(--color-caution-ink);">
+          <div class="rounded-lg break-keep mt-3" style="padding: 10px 14px; background: var(--color-caution-soft); border: 1px solid var(--color-caution-line-strong); color: var(--color-caution-ink);">
             ⚠ 백업 파일 다운로드 버튼으로 받은 zip 안에는 같은 복원 절차가 적힌 <strong>복원방법.txt</strong>가 함께 들어 있습니다. 이 화면을 다시 찾기 어려우면 그 파일을 보세요.
           </div>
         </div>

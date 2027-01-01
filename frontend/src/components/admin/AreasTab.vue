@@ -19,14 +19,27 @@
       :items="HELP_LOCKED.items"
     />
 
-    <div class="flex flex-col lg:flex-row lg:items-start gap-6">
+    <div class="flex flex-col" :class="listOpen ? 'lg:flex-row lg:items-start gap-6' : 'gap-3'">
 
       <!-- ── 좌측: 전형요소 목록 ────────────────────────────────── -->
-      <div class="flex flex-col w-full lg:w-[300px]">
-        <div class="flex items-center justify-between mb-4">
-          <h2 class="text-lg font-semibold" style="color: var(--color-ink);">전형요소 목록</h2>
+      <div class="flex flex-col w-full" :class="{ 'lg:w-[300px]': listOpen }">
+        <div class="flex items-center justify-between" :class="{ 'mb-4': listOpen }">
+          <h2 class="text-lg font-semibold" style="color: var(--color-ink);">
+            <button
+              type="button"
+              class="flex items-center gap-1.5 whitespace-nowrap"
+              style="background: none; border: none; padding: 0; cursor: pointer;"
+              :aria-expanded="listOpen"
+              @click="listOpen = !listOpen"
+            >
+              <ChevronDown v-if="listOpen" :size="18" aria-hidden="true" />
+              <ChevronRight v-else :size="18" aria-hidden="true" />
+              전형요소 목록
+            </button>
+          </h2>
           <button data-role="primary"
             class="text-base font-medium rounded-lg"
+            :class="{ invisible: !listOpen }"
             style="padding: 7px 14px; cursor: pointer;"
             @click="openAddForm">+ 전형요소 추가</button>
         </div>
@@ -34,7 +47,7 @@
         <p v-if="error" class="text-base mb-4" style="color: var(--color-danger);">{{ error }}</p>
 
         <!-- 전형요소 카드 목록 -->
-        <div class="flex flex-col gap-2">
+        <div v-show="listOpen" class="flex flex-col gap-2">
           <div
             v-for="area in areas" :key="area.id"
             class="panel rounded-xl transition-all"
@@ -49,7 +62,7 @@
                 <p class="text-base" style="margin: 4px 0 0; color: var(--color-ink-faint);">
                   {{ calcTypeLabel(area.calc_type) }} · {{ lookupScopeLabel(area.lookup_scope) }}
                 </p>
-                <div class="flex gap-3">
+                <div class="flex gap-3 mt-2">
                   <button class="text-base font-medium"
                           style="color: var(--color-brand); background: none; border: none; cursor: pointer; padding: 0;"
                           @click.stop="startEditArea(area)">편집</button>
@@ -61,7 +74,7 @@
             </template>
             <!-- 편집 모드 -->
             <template v-else>
-              <div style="padding: 14px 16px; background: var(--color-yellow-soft); border-radius: 10px;">
+              <div style="padding: 14px 16px; background: var(--color-yellow-soft); border-radius: 11px;">
                 <div class="space-y-3">
                   <div>
                     <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">전형요소 이름</label>
@@ -103,8 +116,8 @@
         </div>
 
         <!-- 총점 -->
-        <div v-if="areas.length > 0"
-          class="flex items-center justify-end gap-2 mt-3 text-base font-semibold"
+        <div v-if="areas.length > 0" v-show="listOpen"
+          class="flex items-center justify-end gap-2 mt-3 pt-3 text-base font-semibold"
           style="border-top: 1px solid var(--color-line); color: var(--color-ink);">
           <span>총점</span>
           <span>{{ displayScore(totalMaxScore) }}점</span>
@@ -165,7 +178,7 @@
               <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">점수 산출 방식 <span style="color: var(--color-danger);">*</span></label>
               <select v-model="newArea.calc_type"
                       class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                      style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px;">
+                      style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 36px 9px 12px;">
                 <option value="NUMERIC">수치형 입력</option>
                 <option value="CATEGORY">선택형 입력</option>
                 <option value="MANUAL">점수 직접 입력</option>
@@ -175,7 +188,7 @@
               <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">데이터 조회 기준 <span style="color: var(--color-danger);">*</span></label>
               <select v-model="newArea.lookup_scope"
                       class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                      style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px;">
+                      style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 36px 9px 12px;">
                 <option value="SIMPLE">기본 조회</option>
                 <option value="COMPOSITE">대학별 환산점수 조회</option>
               </select>
@@ -184,7 +197,7 @@
               <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">구간 탐색 방향 <span style="color: var(--color-danger);">*</span></label>
               <select v-model="newArea.match_mode"
                       class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                      style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px;">
+                      style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 36px 9px 12px;">
                 <option value="">선택하세요</option>
                 <option value="UPPER">▲ 기준값 이상(클수록 만점)</option>
                 <option value="LOWER">▼ 기준값 이하(작을수록 만점)</option>
@@ -195,7 +208,7 @@
               <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">복수 활동 처리 방식 <span style="color: var(--color-danger);">*</span></label>
               <select v-model="newArea.category_agg"
                       class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                      style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px;">
+                      style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 36px 9px 12px;">
                 <option value="">선택하세요</option>
                 <option value="SUM">중복 선택 가능 (점수 합산)</option>
                 <option value="MAX">최대 1개만 인정 (최고점 반영)</option>
@@ -261,13 +274,13 @@
         <div v-else-if="selected">
 
           <!-- 선택된 전형요소 헤더 -->
-          <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+          <div class="flex items-center justify-between mb-4 min-h-10 flex-wrap gap-2">
             <div class="flex items-center gap-2 min-w-0 flex-wrap">
               <h3 class="text-lg font-semibold" style="color: var(--color-ink); margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ selected.name }}</h3>
               <span class="text-base font-medium flex-shrink-0"
-                style="padding: 3px 12px; background: var(--color-surface-muted); color: var(--color-ink-soft); border-radius: 999px;">{{ calcTypeLabel(selected.calc_type) }}</span>
+                style="padding: 3px 12px; background: var(--color-line-soft); color: var(--color-ink-soft); border-radius: 999px;">{{ calcTypeLabel(selected.calc_type) }}</span>
               <span class="text-base font-medium flex-shrink-0"
-                style="padding: 3px 12px; background: var(--color-surface-muted); color: var(--color-ink-soft); border-radius: 999px;">{{ lookupScopeLabel(selected.lookup_scope) }}</span>
+                style="padding: 3px 12px; background: var(--color-line-soft); color: var(--color-ink-soft); border-radius: 999px;">{{ lookupScopeLabel(selected.lookup_scope) }}</span>
             </div>
           </div>
 
@@ -282,7 +295,7 @@
               <span v-if="selected.calc_type === 'CATEGORY'" class="text-base"><span class="font-medium mr-2" style="color: var(--color-ink-muted);">범주 집계</span><span style="color: var(--color-ink);">{{ categoryAggLabel(selected.category_agg) }}</span></span>
               <span class="text-base"><span class="font-medium mr-2" style="color: var(--color-ink-muted);">담임교사 입력</span><span style="color: var(--color-ink);">{{ selected.teacher_editable ? '허용' : '불가' }}</span></span>
             </div>
-            <p class="text-base" style="color: var(--color-ink-muted); margin: 0; padding-top: 12px; border-top: 1px solid var(--color-line-soft);">
+            <p class="text-base" style="color: var(--color-ink-muted); margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--color-line-soft);">
               전형요소 등록 후에는 이름과 담임교사 입력 허용 여부만 변경할 수 있습니다.
             </p>
           </div>
@@ -314,7 +327,7 @@
             <HelpBox class="mb-4" storage-key="areas-score" :title="HELP_SCORE.title" :intro="HELP_SCORE.intro" :items="HELP_SCORE.items" />
             <!-- 양식 예시 -->
             <div class="rounded-xl mb-4"
-              style="padding: 16px 18px; background: var(--color-brand-soft); border: 1px solid var(--color-brand-line);">
+              style="padding: 16px 18px; background: var(--color-brand-wash); border: 1px solid var(--color-brand-line);">
               <p class="text-base font-semibold mb-3" style="color: var(--color-brand-strong);">양식 예시 — {{ scoreEx.desc }}</p>
               <div class="overflow-x-auto">
                 <table style="border-collapse: collapse;">
@@ -322,7 +335,7 @@
                     <tr>
                       <th v-for="hd in scoreEx.headers" :key="hd"
                         class="text-base font-semibold text-left whitespace-nowrap"
-                        style="padding: 8px 14px; background: var(--color-brand-line); border: 1px solid var(--color-brand-line-strong); color: var(--color-brand-strong);">{{ hd }}</th>
+                        style="padding: 8px 14px; background: var(--color-brand-soft); border: 1px solid var(--color-brand-line); color: var(--color-brand-strong);">{{ hd }}</th>
                       <th style="background: transparent; padding: 8px 14px;"></th>
                     </tr>
                   </thead>
@@ -437,7 +450,7 @@
             <HelpBox class="mb-4" storage-key="areas-base" :title="HELP_BASE.title" :intro="HELP_BASE.intro" :items="HELP_BASE.items" />
             <!-- 양식 예시 -->
             <div class="rounded-xl mb-4"
-              style="padding: 16px 18px; background: var(--color-brand-soft); border: 1px solid var(--color-brand-line);">
+              style="padding: 16px 18px; background: var(--color-brand-wash); border: 1px solid var(--color-brand-line);">
               <p class="text-base font-semibold mb-3" style="color: var(--color-brand-strong);">양식 예시 — {{ baseEx.desc }}</p>
               <div class="overflow-x-auto">
                 <table style="border-collapse: collapse;">
@@ -445,7 +458,7 @@
                     <tr>
                       <th v-for="hd in baseEx.headers" :key="hd"
                         class="text-base font-semibold text-left whitespace-nowrap"
-                        style="padding: 8px 14px; background: var(--color-brand-line); border: 1px solid var(--color-brand-line-strong); color: var(--color-brand-strong);">{{ hd }}</th>
+                        style="padding: 8px 14px; background: var(--color-brand-soft); border: 1px solid var(--color-brand-line); color: var(--color-brand-strong);">{{ hd }}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -479,12 +492,12 @@
               <label data-role="secondary" class="text-base rounded-lg cursor-pointer"
                 style="padding: 9px 16px;">
                 대교협 석차연명부
-                <input type="file" accept=".xlsx" class="hidden" @change="onExternalFile('daegyo', $event)" />
+                <input type="file" accept=".xlsx" class="sr-only" @change="onExternalFile('daegyo', $event)" />
               </label>
               <label data-role="secondary" class="text-base rounded-lg cursor-pointer"
                 style="padding: 9px 16px;">
                 유니브 석차연명부
-                <input type="file" accept=".xls" class="hidden" @change="onExternalFile('univ', $event)" />
+                <input type="file" accept=".xls" class="sr-only" @change="onExternalFile('univ', $event)" />
               </label>
             </div>
 
@@ -494,7 +507,7 @@
                  지워지지 않아(다른 track_id로 들어간다) 여기서 정리 경로를 알려 준다. -->
             <div v-if="selected.lookup_scope === 'COMPOSITE'"
                  v-show="baseStudentType === 'enrolled'"
-                 class="mt-3 rounded-lg text-base"
+                 class="mt-3 rounded-lg text-base break-keep"
                  style="padding: 10px 14px; background: var(--color-caution-soft); border: 1px solid var(--color-caution-line-strong); color: var(--color-caution-ink);">
               석차연명부를 가져오면 파일에 들어 있는 <strong>대학·모집단위가 자동으로 생성</strong>됩니다.
               파일을 잘못 골랐다면 올바른 파일을 다시 올리는 것만으로는 지워지지 않으므로,
@@ -585,7 +598,7 @@
 
   <!-- ── 외부 가져오기 모달 ────────────────────────────────────── -->
   <Teleport to="body">
-    <div v-if="extModal.open"
+    <div v-if="extModal.open" v-modal-focus
          class="fixed inset-0 z-50 flex items-center justify-center"
          style="background: var(--color-scrim);">
       <div class="bg-surface flex flex-col"
@@ -600,7 +613,7 @@
         <div class="space-y-4 mb-5">
           <div>
             <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">대학명 <span style="color: var(--color-danger);">*</span></label>
-            <input v-model="extModal.univName" type="text"
+            <input v-model="extModal.univName" type="text" data-autofocus
               class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
               style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
               placeholder="예: 서울대학교" />
@@ -668,6 +681,8 @@
 </template>
 
 <script setup>
+import { calcTypeLabel } from '../../data/calcTypeLabels.js'
+import { vModalFocus } from '../common/modalFocus.js'
 import { ref, watch, onMounted, defineComponent, h, computed } from 'vue'
 import {
   getAreas, createArea, updateArea, deleteArea, getRounds,
@@ -680,6 +695,7 @@ import {
   blobErrMsg,
 } from '../../api/admin.js'
 import { getScoreExample, getBaseExample } from '../../data/areaSamples.js'
+import { ChevronDown, ChevronRight } from 'lucide-vue-next'
 import HelpBox from '../common/HelpBox.vue'
 import { dialog } from '../common/dialog.js'
 import ScoreDemoCard from './ScoreDemoCard.vue'
@@ -694,7 +710,7 @@ const HELP_MAIN = {
     '"+ 전형요소 추가"를 누르고 템플릿에서 골라 시작하는 것이 가장 쉽습니다.',
     '왼쪽 목록에서 전형요소를 클릭하면 오른쪽에서 점수 기준과 기초 데이터를 등록할 수 있습니다.',
     '목록 아래 총점이 학교 규정의 학교장 추천 전형 총점과 일치하는지 확인하세요.',
-    { text: '라운드 종료 이후에는 전형요소 추가·수정·삭제가 차단됩니다. 반드시 첫 라운드를 열기 전에 전형요소 설정을 끝내세요. 첫 라운드 마감 이후에 전형요소는 수정할 수 없습니다.', warn: true },
+    { text: '첫 라운드를 열기 전에 전형요소 설정을 끝내세요.', warn: true, detail: '라운드 종료 이후에는 전형요소 추가·수정·삭제가 차단됩니다. 첫 라운드 마감 이후에 전형요소는 수정할 수 없습니다.' },
     '점수 기준을 입력한 뒤 \'점수 계산 테스트\'에 값을 넣어 보면 실제 계산될 점수를 미리 확인할 수 있습니다.',
   ],
 }
@@ -872,6 +888,8 @@ const AREA_TEMPLATES = [
 ]
 
 // ── 상태 ──────────────────────────────────────────────────────
+// 전형요소 목록 접기. 화면 상태일 뿐이라 저장하지 않는다.
+const listOpen = ref(true)
 const areas    = ref([])
 const selected = ref(null)
 const error    = ref('')
@@ -902,11 +920,9 @@ function defaultNewArea() {
 }
 
 
-const CALC_TYPE_LABELS    = { NUMERIC: '수치형 입력', CATEGORY: '선택형 입력', MANUAL: '점수 직접 입력' }
 const LOOKUP_SCOPE_LABELS = { SIMPLE: '기본 조회', COMPOSITE: '대학별 환산점수 조회' }
 const MATCH_MODE_LABELS   = { UPPER: '▲ 이상(클수록 만점)', LOWER: '▼ 이하(작을수록 만점)', EXACT: '정확히 일치' }
 const CATEGORY_AGG_LABELS = { SUM: '중복 선택 가능(합산)', MAX: '최대 1개 선택(최고점)' }
-function calcTypeLabel(v)    { return CALC_TYPE_LABELS[v]    ?? v }
 function lookupScopeLabel(v) { return LOOKUP_SCOPE_LABELS[v] ?? v }
 function matchModeLabel(v)   { return v ? (MATCH_MODE_LABELS[v]   ?? v) : '—' }
 function categoryAggLabel(v) { return v ? (CATEGORY_AGG_LABELS[v] ?? v) : '—' }
@@ -1319,7 +1335,7 @@ const ExcelPanel = defineComponent({
                       ? '재학생 가져오기'
                       : '졸업생 가져오기')
                   : '가져오기',
-          h('input', { type: 'file', accept: '.xlsx,.csv', style: 'display: none;', disabled: uploading.value, onChange: onFile }),
+          h('input', { type: 'file', accept: '.xlsx,.csv', class: 'sr-only', disabled: uploading.value, onChange: onFile }),
         ]),
 
         h('span', { style: 'color: var(--color-ink-ghost); user-select: none;' }, '|'),

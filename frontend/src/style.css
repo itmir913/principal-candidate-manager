@@ -28,6 +28,7 @@
     --color-brand-soft: rgb(139 92 246 / .17);
     --color-brand-strong: #5b21b6;
     --color-brand-tint: rgb(139 92 246 / .2);
+    --color-brand-wash: rgb(139 92 246 / .07);
     --color-canvas: transparent;
     --color-caution: #92400e;
     --color-caution-deep: #78350f;
@@ -59,6 +60,7 @@
     --color-ink-faint: #44506a;
     --color-ink-ghost: #cbd5e1;
     --color-ink-invert: white;
+    --color-ink-invert-muted: #94a3b8;
     --color-ink-max: #0f172a;
     --color-ink-muted: #4d586c;
     --color-ink-pale: #e2e8f0;
@@ -74,6 +76,7 @@
     --color-orange-ink: #9a3412;
     --color-orange-line: #fed7aa;
     --color-orange-soft: #fff7ed;
+    --color-pin: #f7f7fd;
     --color-row-hover: rgba(15, 23, 42, 0.06);
     --color-scrim: rgba(0,0,0,0.35);
     --color-scrim-strong: rgba(0,0,0,0.4);

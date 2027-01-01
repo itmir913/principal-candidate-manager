@@ -20,10 +20,10 @@
             style="padding: 9px 16px;"
         >
           {{ uploading ? '가져오는 중…' : '가져오기' }}
-          <input type="file" accept=".xlsx,.csv" class="hidden" :disabled="uploading" @change="onFileChange" />
+          <input type="file" accept=".xlsx,.csv" class="sr-only" :disabled="uploading" @change="onFileChange" />
         </label>
         <span style="color: var(--color-ink-ghost); user-select: none;">|</span>
-        <button data-role="primary"
+        <button data-role="primary" data-weak
             class="flex items-center gap-1.5 text-base font-medium rounded-lg disabled:opacity-40"
             style="padding: 9px 16px; cursor: pointer;"
             :disabled="showAddForm"
@@ -209,7 +209,7 @@ const HELP = {
     '"양식 다운로드"로 엑셀 양식을 받아 학년·반·담임명·비밀번호를 채운 뒤 "가져오기"로 업로드하세요.',
     '학급이 몇 개 없다면 "+ 추가" 버튼으로 하나씩 직접 입력해도 됩니다.',
     '담임교사는 로그인 화면에서 자기 학급을 선택하고 여기서 정한 비밀번호를 입력해 접속합니다.',
-    { text: '가져오기는 같은 학년·반이 이미 있으면 정보를 덮어씁니다. 비밀번호를 바꿨다면 담임교사에게 새 비밀번호를 알려주세요.', warn: true },
+    { text: '가져오기는 같은 학년·반이 이미 있으면 정보를 덮어씁니다.', warn: true, detail: '비밀번호를 바꿨다면 담임교사에게 새 비밀번호를 알려주세요.' },
   ],
 }
 

@@ -36,10 +36,10 @@
             : (studentType === 'enrolled'
                 ? '재학생 가져오기'
                 : '졸업생 가져오기') }}
-          <input type="file" accept=".xlsx,.csv" class="hidden" :disabled="uploading" @change="onImport" />
+          <input type="file" accept=".xlsx,.csv" class="sr-only" :disabled="uploading" @change="onImport" />
         </label>
         <span style="color: var(--color-ink-ghost); user-select: none;">|</span>
-        <button data-role="primary"
+        <button data-role="primary" data-weak
             class="flex items-center gap-1.5 text-base font-medium rounded-lg disabled:opacity-40"
             style="padding: 9px 16px; cursor: pointer;"
             :disabled="showAddForm"
@@ -55,7 +55,7 @@
       </div>
     </div>
 
-    <HelpBox class="mb-4" storage-key="students" :title="HELP.title" :intro="HELP.intro" :items="HELP.items" />
+    <HelpBox class="mb-5" storage-key="students" :title="HELP.title" :intro="HELP.intro" :items="HELP.items" />
 
     <!-- 학생 추가 폼 -->
     <div v-if="showAddForm" class="panel mb-5 rounded-xl"
@@ -214,47 +214,47 @@
     <!-- 학생 목록 테이블 -->
     <div class="panel rounded-xl overflow-hidden">
       <div class="overflow-x-auto">
-        <table class="w-full" style="border-collapse: collapse; table-layout: fixed; min-width: 740px;">
+        <table class="w-full" style="border-collapse: collapse; table-layout: fixed; min-width: 724px;">
           <colgroup>
-            <col style="width: 130px;">
-            <col style="width: 130px;">
-            <col style="width: 80px;">
-            <col style="width: 70px;">
-            <col style="width: 60px;">
-            <col style="width: 60px;">
-            <col style="width: 100px;">
-            <!-- 삭제 버튼(55px) + 좌우 패딩(40px)이 들어가야 한다. 폰트가 달라져도
+            <col style="width: 134px;">
+            <col style="width: 122px;">
+            <col style="width: 88px;">
+            <col style="width: 66px;">
+            <col style="width: 54px;">
+            <col style="width: 66px;">
+            <col style="width: 98px;">
+            <!-- 삭제 버튼(55px) + 좌우 패딩(32px)이 들어가야 한다. 폰트가 달라져도
                  넘치지 않도록 여유를 둔다 -->
-            <col style="width: 110px;">
+            <col style="width: 96px;">
           </colgroup>
           <thead>
             <tr style="background: var(--color-surface-sunken); border-bottom: 1px solid var(--color-line);">
-              <th class="text-base font-semibold text-left" style="padding: 14px 20px; color: var(--color-ink-soft);">학생코드</th>
-              <th class="text-base font-semibold text-left" style="padding: 14px 20px; color: var(--color-ink-soft);">이름</th>
-              <th class="text-base font-semibold text-left" style="padding: 14px 20px; color: var(--color-ink-soft);">구분</th>
-              <th class="text-base font-semibold text-left" style="padding: 14px 20px; color: var(--color-ink-soft);">학년</th>
-              <th class="text-base font-semibold text-left" style="padding: 14px 20px; color: var(--color-ink-soft);">반</th>
-              <th class="text-base font-semibold text-left" style="padding: 14px 20px; color: var(--color-ink-soft);">번호</th>
-              <th class="text-base font-semibold text-left" style="padding: 14px 20px; color: var(--color-ink-soft);">졸업연도</th>
-              <th class="text-base font-semibold text-center" style="padding: 14px 20px; color: var(--color-ink-soft);">삭제</th>
+              <th class="text-base font-semibold text-left" style="padding: 14px 16px; color: var(--color-ink-soft);">학생코드</th>
+              <th class="text-base font-semibold text-left" style="padding: 14px 16px; color: var(--color-ink-soft);">이름</th>
+              <th class="text-base font-semibold text-left" style="padding: 14px 16px; color: var(--color-ink-soft);">구분</th>
+              <th class="text-base font-semibold text-left" style="padding: 14px 16px; color: var(--color-ink-soft);">학년</th>
+              <th class="text-base font-semibold text-left" style="padding: 14px 16px; color: var(--color-ink-soft);">반</th>
+              <th class="text-base font-semibold text-left" style="padding: 14px 16px; color: var(--color-ink-soft);">번호</th>
+              <th class="text-base font-semibold text-left" style="padding: 14px 16px; color: var(--color-ink-soft);">졸업연도</th>
+              <th class="text-base font-semibold text-center" style="padding: 14px 16px; color: var(--color-ink-soft);">삭제</th>
             </tr>
           </thead>
           <tbody>
             <tr v-for="s in studentPage.rows" :key="s.id"
               style="border-bottom: 1px solid var(--color-line-soft); transition: background 0.1s;">
-              <td class="text-base font-mono" style="padding: 13px 20px; color: var(--color-ink-soft);">{{ s.student_code }}</td>
-              <td class="text-base" style="padding: 13px 20px; color: var(--color-ink);">{{ s.name }}</td>
-              <td style="padding: 13px 20px;">
+              <td class="text-base font-mono" style="padding: 13px 16px; color: var(--color-ink-soft);">{{ s.student_code }}</td>
+              <td class="text-base" style="padding: 13px 16px; color: var(--color-ink);">{{ s.name }}</td>
+              <td style="padding: 13px 16px;">
                 <span class="text-base font-medium"
                   :style="{ color: s.is_enrolled ? 'var(--color-brand)' : 'var(--color-ink-muted)' }">
-                  {{ s.is_enrolled ? '재학' : '졸업' }}
+                  {{ s.is_enrolled ? '재학생' : '졸업생' }}
                 </span>
               </td>
-              <td class="text-base" style="padding: 13px 20px; color: var(--color-ink);">{{ s.grade ?? '-' }}</td>
-              <td class="text-base" style="padding: 13px 20px; color: var(--color-ink);">{{ s.class_no ?? '-' }}</td>
-              <td class="text-base" style="padding: 13px 20px; color: var(--color-ink);">{{ s.seq_no ?? '-' }}</td>
-              <td class="text-base" style="padding: 13px 20px; color: var(--color-ink);">{{ s.grad_year ?? '-' }}</td>
-              <td class="text-center" style="padding: 13px 20px;">
+              <td class="text-base" style="padding: 13px 16px; color: var(--color-ink);">{{ s.grade ?? '-' }}</td>
+              <td class="text-base" style="padding: 13px 16px; color: var(--color-ink);">{{ s.class_no ?? '-' }}</td>
+              <td class="text-base" style="padding: 13px 16px; color: var(--color-ink);">{{ s.seq_no ?? '-' }}</td>
+              <td class="text-base" style="padding: 13px 16px; color: var(--color-ink);">{{ s.grad_year ?? '-' }}</td>
+              <td class="text-center" style="padding: 13px 16px;">
                 <button data-role="danger" data-weak
                   class="text-base font-medium rounded-lg whitespace-nowrap"
                   style="padding: 5px 12px; cursor: pointer;"
@@ -320,7 +320,7 @@ const HELP = {
     '재학생은 학년·반·번호·이름, 졸업생은 학생코드·졸업연도·이름이 필요합니다.',
     '한두 명만 추가할 때는 "+ 추가" 버튼으로 직접 입력할 수 있습니다.',
     '학생 가져오기는 기존 명단을 지우지 않습니다. 같은 학생이 있으면 이름 등 정보만 업데이트되고, 없으면 새로 추가됩니다.',
-    '라운드가 마감된 동안에는 이미 결과가 있는 학생의 재학/졸업 구분을 바꿀 수 없습니다. 저장된 순위가 마감 시점의 구분을 기준으로 계산된 값이기 때문입니다. 바꾸려면 라운드를 다시 열고 명단을 반영한 뒤 다시 마감하세요(이름 수정과 신규 추가는 마감 중에도 가능합니다).',
+    '라운드가 마감된 동안에는 이미 결과가 있는 학생의 재학생/졸업생 구분을 바꿀 수 없습니다. 저장된 순위가 마감 시점의 구분을 기준으로 계산된 값이기 때문입니다. 바꾸려면 라운드를 다시 열고 명단을 반영한 뒤 다시 마감하세요(이름 수정과 신규 추가는 마감 중에도 가능합니다).',
   ],
 }
 

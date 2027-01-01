@@ -186,7 +186,7 @@
     </main>
 
     <!-- 비밀번호 변경 모달 -->
-    <div v-if="showPwModal" class="fixed inset-0 flex items-center justify-center z-50" style="background: var(--color-scrim);">
+    <div v-if="showPwModal" v-modal-focus class="fixed inset-0 flex items-center justify-center z-50" style="background: var(--color-scrim);">
       <div class="bg-surface" style="border-radius: 14px; box-shadow: var(--shadow-popover); padding: 1.75rem; width: 340px;">
         <h2 class="text-lg font-semibold mb-5" style="color: var(--color-ink);">비밀번호 변경</h2>
         <div class="space-y-4 mb-5">
@@ -194,6 +194,7 @@
             <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">현재 비밀번호</label>
             <input
               v-model="currentPw"
+              data-autofocus
               type="password"
               autocomplete="current-password"
               class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
@@ -242,6 +243,7 @@
 </template>
 
 <script setup>
+import { vModalFocus } from '../components/common/modalFocus.js'
 import { ref, computed, defineAsyncComponent, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth.js'

@@ -20,7 +20,7 @@
     <HelpBox class="mb-5" storage-key="audit" :title="HELP.title" :intro="HELP.intro" :items="HELP.items" />
 
     <!-- 필터 -->
-    <div class="flex flex-wrap items-center gap-2 mb-4">
+    <div class="panel rounded-xl mb-4 flex flex-wrap items-center gap-3 p-[14px_18px]">
       <select
         v-model.number="filterRound"
         class="text-base rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 border border-field-line py-2 pl-3 pr-8 text-slate-800 bg-surface"
@@ -64,16 +64,16 @@
     <!-- 테이블 -->
     <div class="panel rounded-xl overflow-hidden mb-4">
       <div class="overflow-x-auto">
-        <table class="w-full" style="border-collapse: collapse; table-layout: fixed; min-width: 1040px;">
+        <table class="w-full" style="border-collapse: collapse; table-layout: fixed; min-width: 940px;">
           <colgroup>
             <!-- 시각: "2026-09-09 15:09:33" 19자를 고정폭 글꼴로 nowrap 표시한다.
                  좌우 패딩 40px 을 빼고도 들어가야 하므로 170px 로는 모자라 옆 열을 침범했다. -->
-            <col style="width: 230px;">
+            <col style="width: 228px;">
             <!-- 행위자: "3학년 1반 김철수" 형태(fmtActor)라 150px 로는 모자랐다 -->
-            <col style="width: 190px;">
+            <col style="width: 186px;">
             <!-- 행위: 가장 긴 라벨이 "대학 설정 일괄 가져오기" -->
-            <col style="width: 230px;">
-            <col style="width: 220px;">
+            <col style="width: 210px;">
+            <col style="width: 170px;">
             <col>
           </colgroup>
           <thead>

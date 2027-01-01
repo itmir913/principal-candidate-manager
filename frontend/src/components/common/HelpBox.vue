@@ -25,7 +25,9 @@
         style="margin: 0; padding-left: 20px; line-height: 1.6; display: flex; flex-direction: column; gap: 4px; list-style: disc;"
       >
         <li v-for="(item, i) in normalizedItems" :key="i" :style="{ color: item.warn ? c.warn : c.body }">
-          <template v-if="item.warn">⚠ </template>{{ item.text }}
+          <!-- 빨강·굵게는 한 줄 요지에만. 설명(detail)은 본문 색이다 -->
+          <span :class="{ 'font-semibold': item.warn }"><template v-if="item.warn">⚠ </template>{{ item.text }}</span>
+          <span v-if="item.detail" style="display: block;" :style="{ color: c.body }">{{ item.detail }}</span>
         </li>
       </ul>
       <slot />
@@ -46,19 +48,19 @@ const props = defineProps({
   variant: { type: String, default: 'info' },
   /** 이 탭이 무엇을 하는 곳인지 설명하는 1문장 */
   intro: { type: String, default: '' },
-  /** 불릿 목록: 문자열 또는 { text, warn: true } */
+  /** 불릿 목록: 문자열 또는 { text, warn: true, detail } */
   items: { type: Array, default: () => [] },
 })
 
 const COLORS = {
-  info:    { bg: 'var(--color-brand-soft)', border: 'var(--color-brand-line)', title: 'var(--color-brand-strong)', body: 'var(--color-brand-deep)', warn: 'var(--color-caution-strong)' },
+  info:    { bg: 'var(--color-surface)', border: 'var(--color-line)', title: 'var(--color-brand-strong)', body: 'var(--color-ink-soft)', warn: 'var(--color-danger-strong)' },
   warning: { bg: 'var(--color-caution-soft)', border: 'var(--color-caution-line-strong)', title: 'var(--color-caution-ink)', body: 'var(--color-caution-deep)', warn: 'var(--color-danger-deep)' },
 }
 const c = computed(() => COLORS[props.variant] ?? COLORS.info)
 
 const normalizedItems = computed(() =>
   props.items.map(it =>
-    typeof it === 'string' ? { text: it, warn: false } : { text: it.text, warn: !!it.warn }
+    typeof it === 'string' ? { text: it, warn: false } : { text: it.text, warn: !!it.warn, detail: it.detail }
   )
 )
 
