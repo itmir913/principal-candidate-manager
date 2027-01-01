@@ -25,7 +25,7 @@ mod frontend {
 }
 
 // Win32 메시지 펌프 + 다이얼로그 (릴리스 빌드 전용)
-#[cfg(not(feature = "dev"))]
+#[cfg(all(target_os = "windows", not(feature = "dev")))]
 mod win32 {
     #[repr(C)]
     pub struct MSG {
@@ -57,7 +57,7 @@ mod win32 {
     }
 }
 
-#[cfg(not(feature = "dev"))]
+#[cfg(all(target_os = "windows", not(feature = "dev")))]
 fn show_error_dialog(title: &str, message: &str) {
     use std::ffi::OsStr;
     use std::os::windows::ffi::OsStrExt;
@@ -121,7 +121,7 @@ fn data_dir() -> anyhow::Result<std::path::PathBuf> {
 ///
 /// 응답이 오래 걸리는 요청 때문에 트레이 `종료`가 멈춘 것처럼 보이면 안 되므로
 /// 제한 시간을 두고, 초과하면 로그만 남기고 그대로 종료한다.
-#[cfg(not(feature = "dev"))]
+#[cfg(all(target_os = "windows", not(feature = "dev")))]
 fn shutdown_db(rt: &tokio::runtime::Handle, pool: &sqlx::SqlitePool) {
     const SHUTDOWN_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(5);
 
@@ -238,14 +238,14 @@ fn load_config(data_dir: &std::path::Path) -> Config {
 // 자동 실행 설정 (app_configs 테이블 + Windows 레지스트리)
 // ──────────────────────────────────────────────────────────────────────────────
 
-#[cfg(not(feature = "dev"))]
+#[cfg(all(target_os = "windows", not(feature = "dev")))]
 const AUTOSTART_KEY: &str = "autostart_enabled";
 #[cfg(all(target_os = "windows", not(feature = "dev")))]
 const AUTOSTART_REG_PATH: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
 
 /// DB에서 자동 실행 설정을 읽는다. 행 없음 = 최초 실행 → 기본값 true(활성화).
 /// DB 오류는 Err로 전파 — 호출자는 이 경우 레지스트리를 변경하지 않는다.
-#[cfg(not(feature = "dev"))]
+#[cfg(all(target_os = "windows", not(feature = "dev")))]
 async fn get_autostart(db: &sqlx::SqlitePool) -> Result<bool, sqlx::Error> {
     Ok(sqlx::query_scalar::<_, String>(
         "SELECT value FROM app_configs WHERE key = ?",
@@ -257,7 +257,7 @@ async fn get_autostart(db: &sqlx::SqlitePool) -> Result<bool, sqlx::Error> {
     .unwrap_or(true)) // 행 없음(미설정)만 기본값: 활성화
 }
 
-#[cfg(not(feature = "dev"))]
+#[cfg(all(target_os = "windows", not(feature = "dev")))]
 async fn save_autostart(db: &sqlx::SqlitePool, enabled: bool) {
     let value = if enabled { "1" } else { "0" };
     if let Err(e) = sqlx::query(
@@ -352,10 +352,10 @@ fn autostart_registry_remove(exe_path: &str) {
 }
 
 // ──────────────────────────────────────────────────────────────────────────────
-// dev 빌드: 기존 방식 (tokio::main + 콘솔)
+// dev 빌드, 그리고 Windows 가 아닌 곳: 콘솔 실행 (tokio::main)
 // ──────────────────────────────────────────────────────────────────────────────
 
-#[cfg(feature = "dev")]
+#[cfg(any(feature = "dev", not(target_os = "windows")))]
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
     let data_dir = data_dir()?;
@@ -395,10 +395,10 @@ async fn main() -> anyhow::Result<()> {
 }
 
 // ──────────────────────────────────────────────────────────────────────────────
-// 릴리스 빌드: 트레이 아이콘 + 브라우저 자동 열기
+// Windows 릴리스 빌드: 트레이 아이콘 + 브라우저 자동 열기
 // ──────────────────────────────────────────────────────────────────────────────
 
-#[cfg(not(feature = "dev"))]
+#[cfg(all(target_os = "windows", not(feature = "dev")))]
 fn main() {
     let data_dir = match data_dir() {
         Ok(d) => d,
@@ -702,7 +702,7 @@ fn main() {
 
 /// DB 초기화 실패 시 정적 에셋은 제공하면서 모든 /api/* 요청에 503을 반환하는 라우터.
 /// 브라우저에서 접속한 모든 클라이언트가 에러 화면을 볼 수 있다.
-#[cfg(not(feature = "dev"))]
+#[cfg(all(target_os = "windows", not(feature = "dev")))]
 fn build_degraded_router(error_json: String) -> Router {
     use axum::{
         body::Body,
