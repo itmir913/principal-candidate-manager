@@ -4,7 +4,8 @@
  * 판별력의 소재: 소스 글자를 읽는 검사다 — jsdom 은 Tailwind CSS 를 만들지 않아 실제 줄바꿈은
  * 볼 수 없다. 잡는 것은 ① style.css 의 기본 규칙이 지워지는 것 ② 허용 목록에 없는 단추가
  * 줄바꿈을 되살리는 것 ③ 다른 CSS 가 단추에 white-space 를 거는 것이다.
- * 좁은 칸에서 nowrap 때문에 넘치는지는 잡지 못한다.
+ * 잡지 못하는 것: 좁은 칸에서 nowrap 때문에 넘치는 것, script 의 값으로 주는 class·style,
+ * 선택자에 button·data-role·.btn 이 없는 CSS 가 단추에 닿는 것, @apply.
  */
 import { describe, it, expect } from 'vitest'
 import { readFileSync, readdirSync } from 'node:fs'
@@ -27,13 +28,13 @@ const MAY_WRAP = {
   'components/common/HelpBox.vue': ['{{ title }}'],
 }
 
-const BUTTON = /<(button|label)\b((?:[^>"']|"[^"]*"|'[^']*')*)>([\s\S]*?)<\/\1>/g
+const BUTTON = /<(button|label|a)\b((?:[^>"']|"[^"]*"|'[^']*')*)>([\s\S]*?)<\/\1>/g
 const WRAPS = /whitespace-(?!nowrap)[a-z-]+|white-space\s*:(?!\s*nowrap)|whiteSpace|text-wrap|(?<![\w-])break-(all|words)/
 
 describe('단추 줄바꿈', () => {
   it('style.css 의 base 층이 단추를 nowrap 으로 둔다', () => {
     const css = stripComments(read(join(SRC, 'style.css')))
-    expect(css).toMatch(/@layer base\s*\{\s*button,\s*label\[data-role\]\s*\{\s*white-space:\s*nowrap;\s*\}/)
+    expect(css).toMatch(/@layer base\s*\{\s*button,\s*label\[data-role\],\s*a\[data-role\]\s*\{\s*white-space:\s*nowrap;\s*\}/)
   })
 
   it('허용 목록 밖의 단추는 줄바꿈을 되살리지 않는다', () => {
@@ -41,8 +42,8 @@ describe('단추 줄바꿈', () => {
     for (const file of files('.vue')) {
       const name = rel(file)
       for (const [, tag, attrs, body] of stripComments(read(file)).matchAll(BUTTON)) {
-        if (tag === 'label' && !attrs.includes('data-role')) continue
-        if (!WRAPS.test(attrs)) continue
+        if (tag !== 'button' && !attrs.includes('data-role')) continue
+        if (!WRAPS.test(attrs + body)) continue
         const key = (MAY_WRAP[name] ?? []).find((k) => body.includes(k))
         ;(found[name] ??= []).push(key ?? `허용 목록에 없음: ${body.trim().slice(0, 40)}`)
       }
