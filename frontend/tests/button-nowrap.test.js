@@ -16,6 +16,8 @@ const files = (ext) => readdirSync(SRC, { recursive: true })
   .filter((f) => f.endsWith(ext))
   .map((f) => join(SRC, f))
 const read = (p) => readFileSync(p, 'utf8')
+// CI 는 Windows 다 — 경로 구분자를 맞춰야 허용 목록의 키와 비교된다
+const rel = (p) => relative(SRC, p).replaceAll('\\', '/')
 const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/<!--[\s\S]*?-->/g, '')
 
 // 긴 글을 담아 줄바꿈해야 하는 단추. 값은 그 단추 안에 있는 글자다.
@@ -37,7 +39,7 @@ describe('단추 줄바꿈', () => {
   it('허용 목록 밖의 단추는 줄바꿈을 되살리지 않는다', () => {
     const found = {}
     for (const file of files('.vue')) {
-      const name = relative(SRC, file)
+      const name = rel(file)
       for (const [, tag, attrs, body] of stripComments(read(file)).matchAll(BUTTON)) {
         if (tag === 'label' && !attrs.includes('data-role')) continue
         if (!WRAPS.test(attrs)) continue
@@ -55,7 +57,7 @@ describe('단추 줄바꿈', () => {
       if (file.endsWith('.vue')) css = [...css.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n')
       for (const [, selector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
         if (!/(white-space|text-wrap)\s*:(?!\s*nowrap)/.test(body)) continue
-        if (/button|data-role|\.btn/.test(selector)) offenders.push(`${relative(SRC, file)}: ${selector.trim()}`)
+        if (/button|data-role|\.btn/.test(selector)) offenders.push(`${rel(file)}: ${selector.trim()}`)
       }
     }
     expect(offenders).toEqual([])
