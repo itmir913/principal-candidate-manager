@@ -249,7 +249,7 @@
             <div v-for="d in CALC_TYPE_DESCS" :key="d.key"
                  class="tile-flat rounded-lg text-base"
                  style="padding: 12px 14px; border: 1px solid var(--color-line);">
-              <p class="font-semibold" style="color: var(--color-ink); margin: 0 0 4px;">{{ d.label }}</p>
+              <p class="font-semibold whitespace-nowrap" style="color: var(--color-ink); margin: 0 0 4px;">{{ d.label }}</p>
               <p style="color: var(--color-ink-faint); margin: 0; line-height: 1.5;">{{ d.desc }}</p>
             </div>
           </div>
@@ -260,7 +260,7 @@
             <div v-for="d in LOOKUP_SCOPE_DESCS" :key="d.key"
                  class="tile-flat rounded-lg text-base"
                  style="padding: 12px 14px; border: 1px solid var(--color-line);">
-              <p class="font-semibold" style="color: var(--color-ink); margin: 0 0 4px;">{{ d.label }}</p>
+              <p class="font-semibold whitespace-nowrap" style="color: var(--color-ink); margin: 0 0 4px;">{{ d.label }}</p>
               <p style="color: var(--color-ink-faint); margin: 0; line-height: 1.5;">{{ d.desc }}</p>
             </div>
           </div>

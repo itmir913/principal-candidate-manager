@@ -127,6 +127,10 @@
 }
 
 @layer base {
+    /* 단추 글자는 쪼개지지 않는다("취/소"). 사용자 입력처럼 긴 글을 담는 단추는
+       `whitespace-normal` 로 되돌린다 */
+    button, label[data-role] { white-space: nowrap; }
+
     .overflow-x-auto,
     .overflow-y-auto {
         scrollbar-width: none;

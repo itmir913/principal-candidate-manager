@@ -246,7 +246,7 @@
                       </div>
                       <button
                         v-else
-                        class="text-base text-left"
+                        class="text-base text-left whitespace-normal"
                         style="border: none; background: none; color: var(--color-ink-soft); cursor: pointer; padding: 0; text-decoration: underline dotted var(--color-ink-ghost); text-underline-offset: 3px;"
                         title="학과명 수정 (점수에 영향 없음)"
                         @click="startEdit(r)"
