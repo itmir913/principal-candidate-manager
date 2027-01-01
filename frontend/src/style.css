@@ -12,6 +12,106 @@
     --container-4xl: 1200px;
 }
 
+/*
+ * 디자인 토큰. 화면(.vue)의 색 리터럴(hex·rgb·white)과 그림자는 여기 이름으로 쓴다.
+ * Tailwind 팔레트 클래스(slate, blue, red)는 아직 화면에 남아 있다.
+ * 흰색·회색은 쓰임새(ink=글자, surface=면, line=선)로 나눈다 — 면만 바꿔도 글자가 따라오지 않게.
+ * `static`: 인라인 style 의 var() 만 쓰는 토큰도 빌드 결과에 반드시 남긴다.
+ */
+@theme static {
+    --color-brand: #2563eb;
+    --color-brand-deep: #1e40af;
+    --color-brand-light: #3b82f6;
+    --color-brand-line: #bfdbfe;
+    --color-brand-line-strong: #93c5fd;
+    --color-brand-soft: #eff6ff;
+    --color-brand-strong: #1d4ed8;
+    --color-brand-tint: #dbeafe;
+    --color-canvas: #eeecea;
+    --color-caution: #d97706;
+    --color-caution-deep: #78350f;
+    --color-caution-ink: #92400e;
+    --color-caution-light: #fbbf24;
+    --color-caution-line: #fde68a;
+    --color-caution-line-strong: #fcd34d;
+    --color-caution-max: #5c320a;
+    --color-caution-soft: #fffbeb;
+    --color-caution-strong: #b45309;
+    --color-caution-tint: #fef3c7;
+    --color-control-busy: #94a3b8;
+    --color-control-ink: #1e293b;
+    --color-danger: #ef4444;
+    --color-danger-deep: #b91c1c;
+    --color-danger-ink: #991b1b;
+    --color-danger-light: #f87171;
+    --color-danger-line: #fecaca;
+    --color-danger-line-strong: #fca5a5;
+    --color-danger-max: #7f1d1d;
+    --color-danger-soft: #fef2f2;
+    --color-danger-strong: #dc2626;
+    --color-danger-tint: #fee2e2;
+    --color-emerald: #059669;
+    --color-indigo: #4f46e5;
+    --color-ink: #1e293b;
+    --color-ink-body: #374151;
+    --color-ink-faint: #64748b;
+    --color-ink-ghost: #cbd5e1;
+    --color-ink-invert: white;
+    --color-ink-max: #0f172a;
+    --color-ink-muted: #94a3b8;
+    --color-ink-pale: #e2e8f0;
+    --color-ink-soft: #475569;
+    --color-ink-strong: #334155;
+    --color-line: #e2e8f0;
+    --color-line-invert: white;
+    --color-line-soft: #f1f5f9;
+    --color-line-stone: #d4d0cc;
+    --color-line-strong: #cbd5e1;
+    --color-line-warm: #e8e5e2;
+    --color-orange-deep: #7c2d12;
+    --color-orange-ink: #9a3412;
+    --color-orange-line: #fed7aa;
+    --color-orange-soft: #fff7ed;
+    --color-row-hover: rgba(15, 23, 42, 0.06);
+    --color-scrim: rgba(0,0,0,0.35);
+    --color-scrim-strong: rgba(0,0,0,0.4);
+    --color-sky-ink: #0c4a6e;
+    --color-sky-line: #bae6fd;
+    --color-sky-soft: #f0f9ff;
+    --color-sky-strong: #0369a1;
+    --color-sky-tint: #e0f2fe;
+    --color-success: #16a34a;
+    --color-success-ink: #166534;
+    --color-success-light: #4ade80;
+    --color-success-line: #bbf7d0;
+    --color-success-line-strong: #86efac;
+    --color-success-mid: #22c55e;
+    --color-success-soft: #f0fdf4;
+    --color-success-strong: #15803d;
+    --color-success-tint: #dcfce7;
+    --color-surface: white;
+    --color-surface-muted: #f1f5f9;
+    --color-surface-strong: #e2e8f0;
+    --color-surface-subtle: #fafafa;
+    --color-surface-sunken: #f8fafc;
+    --color-surface-warm: #f5f3f0;
+    --color-violet: #7c3aed;
+    --color-violet-line: #e9d5ff;
+    --color-violet-line-strong: #d8b4fe;
+    --color-violet-soft: #faf5ff;
+    --color-violet-tint: #f3e8ff;
+    --color-yellow-line: #fef08a;
+    --color-yellow-soft: #fefce8;
+    --color-yellow-tint: #fef9c3;
+
+    --shadow-panel: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04);
+    --shadow-panel-flat: 0 1px 4px rgba(0,0,0,0.07);
+    --shadow-popover: 0 8px 32px rgba(0,0,0,0.15);
+    --shadow-popover-strong: 0 8px 32px rgba(0,0,0,0.2);
+    --shadow-raised: 0 8px 40px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.05);
+    --shadow-hairline: 0 1px 3px rgba(0,0,0,0.06);
+}
+
 @layer base {
     .overflow-x-auto,
     .overflow-y-auto {

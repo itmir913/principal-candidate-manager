@@ -3,8 +3,8 @@
 
     <!-- 페이지 헤더 -->
     <div class="mb-5">
-      <p class="text-base mb-1" style="color: #94a3b8;">관리자</p>
-      <h1 class="text-2xl font-semibold" style="color: #1e293b; margin: 0;">라운드 관리</h1>
+      <p class="text-base mb-1" style="color: var(--color-ink-muted);">관리자</p>
+      <h1 class="text-2xl font-semibold" style="color: var(--color-ink); margin: 0;">라운드 관리</h1>
     </div>
 
     <!-- 빈 상태 도움말은 "라운드가 없다"가 확인됐을 때만 — 목록을 못 받았을 때 rounds 가 비는 것은
@@ -23,10 +23,10 @@
       <!-- ── 좌측: 라운드 목록 ────────────────────────────────── -->
       <div class="flex-shrink-0 flex flex-col w-full lg:w-[300px]">
         <div class="flex items-center justify-between mb-4">
-          <h2 class="text-lg font-semibold" style="color: #1e293b;">라운드 목록</h2>
+          <h2 class="text-lg font-semibold" style="color: var(--color-ink);">라운드 목록</h2>
           <button
             class="text-base font-medium rounded-lg whitespace-nowrap disabled:opacity-40"
-            style="padding: 7px 14px; border: none; background: #2563eb; color: white; cursor: pointer;"
+            style="padding: 7px 14px; border: none; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
             :disabled="openRoundLocked"
             @click="handleOpenRound"
           >+ 라운드 열기</button>
@@ -38,22 +38,22 @@
             :key="r.id"
             class="rounded-xl transition-all"
             :style="{
-              background: 'white',
-              border: selected?.id === r.id ? '1px solid #93c5fd' : '1px solid #e2e8f0',
-              boxShadow: '0 1px 4px rgba(0,0,0,0.07)',
+              background: 'var(--color-surface)',
+              border: selected?.id === r.id ? '1px solid var(--color-brand-line-strong)' : '1px solid var(--color-line)',
+              boxShadow: 'var(--shadow-panel-flat)',
             }"
           >
             <!-- 클릭 영역 -->
             <div class="cursor-pointer" style="padding: 14px 16px;" @click="selectRound(r)">
-              <p class="text-lg font-semibold" style="color: #1e293b; margin: 0;">{{ r.id }}차 라운드</p>
+              <p class="text-lg font-semibold" style="color: var(--color-ink); margin: 0;">{{ r.id }}차 라운드</p>
 
               <div class="mt-1.5 flex items-center justify-start gap-2">
                 <span
                   class="text-base font-medium"
                   style="padding: 2px 10px; border-radius: 999px; white-space: nowrap;"
                   :style="{
-                    background: r.status === 'OPEN' ? '#dcfce7' : r.status === 'CLOSED' ? '#dbeafe' : '#f3e8ff',
-                    color:      r.status === 'OPEN' ? '#15803d' : r.status === 'CLOSED' ? '#1d4ed8' : '#7c3aed',
+                    background: r.status === 'OPEN' ? 'var(--color-success-tint)' : r.status === 'CLOSED' ? 'var(--color-brand-tint)' : 'var(--color-violet-tint)',
+                    color:      r.status === 'OPEN' ? 'var(--color-success-strong)' : r.status === 'CLOSED' ? 'var(--color-brand-strong)' : 'var(--color-violet)',
                   }"
                 >
                   {{ roundStatusLabel(r.status) }}
@@ -63,10 +63,10 @@
                 <span
                   v-if="r.needs_recalc"
                   class="text-xs font-semibold rounded-full whitespace-nowrap"
-                  style="padding: 3px 9px; background: #fef3c7; color: #b45309; border: 1px solid #fde68a;"
+                  style="padding: 3px 9px; background: var(--color-caution-tint); color: var(--color-caution-strong); border: 1px solid var(--color-caution-line);"
                 >재계산 필요</span>
 
-                <span class="text-base" style="color: #94a3b8;">
+                <span class="text-base" style="color: var(--color-ink-muted);">
                   <template v-if="r.status === 'OPEN'">{{ fmtDt(r.opened_at) }}</template>
                   <template v-else-if="r.status === 'CLOSED'">{{ fmtDt(r.closed_at) }}</template>
                   <template v-else-if="r.status === 'FINALIZED'">{{ fmtDt(r.finalized_at) }}</template>
@@ -77,10 +77,10 @@
           </div>
 
           <!-- 로드 오류 — 서버 오류를 "라운드 없음" 빈 상태로 위장하지 않는다 -->
-          <div v-if="roundsLoadError" class="text-base text-center" style="padding: 32px 12px; color: #991b1b;">
+          <div v-if="roundsLoadError" class="text-base text-center" style="padding: 32px 12px; color: var(--color-danger-ink);">
             라운드 목록을 불러오지 못했습니다:<br>{{ roundsLoadError }}
           </div>
-          <div v-else-if="rounds.length === 0" class="text-base text-center" style="padding: 32px 0; color: #94a3b8;">
+          <div v-else-if="rounds.length === 0" class="text-base text-center" style="padding: 32px 0; color: var(--color-ink-muted);">
             라운드 없음
           </div>
         </div>
@@ -89,21 +89,21 @@
       <!-- ── 우측: 라운드 상세 ──────────────────────────────────── -->
       <div class="flex-1 min-w-0">
         <div v-if="!selected" class="flex items-center justify-center" style="height: 240px;">
-          <p class="text-base" style="color: #94a3b8;">라운드를 선택하거나 새 라운드를 열어주세요</p>
+          <p class="text-base" style="color: var(--color-ink-muted);">라운드를 선택하거나 새 라운드를 열어주세요</p>
         </div>
 
         <template v-else>
           <div class="rounded-xl mb-5"
-            style="padding: 18px 22px; background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04);">
+            style="padding: 18px 22px; background: var(--color-surface); box-shadow: var(--shadow-panel);">
             <div class="flex items-center gap-3 flex-wrap">
-              <span class="text-xl font-bold" style="color: #1e293b;">{{ selected.id }}차 라운드</span>
+              <span class="text-xl font-bold" style="color: var(--color-ink);">{{ selected.id }}차 라운드</span>
               <span
                   class="text-base font-semibold"
                   style="padding: 4px 14px; border: 1px solid; border-radius: 999px;"
                   :style="{
-                    background:  selected.status === 'OPEN' ? '#dcfce7' : selected.status === 'CLOSED' ? '#dbeafe' : '#f3e8ff',
-                    color:       selected.status === 'OPEN' ? '#15803d' : selected.status === 'CLOSED' ? '#1d4ed8' : '#7c3aed',
-                    borderColor: selected.status === 'OPEN' ? '#bbf7d0' : selected.status === 'CLOSED' ? '#bfdbfe' : '#e9d5ff'
+                    background:  selected.status === 'OPEN' ? 'var(--color-success-tint)' : selected.status === 'CLOSED' ? 'var(--color-brand-tint)' : 'var(--color-violet-tint)',
+                    color:       selected.status === 'OPEN' ? 'var(--color-success-strong)' : selected.status === 'CLOSED' ? 'var(--color-brand-strong)' : 'var(--color-violet)',
+                    borderColor: selected.status === 'OPEN' ? 'var(--color-success-line)' : selected.status === 'CLOSED' ? 'var(--color-brand-line)' : 'var(--color-violet-line)'
                   }"
               >
                 {{ roundStatusLabel(selected.status) }}</span>
@@ -112,7 +112,7 @@
               <template v-if="selected.status === 'OPEN'">
                 <button
                   class="text-base font-medium rounded-lg whitespace-nowrap disabled:opacity-40"
-                  style="padding: 4px 14px; border: 1px solid #fca5a5; background: white; color: #ef4444; cursor: pointer;"
+                  style="padding: 4px 14px; border: 1px solid var(--color-danger-line-strong); background: var(--color-surface); color: var(--color-danger); cursor: pointer;"
                   :disabled="roundActing"
                   @click="handleCloseRound(selected.id)"
                 >종료하기</button>
@@ -120,13 +120,13 @@
               <template v-else-if="selected.status === 'CLOSED'">
                 <button
                   class="text-base font-medium rounded-lg whitespace-nowrap disabled:opacity-40"
-                  style="padding: 4px 14px; border: 1px solid #e2e8f0; background: white; color: #64748b; cursor: pointer;"
+                  style="padding: 4px 14px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-faint); cursor: pointer;"
                   :disabled="roundActing"
                   @click="handleReopenRound(selected.id)"
                 >다시 열기</button>
                 <button
                   class="text-base font-medium rounded-lg whitespace-nowrap disabled:opacity-40"
-                  style="padding: 4px 14px; border: 1px solid #d8b4fe; background: white; color: #7c3aed; cursor: pointer;"
+                  style="padding: 4px 14px; border: 1px solid var(--color-violet-line-strong); background: var(--color-surface); color: var(--color-violet); cursor: pointer;"
                   :disabled="roundActing"
                   @click="handleFinalizeRound(selected.id)"
                 >마감하기</button>
@@ -134,9 +134,9 @@
 
               <!-- 날짜 -->
               <div class="w-full flex gap-1 items-center flex-wrap">
-              <span class="text-base" style="color: #94a3b8;">{{ fmtDt(selected.opened_at) }} 개시</span>
-              <span v-if="selected.closed_at" class="text-base" style="color: #94a3b8;">→ {{ fmtDt(selected.closed_at) }} 입력 종료</span>
-              <span v-if="selected.finalized_at" class="text-base" style="color: #94a3b8;">→ {{ fmtDt(selected.finalized_at) }} 최종 마감</span>
+              <span class="text-base" style="color: var(--color-ink-muted);">{{ fmtDt(selected.opened_at) }} 개시</span>
+              <span v-if="selected.closed_at" class="text-base" style="color: var(--color-ink-muted);">→ {{ fmtDt(selected.closed_at) }} 입력 종료</span>
+              <span v-if="selected.finalized_at" class="text-base" style="color: var(--color-ink-muted);">→ {{ fmtDt(selected.finalized_at) }} 최종 마감</span>
               </div>
             </div>
           </div>
@@ -145,27 +145,27 @@
           <div
             v-if="detailLoadError"
             class="rounded-xl mb-5 text-base"
-            style="padding: 14px 18px; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b;"
+            style="padding: 14px 18px; background: var(--color-danger-soft); border: 1px solid var(--color-danger-line); color: var(--color-danger-ink);"
           >이 라운드의 일부 정보를 불러오지 못했습니다 — {{ detailLoadError }}</div>
 
           <!-- OPEN 라운드 담임 확정 현황 -->
           <div
             v-if="selected.status === 'OPEN' && confirmationStatus"
             class="rounded-xl mb-5"
-            style="padding: 18px 22px; background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04);"
+            style="padding: 18px 22px; background: var(--color-surface); box-shadow: var(--shadow-panel);"
           >
-            <p class="text-base font-semibold mb-3" style="color: #475569; text-transform: uppercase; letter-spacing: 0.05em;">담임 입력 확정 현황</p>
+            <p class="text-base font-semibold mb-3" style="color: var(--color-ink-soft); text-transform: uppercase; letter-spacing: 0.05em;">담임 입력 확정 현황</p>
             <template v-if="confirmationStatus.classes.filter(c => !c.confirmed).length === 0">
-              <p class="text-base font-semibold" style="color: #15803d;">✓ 모든 학급이 입력을 확정했습니다</p>
+              <p class="text-base font-semibold" style="color: var(--color-success-strong);">✓ 모든 학급이 입력을 확정했습니다</p>
             </template>
             <template v-else>
-              <p class="text-base mb-2" style="color: #475569;">
+              <p class="text-base mb-2" style="color: var(--color-ink-soft);">
                 확정:
-                <span class="font-semibold" style="color: #1e293b;">
+                <span class="font-semibold" style="color: var(--color-ink);">
                   {{ confirmationStatus.classes.filter(c => c.confirmed).length }} / {{ confirmationStatus.classes.length }} 학급
                 </span>
               </p>
-              <p class="text-base" style="color: #d97706;">
+              <p class="text-base" style="color: var(--color-caution);">
                 미확정: {{ confirmationStatus.classes.filter(c => !c.confirmed).map(classLabel).join(', ') }}
               </p>
             </template>
@@ -182,15 +182,15 @@
           />
 
           <!-- 서브탭 -->
-          <div class="flex mb-5" style="border-bottom: 1px solid #e2e8f0;">
+          <div class="flex mb-5" style="border-bottom: 1px solid var(--color-line);">
             <button
               v-for="t in subTabs"
               :key="t.key"
               class="text-base font-medium transition-colors"
               style="padding: 10px 20px; border: none; background: none; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px;"
               :style="{
-                borderBottomColor: view === t.key ? '#2563eb' : 'transparent',
-                color: view === t.key ? '#2563eb' : '#64748b',
+                borderBottomColor: view === t.key ? 'var(--color-brand)' : 'transparent',
+                color: view === t.key ? 'var(--color-brand)' : 'var(--color-ink-faint)',
                 fontWeight: view === t.key ? '600' : '400',
               }"
               @click="view = t.key"
@@ -200,27 +200,27 @@
           <!-- ── 지원 현황 탭 ──────────────────────────────── -->
           <div v-if="view === 'apps'">
             <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
-              <span class="text-base" style="color: #64748b;">총 {{ apps.length }}건</span>
+              <span class="text-base" style="color: var(--color-ink-faint);">총 {{ apps.length }}건</span>
               <div v-if="selected.status === 'CLOSED'" class="flex items-center gap-3">
                 <span v-if="calcMsg" class="text-base font-medium"
-                  :style="{ color: calcMsg.ok ? '#16a34a' : '#ef4444' }">{{ calcMsg.text }}</span>
+                  :style="{ color: calcMsg.ok ? 'var(--color-success)' : 'var(--color-danger)' }">{{ calcMsg.text }}</span>
                 <button
                   class="text-base font-semibold rounded-lg whitespace-nowrap disabled:opacity-40"
-                  style="padding: 9px 18px; border: none; background: #4f46e5; color: white; cursor: pointer;"
+                  style="padding: 9px 18px; border: none; background: var(--color-indigo); color: var(--color-ink-invert); cursor: pointer;"
                   :disabled="calcLoading || apps.length === 0"
                   @click="handleCalculate"
                 >{{ calcLoading ? '계산 중…' : '점수 전체 재계산' }}</button>
               </div>
             </div>
 
-            <div v-if="apps.length === 0" class="text-base text-center" style="padding: 48px 0; color: #94a3b8;">
+            <div v-if="apps.length === 0" class="text-base text-center" style="padding: 48px 0; color: var(--color-ink-muted);">
               지원자가 없습니다
             </div>
 
             <div v-for="(group, key) in appsByUniv" :key="key" class="mb-6">
-              <h4 class="text-base font-semibold mb-3" style="color: #1e293b;">{{ key }}</h4>
+              <h4 class="text-base font-semibold mb-3" style="color: var(--color-ink);">{{ key }}</h4>
               <div class="rounded-xl overflow-hidden"
-                style="background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04);">
+                style="background: var(--color-surface); box-shadow: var(--shadow-panel);">
                 <div class="overflow-x-auto">
                   <table style="border-collapse: collapse; table-layout: fixed; width: 100%; min-width: 910px;">
                     <colgroup>
@@ -234,15 +234,15 @@
                       <col style="width: 70px;">
                     </colgroup>
                     <thead>
-                      <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;">
-                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: #475569;">학생코드</th>
-                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: #475569;">학생 이름</th>
-                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: #475569;">구분</th>
-                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: #475569;">모집단위</th>
-                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: #475569;">지원 학과</th>
-                        <th class="text-base font-semibold text-center" style="padding: 13px 18px; color: #475569;">추천</th>
-                        <th class="text-base font-semibold text-center" style="padding: 13px 18px; color: #475569;">포기처리</th>
-                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: #475569;">총점</th>
+                      <tr style="background: var(--color-surface-sunken); border-bottom: 1px solid var(--color-line);">
+                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">학생코드</th>
+                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">학생 이름</th>
+                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">구분</th>
+                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">모집단위</th>
+                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">지원 학과</th>
+                        <th class="text-base font-semibold text-center" style="padding: 13px 18px; color: var(--color-ink-soft);">추천</th>
+                        <th class="text-base font-semibold text-center" style="padding: 13px 18px; color: var(--color-ink-soft);">포기처리</th>
+                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">총점</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -251,26 +251,26 @@
                            Vue 가 갱신 때 DOM 노드를 잘못 재사용한다(실제 데이터에서 확인). -->
                       <tr v-for="app in group" :key="`${app.student_id}-${app.track_id}`"
                         class="hover:bg-slate-50"
-                        style="border-bottom: 1px solid #f1f5f9; transition: background 0.1s;">
-                        <td class="text-base" style="padding: 12px 18px; color: #475569;">
+                        style="border-bottom: 1px solid var(--color-line-soft); transition: background 0.1s;">
+                        <td class="text-base" style="padding: 12px 18px; color: var(--color-ink-soft);">
                           <span v-if="app.is_enrolled">{{ app.grade }}학년 {{ app.class_no }}반 {{ app.seq_no }}번</span>
                           <span v-else class="font-mono">{{ app.student_code }}</span>
                         </td>
-                        <td class="text-base font-medium" style="padding: 12px 18px; color: #1e293b;">{{ app.name }}</td>
+                        <td class="text-base font-medium" style="padding: 12px 18px; color: var(--color-ink);">{{ app.name }}</td>
                         <td style="padding: 12px 18px;">
                           <span class="text-base font-medium"
-                            :style="{ color: app.is_enrolled ? '#16a34a' : '#94a3b8' }">
+                            :style="{ color: app.is_enrolled ? 'var(--color-success)' : 'var(--color-ink-muted)' }">
                             {{ app.is_enrolled ? '재학생' : '졸업생' }}
                           </span>
                         </td>
-                        <td class="text-base" style="padding: 12px 18px; color: #1e293b;">{{ app.track_name }}</td>
+                        <td class="text-base" style="padding: 12px 18px; color: var(--color-ink);">{{ app.track_name }}</td>
                         <!-- 학과명은 점수에 영향이 없어 라운드 상태와 무관하게 고칠 수 있다 (이슈 #32) -->
-                        <td class="text-base" style="padding: 12px 18px; color: #475569;" @click.stop>
+                        <td class="text-base" style="padding: 12px 18px; color: var(--color-ink-soft);" @click.stop>
                           <div v-if="isEditingDept(app)" class="flex flex-col gap-1.5" style="min-width: 0;">
                             <input
                               v-model="editingDeptName"
                               class="text-base"
-                              style="padding: 4px 10px; border: 1px solid #93c5fd; border-radius: 6px; width: 100%; min-width: 0; box-sizing: border-box;"
+                              style="padding: 4px 10px; border: 1px solid var(--color-brand-line-strong); border-radius: 6px; width: 100%; min-width: 0; box-sizing: border-box;"
                               placeholder="학과명"
                               @keyup.enter="saveDept(app)"
                               @keyup.esc="cancelDeptEdit"
@@ -278,13 +278,13 @@
                             <div class="flex gap-1.5 flex-wrap">
                               <button
                                 class="text-base whitespace-nowrap"
-                                style="flex: 0 0 auto; padding: 4px 10px; border: 1px solid #2563eb; border-radius: 6px; background: #2563eb; color: white; cursor: pointer;"
+                                style="flex: 0 0 auto; padding: 4px 10px; border: 1px solid var(--color-brand); border-radius: 6px; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
                                 :disabled="savingDept || !editingDeptName.trim()"
                                 @click="saveDept(app)"
                               >저장</button>
                               <button
                                 class="text-base whitespace-nowrap"
-                                style="flex: 0 0 auto; padding: 4px 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: white; color: #64748b; cursor: pointer;"
+                                style="flex: 0 0 auto; padding: 4px 10px; border: 1px solid var(--color-line-strong); border-radius: 6px; background: var(--color-surface); color: var(--color-ink-faint); cursor: pointer;"
                                 :disabled="savingDept"
                                 @click="cancelDeptEdit"
                               >취소</button>
@@ -293,30 +293,30 @@
                           <button
                             v-else
                             class="text-base text-left"
-                            style="border: none; background: none; color: #475569; cursor: pointer; padding: 0; text-decoration: underline dotted #cbd5e1; text-underline-offset: 3px;"
+                            style="border: none; background: none; color: var(--color-ink-soft); cursor: pointer; padding: 0; text-decoration: underline dotted var(--color-ink-ghost); text-underline-offset: 3px;"
                             title="학과명 수정 (점수에 영향 없음)"
                             @click="startDeptEdit(app)"
                           >{{ app.department_name || '—' }}</button>
                         </td>
                         <td class="text-base text-center" style="padding: 12px 18px;">
-                          <span v-if="app.abandoned" style="color: #cbd5e1;">-</span>
+                          <span v-if="app.abandoned" style="color: var(--color-ink-ghost);">-</span>
                           <span v-else-if="selected.status === 'FINALIZED' && app.recommended"
-                            class="text-base font-semibold" style="color: #16a34a;">추천 확정</span>
+                            class="text-base font-semibold" style="color: var(--color-success);">추천 확정</span>
                           <span v-else-if="selected.status === 'FINALIZED' && !app.recommended"
-                            class="text-base font-semibold" style="color: #ef4444;">미선발</span>
-                          <span v-else style="color: #cbd5e1;">-</span>
+                            class="text-base font-semibold" style="color: var(--color-danger);">미선발</span>
+                          <span v-else style="color: var(--color-ink-ghost);">-</span>
                         </td>
                         <td class="text-center" style="padding: 12px 18px;">
-                          <span v-if="app.abandoned" class="text-base font-semibold" style="color: #ef4444;">포기됨</span>
+                          <span v-if="app.abandoned" class="text-base font-semibold" style="color: var(--color-danger);">포기됨</span>
                           <button
                             v-else-if="selected.status === 'FINALIZED' && app.recommended"
                             class="text-base rounded-lg whitespace-nowrap"
-                            style="padding: 5px 12px; border: 1px solid #fca5a5; background: white; color: #ef4444; cursor: pointer;"
+                            style="padding: 5px 12px; border: 1px solid var(--color-danger-line-strong); background: var(--color-surface); color: var(--color-danger); cursor: pointer;"
                             @click="handleAbandon(app)"
                           >포기하기</button>
-                          <span v-else style="color: #cbd5e1;">-</span>
+                          <span v-else style="color: var(--color-ink-ghost);">-</span>
                         </td>
-                        <td class="text-base text-left font-semibold" style="padding: 12px 18px; color: #1e293b;">
+                        <td class="text-base text-left font-semibold" style="padding: 12px 18px; color: var(--color-ink);">
                           {{ appTotalScore(app) }}
                         </td>
                       </tr>
@@ -334,7 +334,7 @@
             <div
               v-if="selected.needs_recalc"
               class="text-base rounded-lg mb-3"
-              style="padding: 12px 14px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e;"
+              style="padding: 12px 14px; background: var(--color-caution-soft); border: 1px solid var(--color-caution-line); color: var(--color-caution-ink);"
             >
               라운드 종료 후 기초 데이터가 변경되어 <strong>표시된 총점·순위가 최신이 아닙니다.</strong>
               위의 "점수 전체 재계산"을 눌러 반영하세요. 재계산 전에는 추천 확정(수동·자동)과 라운드 마감이 차단됩니다.
@@ -344,7 +344,7 @@
                 <select
                   v-model="selectedTrackId"
                   class="text-base rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
-                  style="border: 1px solid #e2e8f0; padding: 9px 12px; color: #1e293b;"
+                  style="border: 1px solid var(--color-line); padding: 9px 12px; color: var(--color-ink);"
                 >
                   <option value="">전체 대학</option>
                   <option v-for="t in tracksInRound" :key="t.id" :value="t.id">
@@ -353,26 +353,26 @@
                 </select>
                 <button
                   class="text-base font-medium rounded-lg whitespace-nowrap"
-                  style="padding: 9px 16px; border: 1px solid #e2e8f0; background: white; color: #475569; cursor: pointer;"
+                  style="padding: 9px 16px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-soft); cursor: pointer;"
                   @click="refreshResults"
                 >새로고침</button>
-                <span style="color: #cbd5e1; user-select: none;">|</span>
+                <span style="color: var(--color-ink-ghost); user-select: none;">|</span>
                 <button
                   v-if="selected.status === 'CLOSED'"
                   class="text-base font-semibold rounded-lg whitespace-nowrap disabled:opacity-40"
-                  style="padding: 9px 16px; border: none; background: #d97706; color: white; cursor: pointer;"
+                  style="padding: 9px 16px; border: none; background: var(--color-caution); color: var(--color-ink-invert); cursor: pointer;"
                   :disabled="autoRecommendActing"
                   @click="handleAutoRecommend"
                 >자동 추천 확정</button>
                 <button
                   class="text-base font-medium rounded-lg whitespace-nowrap disabled:opacity-40"
-                  style="padding: 9px 16px; border: none; background: #059669; color: white; cursor: pointer;"
+                  style="padding: 9px 16px; border: none; background: var(--color-emerald); color: var(--color-ink-invert); cursor: pointer;"
                   :disabled="results.length === 0 || downloading"
                   @click="downloadExcel"
                 >이 라운드 지원자 명단</button>
                 <button
                   class="text-base font-medium rounded-lg whitespace-nowrap disabled:opacity-40"
-                  style="padding: 9px 16px; border: none; background: #2563eb; color: white; cursor: pointer;"
+                  style="padding: 9px 16px; border: none; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
                   :disabled="selected.status !== 'FINALIZED' || downloadingSummary"
                   @click="downloadSummary"
                 >이 라운드 선발 현황</button>
@@ -384,9 +384,9 @@
                   :style="{
                     padding: '6px 14px', cursor: 'pointer',
                     border: '1px solid',
-                    borderColor: rankView === 'track' ? '#2563eb' : '#e2e8f0',
-                    background: rankView === 'track' ? '#2563eb' : 'white',
-                    color: rankView === 'track' ? 'white' : '#475569',
+                    borderColor: rankView === 'track' ? 'var(--color-brand)' : 'var(--color-line)',
+                    background: rankView === 'track' ? 'var(--color-brand)' : 'var(--color-surface)',
+                    color: rankView === 'track' ? 'var(--color-ink-invert)' : 'var(--color-ink-soft)',
                   }"
                   @click="rankView = 'track'"
                 >모집단위별 순위</button>
@@ -395,9 +395,9 @@
                   :style="{
                     padding: '6px 14px', cursor: 'pointer',
                     border: '1px solid',
-                    borderColor: rankView === 'univ' ? '#2563eb' : '#e2e8f0',
-                    background: rankView === 'univ' ? '#2563eb' : 'white',
-                    color: rankView === 'univ' ? 'white' : '#475569',
+                    borderColor: rankView === 'univ' ? 'var(--color-brand)' : 'var(--color-line)',
+                    background: rankView === 'univ' ? 'var(--color-brand)' : 'var(--color-surface)',
+                    color: rankView === 'univ' ? 'var(--color-ink-invert)' : 'var(--color-ink-soft)',
                   }"
                   @click="rankView = 'univ'"
                 >대학 전체 순위</button>
@@ -405,40 +405,40 @@
             </div>
 
             <!-- 자동 추천 확정 결과 표시 -->
-            <div v-if="autoRecommendResult" class="mb-5 rounded-xl" style="padding: 16px 20px; background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04);">
-              <div v-if="autoRecommendScope" class="text-base mb-2" style="color: #64748b;">
+            <div v-if="autoRecommendResult" class="mb-5 rounded-xl" style="padding: 16px 20px; background: var(--color-surface); box-shadow: var(--shadow-panel);">
+              <div v-if="autoRecommendScope" class="text-base mb-2" style="color: var(--color-ink-faint);">
                 처리 범위: {{ autoRecommendScope }}
               </div>
-              <div v-if="autoRecommendResult.confirmed.length > 0" class="text-base font-semibold mb-2" style="color: #15803d;">
+              <div v-if="autoRecommendResult.confirmed.length > 0" class="text-base font-semibold mb-2" style="color: var(--color-success-strong);">
                 {{ autoRecommendResult.confirmed.length }}개 모집단위 {{ autoRecommendResult.confirmed.reduce((s, c) => s + c.count, 0) }}명 추천 확정
               </div>
-              <div v-if="autoRecommendResult.confirmed.length === 0 && autoRecommendResult.manual.length === 0" class="text-base" style="color: #94a3b8;">
+              <div v-if="autoRecommendResult.confirmed.length === 0 && autoRecommendResult.manual.length === 0" class="text-base" style="color: var(--color-ink-muted);">
                 자동 확정 대상 없음 (정원 소진 또는 후보 없음)
               </div>
-              <div v-if="autoRecommendResult.manual.length > 0" class="rounded-lg mt-2" style="padding: 12px 16px; background: #fffbeb; border: 1px solid #fcd34d;">
-                <p class="text-base font-semibold mb-2" style="color: #92400e;">수동 확인 필요</p>
+              <div v-if="autoRecommendResult.manual.length > 0" class="rounded-lg mt-2" style="padding: 12px 16px; background: var(--color-caution-soft); border: 1px solid var(--color-caution-line-strong);">
+                <p class="text-base font-semibold mb-2" style="color: var(--color-caution-ink);">수동 확인 필요</p>
                 <!-- 공백은 보간 안에 둔다 — `<template>` 첫 자식의 공백은 Vue 공백 정리가 지워
                      "가대학가모집단위"로 붙어 나왔다 -->
-                <div v-for="(m, i) in autoRecommendResult.manual" :key="i" class="text-base" style="color: #78350f;">
+                <div v-for="(m, i) in autoRecommendResult.manual" :key="i" class="text-base" style="color: var(--color-caution-deep);">
                   {{ m.univ_name }}{{ m.track_name ? ' ' + m.track_name : ' (대학 전체)' }} — {{ m.reason }}
                 </div>
               </div>
             </div>
 
-            <div v-if="results.length === 0" class="text-base text-center" style="padding: 48px 0; color: #94a3b8;">
+            <div v-if="results.length === 0" class="text-base text-center" style="padding: 48px 0; color: var(--color-ink-muted);">
               결과가 없습니다. 점수 계산을 먼저 실행하세요.
             </div>
 
             <div v-for="(group, key) in resultsByView" :key="key" class="mb-6">
               <div class="flex items-center gap-3 mb-3 flex-wrap">
-                <h4 class="text-base font-semibold" style="color: #1e293b; margin: 0;">{{ key }}</h4>
-                <span class="text-base" style="color: #94a3b8;">
+                <h4 class="text-base font-semibold" style="color: var(--color-ink); margin: 0;">{{ key }}</h4>
+                <span class="text-base" style="color: var(--color-ink-muted);">
                   <template v-if="group.totalQuota != null">
                     대학 정원 {{ group.totalQuota }}명 / 잔여 {{ group.univRemaining }}석
                   </template>
                   <template v-else>대학 정원 무제한</template>
                   <template v-if="rankView === 'track'">
-                    <span style="margin: 0 6px; color: #e2e8f0;">|</span>
+                    <span style="margin: 0 6px; color: var(--color-ink-pale);">|</span>
                     <template v-if="group.unitQuota != null">
                       모집단위 정원 {{ group.unitQuota }}명 / 잔여 {{ group.remaining }}석
                     </template>
@@ -448,13 +448,13 @@
                 <button
                   v-if="selected.status === 'CLOSED' && univAutoButtonKeys.has(key)"
                   class="text-base font-medium rounded-lg whitespace-nowrap disabled:opacity-40"
-                  style="padding: 6px 14px; border: 1px solid #fcd34d; background: #fffbeb; color: #92400e; cursor: pointer;"
+                  style="padding: 6px 14px; border: 1px solid var(--color-caution-line-strong); background: var(--color-caution-soft); color: var(--color-caution-ink); cursor: pointer;"
                   :disabled="autoRecommendActing"
                   @click="handleAutoRecommendUniv(group)"
                 >{{ group.univName }} 전체 자동 추천</button>
               </div>
               <div class="rounded-xl overflow-hidden"
-                style="background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04);">
+                style="background: var(--color-surface); box-shadow: var(--shadow-panel);">
                 <div class="overflow-x-auto">
                   <table style="border-collapse: collapse; table-layout: fixed; width: 100%; min-width: 1106px;">
                     <colgroup>
@@ -470,17 +470,17 @@
                       <col style="width: 160px;">
                     </colgroup>
                     <thead>
-                      <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;">
+                      <tr style="background: var(--color-surface-sunken); border-bottom: 1px solid var(--color-line);">
                         <th style="padding: 13px 8px;"></th>
-                        <th class="text-base font-semibold text-center" style="padding: 13px 16px; color: #475569;">순위</th>
-                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: #475569;">학생코드</th>
-                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: #475569;">학생 이름</th>
-                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: #475569;">구분</th>
-                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: #475569;">{{ rankView === 'track' ? '지원 학과' : '모집단위 · 지원 학과' }}</th>
-                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: #475569;">총점</th>
-                        <th class="text-base font-semibold text-center" style="padding: 13px 18px; color: #475569;">추천</th>
-                        <th class="text-base font-semibold text-center" style="padding: 13px 18px; color: #475569;">포기처리</th>
-                        <th class="text-base font-semibold text-center" style="padding: 13px 18px; color: #475569;">미선발</th>
+                        <th class="text-base font-semibold text-center" style="padding: 13px 16px; color: var(--color-ink-soft);">순위</th>
+                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">학생코드</th>
+                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">학생 이름</th>
+                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">구분</th>
+                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">{{ rankView === 'track' ? '지원 학과' : '모집단위 · 지원 학과' }}</th>
+                        <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">총점</th>
+                        <th class="text-base font-semibold text-center" style="padding: 13px 18px; color: var(--color-ink-soft);">추천</th>
+                        <th class="text-base font-semibold text-center" style="padding: 13px 18px; color: var(--color-ink-soft);">포기처리</th>
+                        <th class="text-base font-semibold text-center" style="padding: 13px 18px; color: var(--color-ink-soft);">미선발</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -489,7 +489,7 @@
                         <tr
                           class="cursor-pointer res-row"
                           :style="{
-                            borderBottom: '1px solid #f1f5f9',
+                            borderBottom: '1px solid var(--color-line-soft)',
                             // -50 계열은 흰 카드 위에서 흰색과 구분되지 않는다(채널당 최대 20/255 차이).
                             // 담임 [라운드 결과]와 같은 -100 계열로 맞춘다. 셋 다 이 앱의 배지 색이다.
                             //
@@ -498,36 +498,36 @@
                             // 높이가 바뀌므로 sticky 를 붙이는 순간 담임 [라운드 결과]에서 겪은
                             // 리페인트 누락이 그대로 재현된다. src/docs/13_frontend_pitfalls.md §1.
                             '--row-bg':
-                              selected.status === 'FINALIZED' && (r.abandoned || !r.recommended) ? '#fee2e2' :
-                              selected.status === 'FINALIZED' && r.recommended && !r.abandoned ? '#dcfce7' :
-                              tieSet.has(`${r.student_id}-${r.track_id}`) ? '#fef3c7' :
+                              selected.status === 'FINALIZED' && (r.abandoned || !r.recommended) ? 'var(--color-danger-tint)' :
+                              selected.status === 'FINALIZED' && r.recommended && !r.abandoned ? 'var(--color-success-tint)' :
+                              tieSet.has(`${r.student_id}-${r.track_id}`) ? 'var(--color-caution-tint)' :
                               undefined,
                           }"
                           @click="toggleRow(`${r.student_id}-${r.track_id}`)"
                         >
-                          <td class="text-base text-center" style="padding: 12px 8px; color: #94a3b8; user-select: none;">
+                          <td class="text-base text-center" style="padding: 12px 8px; color: var(--color-ink-muted); user-select: none;">
                             {{ expandedRows[`${r.student_id}-${r.track_id}`] ? '▼' : '▶' }}
                           </td>
-                          <td class="text-base text-center" style="padding: 12px 16px; color: #475569;">{{ rankView === 'track' ? (r.track_rank ?? '-') : (r.ranking ?? '-') }}</td>
-                          <td class="text-base" style="padding: 12px 18px; color: #475569; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                          <td class="text-base text-center" style="padding: 12px 16px; color: var(--color-ink-soft);">{{ rankView === 'track' ? (r.track_rank ?? '-') : (r.ranking ?? '-') }}</td>
+                          <td class="text-base" style="padding: 12px 18px; color: var(--color-ink-soft); max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
                             <span v-if="r.is_enrolled">{{ r.grade }}학년 {{ r.class_no }}반 {{ r.seq_no }}번</span>
                             <span v-else class="font-mono">{{ r.student_code }}</span>
                           </td>
-                          <td class="text-base font-medium" style="padding: 12px 18px; color: #1e293b; max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ r.name }}</td>
+                          <td class="text-base font-medium" style="padding: 12px 18px; color: var(--color-ink); max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ r.name }}</td>
                           <td style="padding: 12px 18px;">
                             <span class="text-base font-medium"
-                              :style="{ color: r.is_enrolled ? '#16a34a' : '#94a3b8' }">
+                              :style="{ color: r.is_enrolled ? 'var(--color-success)' : 'var(--color-ink-muted)' }">
                               {{ r.is_enrolled ? '재학생' : '졸업생' }}
                             </span>
                           </td>
                           <td style="padding: 12px 18px; overflow: hidden;">
-                            <div v-if="rankView === 'univ'" class="text-base font-medium" style="color: #1e293b; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ r.track_name }}</div>
+                            <div v-if="rankView === 'univ'" class="text-base font-medium" style="color: var(--color-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ r.track_name }}</div>
                             <!-- 학과명 인라인 수정 (이슈 #32). 두 보기 모두 같은 편집기를 쓴다 -->
                             <div v-if="isEditingDept(r)" class="flex flex-col gap-1.5" style="min-width: 0;" @click.stop>
                               <input
                                 v-model="editingDeptName"
                                 class="text-base"
-                                style="padding: 4px 10px; border: 1px solid #93c5fd; border-radius: 6px; width: 100%; min-width: 0; box-sizing: border-box;"
+                                style="padding: 4px 10px; border: 1px solid var(--color-brand-line-strong); border-radius: 6px; width: 100%; min-width: 0; box-sizing: border-box;"
                                 placeholder="학과명"
                                 @keyup.enter="saveDept(r)"
                                 @keyup.esc="cancelDeptEdit"
@@ -535,13 +535,13 @@
                               <div class="flex gap-1.5 flex-wrap">
                                 <button
                                   class="text-base whitespace-nowrap"
-                                  style="flex: 0 0 auto; padding: 4px 10px; border: 1px solid #2563eb; border-radius: 6px; background: #2563eb; color: white; cursor: pointer;"
+                                  style="flex: 0 0 auto; padding: 4px 10px; border: 1px solid var(--color-brand); border-radius: 6px; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
                                   :disabled="savingDept || !editingDeptName.trim()"
                                   @click="saveDept(r)"
                                 >저장</button>
                                 <button
                                   class="text-base whitespace-nowrap"
-                                  style="flex: 0 0 auto; padding: 4px 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: white; color: #64748b; cursor: pointer;"
+                                  style="flex: 0 0 auto; padding: 4px 10px; border: 1px solid var(--color-line-strong); border-radius: 6px; background: var(--color-surface); color: var(--color-ink-faint); cursor: pointer;"
                                   :disabled="savingDept"
                                   @click="cancelDeptEdit"
                                 >취소</button>
@@ -550,23 +550,23 @@
                             <button
                               v-else
                               class="text-base text-left"
-                              :style="{ border: 'none', background: 'none', padding: 0, cursor: 'pointer', display: 'block', width: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: rankView === 'univ' ? '#94a3b8' : '#475569', textDecoration: 'underline dotted #cbd5e1', textUnderlineOffset: '3px' }"
+                              :style="{ border: 'none', background: 'none', padding: 0, cursor: 'pointer', display: 'block', width: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: rankView === 'univ' ? 'var(--color-ink-muted)' : 'var(--color-ink-soft)', textDecoration: 'underline dotted var(--color-ink-ghost)', textUnderlineOffset: '3px' }"
                               title="학과명 수정 (점수에 영향 없음)"
                               @click.stop="startDeptEdit(r)"
                             >{{ r.department_name || '—' }}</button>
                           </td>
-                          <td class="text-base text-left font-semibold" style="padding: 12px 18px; color: #1e293b;">
+                          <td class="text-base text-left font-semibold" style="padding: 12px 18px; color: var(--color-ink);">
                             {{ formatScore(r.total_score) }}
                           </td>
                           <td class="text-center" style="padding: 12px 18px;" @click.stop>
                             <div class="flex flex-col items-center gap-1">
-                            <span v-if="r.abandoned" class="text-base font-semibold" style="color: #991b1b;">포기됨</span>
+                            <span v-if="r.abandoned" class="text-base font-semibold" style="color: var(--color-danger-ink);">포기됨</span>
                             <template v-else-if="r.recommended">
-                              <span class="text-base font-semibold" style="color: #166534;">추천 확정됨</span>
+                              <span class="text-base font-semibold" style="color: var(--color-success-ink);">추천 확정됨</span>
                               <button
                                 v-if="selected.status === 'CLOSED'"
                                 class="text-base rounded-lg whitespace-nowrap disabled:opacity-40"
-                                style="padding: 3px 10px; border: 1px solid #fca5a5; background: white; color: #ef4444; cursor: pointer;"
+                                style="padding: 3px 10px; border: 1px solid var(--color-danger-line-strong); background: var(--color-surface); color: var(--color-danger); cursor: pointer;"
                                 :disabled="resultActing"
                                 @click="handleUnrecommend(r)"
                               >추천 취소</button>
@@ -574,32 +574,32 @@
                             <button
                               v-else-if="selected.status === 'CLOSED' && !r.excluded"
                               class="text-base font-semibold rounded-lg whitespace-nowrap disabled:opacity-40"
-                              style="padding: 5px 12px; border: none; background: #16a34a; color: white; cursor: pointer;"
+                              style="padding: 5px 12px; border: none; background: var(--color-success); color: var(--color-ink-invert); cursor: pointer;"
                               :disabled="resultActing"
                               @click="handleRecommend(r)"
                             >추천 확정</button>
-                            <span v-else-if="selected.status === 'CLOSED' && r.excluded" style="color: #cbd5e1;">-</span>
-                            <span v-else-if="selected.status === 'FINALIZED'" class="text-base font-semibold" style="color: #991b1b;">미선발</span>
-                            <span v-else class="text-base font-semibold" style="color: #94a3b8;">-</span>
+                            <span v-else-if="selected.status === 'CLOSED' && r.excluded" style="color: var(--color-ink-ghost);">-</span>
+                            <span v-else-if="selected.status === 'FINALIZED'" class="text-base font-semibold" style="color: var(--color-danger-ink);">미선발</span>
+                            <span v-else class="text-base font-semibold" style="color: var(--color-ink-muted);">-</span>
                             </div>
                           </td>
                           <td class="text-center" style="padding: 12px 18px;" @click.stop>
                             <button
                               v-if="r.recommended && !r.abandoned && selected.status === 'FINALIZED'"
                               class="text-base rounded-lg whitespace-nowrap"
-                              style="padding: 5px 12px; border: 1px solid #fca5a5; background: white; color: #ef4444; cursor: pointer;"
+                              style="padding: 5px 12px; border: 1px solid var(--color-danger-line-strong); background: var(--color-surface); color: var(--color-danger); cursor: pointer;"
                               @click="handleAbandon(r)"
                             >포기하기</button>
-                            <span v-else style="color: #cbd5e1;">-</span>
+                            <span v-else style="color: var(--color-ink-ghost);">-</span>
                           </td>
                           <td class="text-center" style="padding: 12px 18px;" @click.stop>
                             <div class="flex flex-col items-center gap-1">
                             <template v-if="r.excluded">
-                              <span class="text-base font-semibold" :title="r.excluded_reason" style="color: #92400e;">미선발</span>
+                              <span class="text-base font-semibold" :title="r.excluded_reason" style="color: var(--color-caution-ink);">미선발</span>
                               <button
                                 v-if="selected.status === 'CLOSED'"
                                 class="text-base rounded-lg whitespace-nowrap disabled:opacity-40"
-                                style="padding: 3px 10px; border: 1px solid #fcd34d; background: white; color: #92400e; cursor: pointer;"
+                                style="padding: 3px 10px; border: 1px solid var(--color-caution-line-strong); background: var(--color-surface); color: var(--color-caution-ink); cursor: pointer;"
                                 :disabled="resultActing"
                                 @click="handleClearExclusion(r)"
                               >미선발 해제</button>
@@ -607,11 +607,11 @@
                             <button
                               v-else-if="selected.status === 'CLOSED'"
                               class="text-base rounded-lg whitespace-nowrap disabled:opacity-40"
-                              style="padding: 5px 12px; border: 1px solid #fcd34d; background: white; color: #92400e; cursor: pointer;"
+                              style="padding: 5px 12px; border: 1px solid var(--color-caution-line-strong); background: var(--color-surface); color: var(--color-caution-ink); cursor: pointer;"
                               :disabled="resultActing"
                               @click="startExclude(r)"
                             >미선발 처리</button>
-                            <span v-else style="color: #cbd5e1;">-</span>
+                            <span v-else style="color: var(--color-ink-ghost);">-</span>
                             </div>
                           </td>
                         </tr>
@@ -619,12 +619,12 @@
                         <!-- 이 행도 배경을 td 에 둔다 — v-if 로 나타났다 사라지며 표 높이를
                              바꾸므로 같은 규칙을 따른다. 13_frontend_pitfalls.md §1 -->
                         <tr v-if="expandedRows[`${r.student_id}-${r.track_id}`]"
-                          style="border-bottom: 1px solid #f1f5f9;">
-                          <td colspan="10" style="padding: 14px 36px; background: #f8fafc;">
+                          style="border-bottom: 1px solid var(--color-line-soft);">
+                          <td colspan="10" style="padding: 14px 36px; background: var(--color-surface-sunken);">
                             <div class="flex flex-wrap gap-x-6 gap-y-2">
                               <div v-for="area in areas" :key="area.id" class="flex items-center gap-2">
-                                <span class="text-base" style="color: #64748b;">{{ area.name }}</span>
-                                <span class="text-base font-semibold" style="color: #1e293b;">{{ getAreaScore(r, area.id) }}</span>
+                                <span class="text-base" style="color: var(--color-ink-faint);">{{ area.name }}</span>
+                                <span class="text-base font-semibold" style="color: var(--color-ink);">{{ getAreaScore(r, area.id) }}</span>
                               </div>
                             </div>
                           </td>
@@ -647,37 +647,37 @@
     <div
       v-if="showExcludeModal"
       class="fixed inset-0 flex items-center justify-center"
-      style="background: rgba(0,0,0,0.35); z-index: 60;"
+      style="background: var(--color-scrim); z-index: 60;"
       role="dialog"
       aria-modal="true"
       @keydown.escape="showExcludeModal = false"
     >
       <div
-        class="bg-white flex flex-col"
-        style="border-radius: 14px; box-shadow: 0 8px 32px rgba(0,0,0,0.15); width: 100%; max-width: 480px; margin: 0 16px; padding: 1.5rem 1.75rem;"
+        class="bg-surface flex flex-col"
+        style="border-radius: 14px; box-shadow: var(--shadow-popover); width: 100%; max-width: 480px; margin: 0 16px; padding: 1.5rem 1.75rem;"
       >
-        <h2 class="text-lg font-semibold mb-1" style="margin: 0; color: #92400e;">미선발 처리</h2>
-        <p class="text-base mb-4" style="color: #475569;">
-          <span class="font-semibold" style="color: #1e293b;">{{ excludeTarget?.name }}</span> 학생을 이번 라운드에서 미선발 처리합니다.
+        <h2 class="text-lg font-semibold mb-1" style="margin: 0; color: var(--color-caution-ink);">미선발 처리</h2>
+        <p class="text-base mb-4" style="color: var(--color-ink-soft);">
+          <span class="font-semibold" style="color: var(--color-ink);">{{ excludeTarget?.name }}</span> 학생을 이번 라운드에서 미선발 처리합니다.
         </p>
-        <label class="block text-base font-medium mb-1.5" style="color: #64748b;">미선발 사유 <span style="color: #ef4444;">*</span></label>
+        <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">미선발 사유 <span style="color: var(--color-danger);">*</span></label>
         <input
           v-model="excludeReasonDraft"
           type="text"
           placeholder="미선발 사유를 입력하세요"
           class="text-base w-full"
-          style="border: 1px solid #fcd34d; border-radius: 8px; padding: 9px 12px; box-sizing: border-box; outline: none;"
+          style="border: 1px solid var(--color-caution-line-strong); border-radius: 8px; padding: 9px 12px; box-sizing: border-box; outline: none;"
           @keyup.enter="confirmExclude"
         />
         <div class="flex justify-end gap-2 mt-5">
           <button
             class="text-base rounded-lg whitespace-nowrap"
-            style="padding: 9px 18px; border: 1px solid #e2e8f0; background: white; color: #64748b; cursor: pointer;"
+            style="padding: 9px 18px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-faint); cursor: pointer;"
             @click="showExcludeModal = false"
           >취소</button>
           <button
             class="text-base font-semibold rounded-lg whitespace-nowrap disabled:opacity-40"
-            style="padding: 9px 18px; border: none; background: #d97706; color: white; cursor: pointer;"
+            style="padding: 9px 18px; border: none; background: var(--color-caution); color: var(--color-ink-invert); cursor: pointer;"
             :disabled="!excludeReasonDraft.trim() || resultActing"
             @click="confirmExclude"
           >{{ resultActing ? '처리 중...' : '미선발 확정' }}</button>
@@ -691,44 +691,44 @@
     <div
       v-if="showUndecidedModal"
       class="fixed inset-0 flex items-center justify-center"
-      style="background: rgba(0,0,0,0.35); z-index: 60;"
+      style="background: var(--color-scrim); z-index: 60;"
       role="dialog"
       aria-modal="true"
     >
       <div
-        class="bg-white flex flex-col"
-        style="border-radius: 14px; box-shadow: 0 8px 32px rgba(0,0,0,0.15); width: 100%; max-width: 680px; margin: 0 16px; padding: 1.5rem 1.75rem; max-height: 80vh;"
+        class="bg-surface flex flex-col"
+        style="border-radius: 14px; box-shadow: var(--shadow-popover); width: 100%; max-width: 680px; margin: 0 16px; padding: 1.5rem 1.75rem; max-height: 80vh;"
       >
-        <h2 class="text-lg font-semibold mb-1" style="margin: 0; color: #b91c1c;">마감할 수 없습니다</h2>
-        <p class="text-base mb-1" style="color: #475569; line-height: 1.6;">
+        <h2 class="text-lg font-semibold mb-1" style="margin: 0; color: var(--color-danger-deep);">마감할 수 없습니다</h2>
+        <p class="text-base mb-1" style="color: var(--color-ink-soft); line-height: 1.6;">
           아래 지원자는 추천도 미선발도 결정되지 않았습니다.<br>
           각 지원자를 추천 확정하거나 미선발 처리한 후 다시 마감하세요.
         </p>
-        <p class="text-base font-semibold mb-3" style="color: #1e293b;">총 {{ undecidedList.length }}명</p>
+        <p class="text-base font-semibold mb-3" style="color: var(--color-ink);">총 {{ undecidedList.length }}명</p>
         <div class="overflow-y-auto" style="max-height: 380px;">
           <div class="overflow-x-auto">
             <table class="w-full min-w-max" style="border-collapse: collapse;">
               <thead>
-                <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0;">
-                  <th class="text-base font-semibold text-left" style="padding: 11px 16px; color: #475569; width: 110px;">학년/반</th>
-                  <th class="text-base font-semibold text-left" style="padding: 11px 16px; color: #475569; width: 140px;">학생코드</th>
-                  <th class="text-base font-semibold text-left" style="padding: 11px 16px; color: #475569; width: 100px;">이름</th>
-                  <th class="text-base font-semibold text-left" style="padding: 11px 16px; color: #475569; width: 150px;">대학</th>
-                  <th class="text-base font-semibold text-left" style="padding: 11px 16px; color: #475569; width: 150px;">모집단위</th>
+                <tr style="background: var(--color-surface-sunken); border-bottom: 1px solid var(--color-line); position: sticky; top: 0;">
+                  <th class="text-base font-semibold text-left" style="padding: 11px 16px; color: var(--color-ink-soft); width: 110px;">학년/반</th>
+                  <th class="text-base font-semibold text-left" style="padding: 11px 16px; color: var(--color-ink-soft); width: 140px;">학생코드</th>
+                  <th class="text-base font-semibold text-left" style="padding: 11px 16px; color: var(--color-ink-soft); width: 100px;">이름</th>
+                  <th class="text-base font-semibold text-left" style="padding: 11px 16px; color: var(--color-ink-soft); width: 150px;">대학</th>
+                  <th class="text-base font-semibold text-left" style="padding: 11px 16px; color: var(--color-ink-soft); width: 150px;">모집단위</th>
                 </tr>
               </thead>
               <tbody>
                 <tr
                   v-for="u in undecidedList"
                   :key="`${u.student_code}-${u.univ_name}-${u.track_name}`"
-                  style="border-bottom: 1px solid #f1f5f9;"
+                  style="border-bottom: 1px solid var(--color-line-soft);"
                 >
                   <!-- 졸업생은 학년·반이 없다(서버가 null 로 보낸다) -->
-                  <td class="text-base" style="padding: 10px 16px; color: #475569;">{{ u.grade != null ? `${u.grade}학년 ${u.class_no}반` : '졸업생' }}</td>
-                  <td class="text-base font-mono" style="padding: 10px 16px; color: #475569;">{{ u.student_code }}</td>
-                  <td class="text-base font-medium" style="padding: 10px 16px; color: #1e293b;">{{ u.student_name }}</td>
-                  <td class="text-base" style="padding: 10px 16px; color: #1e293b;">{{ u.univ_name }}</td>
-                  <td class="text-base" style="padding: 10px 16px; color: #475569;">{{ u.track_name }}</td>
+                  <td class="text-base" style="padding: 10px 16px; color: var(--color-ink-soft);">{{ u.grade != null ? `${u.grade}학년 ${u.class_no}반` : '졸업생' }}</td>
+                  <td class="text-base font-mono" style="padding: 10px 16px; color: var(--color-ink-soft);">{{ u.student_code }}</td>
+                  <td class="text-base font-medium" style="padding: 10px 16px; color: var(--color-ink);">{{ u.student_name }}</td>
+                  <td class="text-base" style="padding: 10px 16px; color: var(--color-ink);">{{ u.univ_name }}</td>
+                  <td class="text-base" style="padding: 10px 16px; color: var(--color-ink-soft);">{{ u.track_name }}</td>
                 </tr>
               </tbody>
             </table>
@@ -737,7 +737,7 @@
         <div class="flex justify-end mt-5">
           <button
             class="text-base font-semibold rounded-lg"
-            style="padding: 9px 20px; border: none; background: #2563eb; color: white; cursor: pointer;"
+            style="padding: 9px 20px; border: none; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
             @click="showUndecidedModal = false"
           >닫기</button>
         </div>
@@ -1556,6 +1556,6 @@ onMounted(loadRounds)
 /* 호버는 배경을 덮어쓰지 않고 위에 겹친다 — 덮으면 추천 확정·미선발·동점 구분이
    마우스를 올린 행에서만 사라진다. 같은 문서 §2 */
 .res-row:hover td {
-  box-shadow: inset 0 0 0 999px rgba(15, 23, 42, 0.06);
+  box-shadow: inset 0 0 0 999px var(--color-row-hover);
 }
 </style>

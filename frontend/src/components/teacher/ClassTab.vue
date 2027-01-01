@@ -4,13 +4,13 @@
     <!-- 페이지 헤더 -->
     <div class="flex items-start justify-between flex-wrap gap-3 mb-5">
       <div>
-        <p class="text-base mb-1" style="color: #94a3b8;">담임 교사</p>
-        <h1 class="text-2xl font-semibold" style="color: #1e293b; margin: 0;">
+        <p class="text-base mb-1" style="color: var(--color-ink-muted);">담임 교사</p>
+        <h1 class="text-2xl font-semibold" style="color: var(--color-ink); margin: 0;">
           <template v-if="auth.teacherKind === 'graduate'">졸업생 현황</template>
           <template v-else>{{ auth.grade }}학년 {{ auth.classNo }}반 학급 현황</template>
         </h1>
       </div>
-      <span class="text-base" style="color: #64748b;">{{ students.length }}명</span>
+      <span class="text-base" style="color: var(--color-ink-faint);">{{ students.length }}명</span>
     </div>
 
     <ProductInfoCard class="mb-5" />
@@ -28,25 +28,25 @@
     <div
       v-if="loadError"
       class="rounded-xl flex items-center justify-center"
-      style="background: #fef2f2; box-shadow: 0 0 0 1px #fca5a5; height: 240px;"
+      style="background: var(--color-danger-soft); box-shadow: 0 0 0 1px var(--color-danger-line-strong); height: 240px;"
     >
-      <p class="text-base" style="color: #991b1b;">학급 현황을 불러오지 못했습니다: {{ loadError }}</p>
+      <p class="text-base" style="color: var(--color-danger-ink);">학급 현황을 불러오지 못했습니다: {{ loadError }}</p>
     </div>
 
     <!-- 빈 상태 -->
     <div
       v-else-if="students.length === 0"
       class="rounded-xl flex items-center justify-center"
-      style="background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04); height: 240px;"
+      style="background: var(--color-surface); box-shadow: var(--shadow-panel); height: 240px;"
     >
-      <p class="text-base" style="color: #94a3b8;">학생이 없습니다. 관리자에게 학생 데이터 등록을 요청하세요.</p>
+      <p class="text-base" style="color: var(--color-ink-muted);">학생이 없습니다. 관리자에게 학생 데이터 등록을 요청하세요.</p>
     </div>
 
     <!-- 학생 테이블 -->
     <div
       v-else
       class="rounded-xl overflow-hidden"
-      style="background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04);"
+      style="background: var(--color-surface); box-shadow: var(--shadow-panel);"
     >
       <div class="overflow-x-auto">
         <!-- min-width 는 **고정 열 합계보다 커야 한다.** 같으면 가변 열(지원 대학)이
@@ -67,11 +67,11 @@
             <col>   <!-- 지원 대학: 남는 폭을 전부 가진다(최소 320px) -->
           </colgroup>
           <thead>
-            <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;">
-              <th v-if="auth.teacherKind !== 'graduate'" class="text-base font-semibold text-left" style="padding: 14px 20px; color: #475569;">번호</th>
-              <th class="text-base font-semibold text-left" style="padding: 14px 20px; color: #475569;">학생코드</th>
-              <th class="text-base font-semibold text-left" style="padding: 14px 20px; color: #475569;">이름</th>
-              <th class="text-base font-semibold text-left" style="padding: 14px 20px; color: #475569;">지원 대학</th>
+            <tr style="background: var(--color-surface-sunken); border-bottom: 1px solid var(--color-line);">
+              <th v-if="auth.teacherKind !== 'graduate'" class="text-base font-semibold text-left" style="padding: 14px 20px; color: var(--color-ink-soft);">번호</th>
+              <th class="text-base font-semibold text-left" style="padding: 14px 20px; color: var(--color-ink-soft);">학생코드</th>
+              <th class="text-base font-semibold text-left" style="padding: 14px 20px; color: var(--color-ink-soft);">이름</th>
+              <th class="text-base font-semibold text-left" style="padding: 14px 20px; color: var(--color-ink-soft);">지원 대학</th>
             </tr>
           </thead>
           <tbody>
@@ -79,13 +79,13 @@
               v-for="s in students"
               :key="s.id"
               class="hover:bg-slate-50"
-              style="border-bottom: 1px solid #f1f5f9; transition: background 0.1s;"
+              style="border-bottom: 1px solid var(--color-line-soft); transition: background 0.1s;"
             >
-              <td v-if="auth.teacherKind !== 'graduate'" class="text-base" style="padding: 13px 20px; color: #94a3b8;">{{ s.seq_no }}</td>
-              <td class="text-base" style="padding: 13px 20px; color: #64748b;">{{ s.student_code }}</td>
-              <td class="text-base font-medium" style="padding: 13px 20px; color: #1e293b;">{{ s.name }}</td>
+              <td v-if="auth.teacherKind !== 'graduate'" class="text-base" style="padding: 13px 20px; color: var(--color-ink-muted);">{{ s.seq_no }}</td>
+              <td class="text-base" style="padding: 13px 20px; color: var(--color-ink-faint);">{{ s.student_code }}</td>
+              <td class="text-base font-medium" style="padding: 13px 20px; color: var(--color-ink);">{{ s.name }}</td>
               <td style="padding: 13px 20px;">
-                <div v-if="getStudentApps(s.id).length === 0" class="text-base" style="color: #cbd5e1;">-</div>
+                <div v-if="getStudentApps(s.id).length === 0" class="text-base" style="color: var(--color-ink-ghost);">-</div>
                 <!-- 이 목록은 `teacherGetApplications()` 를 인자 없이 불러 **전 라운드**를
                      담는다. applications 의 PK 는 (student_id, track_id, round_id) 라
                      같은 모집단위에 1차·2차로 지원하면 track_id 만으로는 키가 중복된다.
@@ -102,17 +102,17 @@
                   <span
                     class="text-base"
                     :class="{ 'line-through': app.abandoned || (!app.recommended && app.round_status === 'FINALIZED') }"
-                    :style="{ color: (app.abandoned || (!app.recommended && app.round_status === 'FINALIZED')) ? '#94a3b8' : '#1e293b' }"
+                    :style="{ color: (app.abandoned || (!app.recommended && app.round_status === 'FINALIZED')) ? 'var(--color-ink-muted)' : 'var(--color-ink)' }"
                   >
                     {{ app.univ_name }} — {{ app.track_name }} — {{ app.department_name }}
                   </span>
-                  <span v-if="app.abandoned" class="text-base font-semibold" style="color: #ef4444;">(포기됨)</span>
-                  <span v-else-if="app.recommended && app.round_status === 'FINALIZED'" class="text-base font-semibold" style="color: #16a34a;">추천 확정</span>
-                  <span v-else-if="!app.recommended && app.round_status === 'FINALIZED'" class="text-base font-semibold" style="color: #ef4444;">미선발</span>
+                  <span v-if="app.abandoned" class="text-base font-semibold" style="color: var(--color-danger);">(포기됨)</span>
+                  <span v-else-if="app.recommended && app.round_status === 'FINALIZED'" class="text-base font-semibold" style="color: var(--color-success);">추천 확정</span>
+                  <span v-else-if="!app.recommended && app.round_status === 'FINALIZED'" class="text-base font-semibold" style="color: var(--color-danger);">미선발</span>
                   <button
                     v-if="currentRound && app.round_id === currentRound.id && !app.abandoned"
                     class="text-base"
-                    style="padding: 4px 12px; border: 1px solid #fca5a5; border-radius: 6px; background: white; color: #ef4444; cursor: pointer;"
+                    style="padding: 4px 12px; border: 1px solid var(--color-danger-line-strong); border-radius: 6px; background: var(--color-surface); color: var(--color-danger); cursor: pointer;"
                     @click="removeApplication(app)"
                   >취소</button>
                 </div>

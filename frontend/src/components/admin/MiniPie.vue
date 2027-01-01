@@ -1,13 +1,13 @@
 <template>
   <svg :width="size" :height="size" :viewBox="`0 0 ${size} ${size}`">
-    <circle :cx="cx" :cy="cy" :r="R" fill="none" stroke="#e2e8f0" stroke-width="6" />
+    <circle :cx="cx" :cy="cy" :r="R" fill="none" style="stroke: var(--color-line)" stroke-width="6" />
     <circle
       v-if="filled > 0"
       :cx="cx"
       :cy="cy"
       :r="R"
       fill="none"
-      :stroke="isFull ? '#ef4444' : '#2563eb'"
+      :style="{ stroke: isFull ? 'var(--color-danger)' : 'var(--color-brand)' }"
       stroke-width="6"
       :stroke-dasharray="`${arc} ${circ}`"
       :stroke-dashoffset="circ / 4"

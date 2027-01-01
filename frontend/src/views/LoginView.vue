@@ -1,44 +1,44 @@
 <template>
-  <div class="min-h-screen flex items-center justify-center p-6" style="background: #eeecea;">
+  <div class="min-h-screen flex items-center justify-center p-6" style="background: var(--color-canvas);">
     <div
-      class="w-full bg-white"
-      style="max-width: 420px; border-radius: 20px; box-shadow: 0 8px 40px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.05); padding: 2.5rem;"
+      class="w-full bg-surface"
+      style="max-width: 420px; border-radius: 20px; box-shadow: var(--shadow-raised); padding: 2.5rem;"
     >
       <!-- 헤더 -->
       <div class="text-center mb-8">
         <div
           class="inline-flex items-center justify-center rounded-2xl mb-4"
-          style="width: 56px; height: 56px; background: #eff6ff;"
+          style="width: 56px; height: 56px; background: var(--color-brand-soft);"
         >
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" style="stroke: var(--color-brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
             <path d="M6 12v5c3 3 9 3 12 0v-5"/>
           </svg>
         </div>
-        <h1 class="text-2xl font-bold" style="color: #1e293b; margin: 0 0 6px;">{{ appInfo.title }}</h1>
-        <p v-if="appInfo.desc" class="text-base" style="color: #94a3b8; margin: 0;">{{ appInfo.desc }}</p>
+        <h1 class="text-2xl font-bold" style="color: var(--color-ink); margin: 0 0 6px;">{{ appInfo.title }}</h1>
+        <p v-if="appInfo.desc" class="text-base" style="color: var(--color-ink-muted); margin: 0;">{{ appInfo.desc }}</p>
       </div>
 
       <!-- 역할 토글 -->
       <div
         class="flex rounded-xl overflow-hidden mb-6"
-        style="border: 1px solid #e2e8f0;"
+        style="border: 1px solid var(--color-line);"
       >
         <button
           type="button"
           @click="switchMode('teacher')"
           class="flex-1 text-base font-semibold py-2.5 transition-colors"
           :style="mode === 'teacher'
-            ? { background: '#2563eb', color: 'white', border: 'none', cursor: 'pointer' }
-            : { background: 'white', color: '#64748b', border: 'none', cursor: 'pointer' }"
+            ? { background: 'var(--color-brand)', color: 'var(--color-ink-invert)', border: 'none', cursor: 'pointer' }
+            : { background: 'var(--color-surface)', color: 'var(--color-ink-faint)', border: 'none', cursor: 'pointer' }"
         >담임</button>
         <button
           type="button"
           @click="switchMode('admin')"
           class="flex-1 text-base font-semibold py-2.5 transition-colors"
           :style="mode === 'admin'
-            ? { background: '#2563eb', color: 'white', border: 'none', cursor: 'pointer' }
-            : { background: 'white', color: '#64748b', border: 'none', cursor: 'pointer' }"
+            ? { background: 'var(--color-brand)', color: 'var(--color-ink-invert)', border: 'none', cursor: 'pointer' }
+            : { background: 'var(--color-surface)', color: 'var(--color-ink-faint)', border: 'none', cursor: 'pointer' }"
         >관리자</button>
       </div>
 
@@ -46,13 +46,13 @@
       <form v-if="mode === 'teacher'" @submit.prevent="handleTeacherLogin" class="flex flex-col gap-4">
         <div :class="isGraduated ? '' : 'grid grid-cols-2 gap-3'">
           <div>
-            <label class="block text-base font-medium mb-1.5" style="color: #64748b;">학년</label>
+            <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">학년</label>
             <select
               v-model.number="teacherGrade"
               required
               :disabled="classesLoading"
               class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400 disabled:opacity-50"
-              style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; box-sizing: border-box; background: white;"
+              style="border: 1px solid var(--color-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box; background: var(--color-surface);"
               @change="onGradeChange"
             >
               <option :value="''">{{ classesLoading ? '로딩 중…' : '선택' }}</option>
@@ -60,27 +60,27 @@
             </select>
           </div>
           <div v-if="!isGraduated">
-            <label class="block text-base font-medium mb-1.5" style="color: #64748b;">반</label>
+            <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">반</label>
             <select
               v-model.number="teacherClassNo"
               required
               :disabled="classesLoading || !teacherGrade"
               class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400 disabled:opacity-50"
-              style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; box-sizing: border-box; background: white;"
+              style="border: 1px solid var(--color-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box; background: var(--color-surface);"
             >
               <option :value="''">선택</option>
               <option v-for="c in availableClassNos" :key="c" :value="c">{{ c }}반</option>
             </select>
           </div>
         </div>
-        <p v-if="classesError" class="text-base" style="color: #ef4444; margin: 0;">
+        <p v-if="classesError" class="text-base" style="color: var(--color-danger); margin: 0;">
           학급 목록을 불러오지 못했습니다. 서버 연결을 확인한 뒤 화면을 새로 고쳐 주세요. ({{ classesError }})
         </p>
 
         <div>
-          <label class="block text-base font-medium mb-1.5" style="color: #64748b;">
+          <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">
             비밀번호
-            <span v-if="isGraduated" class="text-base font-normal" style="color: #94a3b8;">(관리자 비밀번호)</span>
+            <span v-if="isGraduated" class="text-base font-normal" style="color: var(--color-ink-muted);">(관리자 비밀번호)</span>
           </label>
           <input
             v-model="teacherPassword"
@@ -88,7 +88,7 @@
             autocomplete="current-password"
             required
             class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-            style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
+            style="border: 1px solid var(--color-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
           />
         </div>
 
@@ -96,21 +96,21 @@
           type="submit"
           :disabled="loading || teacherGrade === '' || (!isGraduated && !teacherClassNo)"
           class="w-full text-base font-semibold disabled:opacity-40 transition-colors"
-          style="padding: 12px; border: none; border-radius: 10px; background: #2563eb; color: white; cursor: pointer; margin-top: 4px;"
+          style="padding: 12px; border: none; border-radius: 10px; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer; margin-top: 4px;"
         >{{ loading ? '로그인 중…' : '로그인' }}</button>
       </form>
 
       <!-- 관리자 로그인 폼 -->
       <form v-if="mode === 'admin'" @submit.prevent="handleAdminLogin" class="flex flex-col gap-4">
         <div>
-          <label class="block text-base font-medium mb-1.5" style="color: #64748b;">비밀번호</label>
+          <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">비밀번호</label>
           <input
             v-model="adminPassword"
             type="password"
             autocomplete="current-password"
             required
             class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-            style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
+            style="border: 1px solid var(--color-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
           />
         </div>
 
@@ -118,12 +118,12 @@
           type="submit"
           :disabled="loading"
           class="w-full text-base font-semibold disabled:opacity-40 transition-colors"
-          style="padding: 12px; border: none; border-radius: 10px; background: #2563eb; color: white; cursor: pointer; margin-top: 4px;"
+          style="padding: 12px; border: none; border-radius: 10px; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer; margin-top: 4px;"
         >{{ loading ? '로그인 중…' : '로그인' }}</button>
       </form>
 
       <!-- 에러 메시지 -->
-      <p v-if="error" class="text-base text-center mt-4" style="color: #ef4444;">{{ error }}</p>
+      <p v-if="error" class="text-base text-center mt-4" style="color: var(--color-danger);">{{ error }}</p>
     </div>
   </div>
 </template>

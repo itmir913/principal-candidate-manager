@@ -1,26 +1,26 @@
 <template>
   <div
     class="fixed inset-0 flex items-center justify-center z-50"
-    style="background: rgba(0,0,0,0.35);"
+    style="background: var(--color-scrim);"
     @keydown.escape.window="$emit('close')"
   >
     <div
-      class="bg-white flex flex-col"
-      style="border-radius: 14px; box-shadow: 0 8px 32px rgba(0,0,0,0.15); width: 85vw; max-width: 85vw; height: 85vh; max-height: 85vh; margin: 0;"
+      class="bg-surface flex flex-col"
+      style="border-radius: 14px; box-shadow: var(--shadow-popover); width: 85vw; max-width: 85vw; height: 85vh; max-height: 85vh; margin: 0;"
     >
       <!-- 헤더 -->
       <div
         class="flex items-center justify-between flex-shrink-0"
-        style="padding: 18px 22px; border-bottom: 1px solid #f1f5f9;"
+        style="padding: 18px 22px; border-bottom: 1px solid var(--color-line-soft);"
       >
         <div>
-          <h3 class="text-lg font-semibold" style="color: #1e293b; margin: 0;">
+          <h3 class="text-lg font-semibold" style="color: var(--color-ink); margin: 0;">
             {{ studentName }} — {{ app.univ_name }} {{ app.track_name }}
           </h3>
         </div>
         <button
           class="text-xl leading-none"
-          style="background: none; border: none; cursor: pointer; color: #94a3b8;"
+          style="background: none; border: none; cursor: pointer; color: var(--color-ink-muted);"
           @click="$emit('close')"
         >✕</button>
       </div>
@@ -29,89 +29,89 @@
       <div class="overflow-y-auto flex-1" style="padding: 18px 22px;">
 
         <!-- 기본 정보 -->
-        <div class="rounded-xl mb-5" style="background: #f8fafc; padding: 14px 16px; border: 1px solid #e2e8f0;">
+        <div class="rounded-xl mb-5" style="background: var(--color-surface-sunken); padding: 14px 16px; border: 1px solid var(--color-line);">
           <div class="grid grid-cols-1 gap-2" style="grid-template-columns: auto 1fr;">
-            <span class="text-base font-medium" style="color: #64748b;">대학</span>
-            <span class="text-base" style="color: #1e293b;">{{ app.univ_name }}</span>
-            <span class="text-base font-medium" style="color: #64748b;">모집단위</span>
-            <span class="text-base" style="color: #1e293b;">{{ app.track_name }}</span>
-            <span class="text-base font-medium" style="color: #64748b;">학과명</span>
-            <span class="text-base" style="color: #1e293b;">{{ app.department_name || '—' }}</span>
+            <span class="text-base font-medium" style="color: var(--color-ink-faint);">대학</span>
+            <span class="text-base" style="color: var(--color-ink);">{{ app.univ_name }}</span>
+            <span class="text-base font-medium" style="color: var(--color-ink-faint);">모집단위</span>
+            <span class="text-base" style="color: var(--color-ink);">{{ app.track_name }}</span>
+            <span class="text-base font-medium" style="color: var(--color-ink-faint);">학과명</span>
+            <span class="text-base" style="color: var(--color-ink);">{{ app.department_name || '—' }}</span>
           </div>
         </div>
 
         <!-- 전형요소 표 -->
-        <div v-if="loading" class="text-base text-center" style="color: #94a3b8; padding: 2rem 0;">
+        <div v-if="loading" class="text-base text-center" style="color: var(--color-ink-muted); padding: 2rem 0;">
           로딩 중...
         </div>
 
         <div
           v-else-if="loadError"
           class="rounded-xl text-base text-center"
-          style="background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; padding: 1.5rem 1rem;"
+          style="background: var(--color-danger-soft); border: 1px solid var(--color-danger-line-strong); color: var(--color-danger-ink); padding: 1.5rem 1rem;"
         >
           전형요소를 불러오지 못했습니다: {{ loadError }}
         </div>
 
         <template v-else-if="areaContext.length > 0">
-          <p class="text-base font-semibold mb-3" style="color: #475569; text-transform: uppercase; letter-spacing: 0.05em;">
+          <p class="text-base font-semibold mb-3" style="color: var(--color-ink-soft); text-transform: uppercase; letter-spacing: 0.05em;">
             전형요소
           </p>
-          <div class="rounded-xl overflow-hidden" style="border: 1px solid #e2e8f0;">
+          <div class="rounded-xl overflow-hidden" style="border: 1px solid var(--color-line);">
             <table class="w-full" style="border-collapse: collapse;">
               <thead>
-                <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;">
-                  <th class="text-base font-semibold text-left" style="padding: 10px 14px; color: #475569;">전형요소명</th>
-                  <th class="text-base font-semibold text-left" style="padding: 10px 14px; color: #475569;">유형</th>
-                  <th class="text-base font-semibold text-left" style="padding: 10px 14px; color: #475569;">입력값</th>
-                  <th class="text-base font-semibold text-right" style="padding: 10px 14px; color: #475569; white-space: nowrap;">예상 점수</th>
+                <tr style="background: var(--color-surface-sunken); border-bottom: 1px solid var(--color-line);">
+                  <th class="text-base font-semibold text-left" style="padding: 10px 14px; color: var(--color-ink-soft);">전형요소명</th>
+                  <th class="text-base font-semibold text-left" style="padding: 10px 14px; color: var(--color-ink-soft);">유형</th>
+                  <th class="text-base font-semibold text-left" style="padding: 10px 14px; color: var(--color-ink-soft);">입력값</th>
+                  <th class="text-base font-semibold text-right" style="padding: 10px 14px; color: var(--color-ink-soft); white-space: nowrap;">예상 점수</th>
                 </tr>
               </thead>
               <tbody>
                 <tr
                   v-for="area in areaContext"
                   :key="area.area_id"
-                  style="border-bottom: 1px solid #f1f5f9;"
+                  style="border-bottom: 1px solid var(--color-line-soft);"
                 >
-                  <td class="text-base" style="padding: 10px 14px; color: #1e293b;">
+                  <td class="text-base" style="padding: 10px 14px; color: var(--color-ink);">
                     <div class="flex items-center gap-2">
                       <span>{{ area.area_name }}</span>
                       <span
                         v-if="!area.editable"
                         class="text-base flex-shrink-0"
-                        style="padding: 2px 7px; border-radius: 6px; background: #fffbeb; color: #92400e;"
+                        style="padding: 2px 7px; border-radius: 6px; background: var(--color-caution-soft); color: var(--color-caution-ink);"
                       >관리자 입력 고정</span>
                     </div>
                   </td>
                   <td class="text-base" style="padding: 10px 14px;">
-                    <span style="padding: 2px 8px; border-radius: 6px; background: #f1f5f9; color: #64748b;">{{ area.calc_type }}</span>
+                    <span style="padding: 2px 8px; border-radius: 6px; background: var(--color-surface-muted); color: var(--color-ink-faint);">{{ area.calc_type }}</span>
                   </td>
                   <td class="text-base" style="padding: 10px 14px;">
                     <span
                       v-if="area.current_values.length > 0"
-                      style="color: #1e293b;"
+                      style="color: var(--color-ink);"
                     >
                       <!-- MANUAL은 입력값이 곧 점수 — 단위 '점'을 프로그램이 강제 표시 -->
                       <template v-if="area.calc_type === 'MANUAL'">{{ area.current_values.join(', ') }} 점</template>
                       <template v-else-if="area.calc_type === 'NUMERIC' && area.unit">{{ area.current_values.join(', ') }} {{ area.unit }}</template>
                       <template v-else>{{ area.current_values.join(', ') }}</template>
                     </span>
-                    <span v-else style="color: #ef4444;">데이터 없음</span>
+                    <span v-else style="color: var(--color-danger);">데이터 없음</span>
                   </td>
                   <td class="text-base text-right" style="padding: 10px 14px; white-space: nowrap;">
-                    <span v-if="scorePreviews[area.area_id] === undefined" style="color: #94a3b8;">—</span>
-                    <span v-else-if="scorePreviews[area.area_id]?.error" class="text-base" style="color: #ef4444;">
+                    <span v-if="scorePreviews[area.area_id] === undefined" style="color: var(--color-ink-muted);">—</span>
+                    <span v-else-if="scorePreviews[area.area_id]?.error" class="text-base" style="color: var(--color-danger);">
                       {{ scorePreviews[area.area_id].error }}
                     </span>
                     <span
                       v-else-if="scorePreviews[area.area_id]?.score !== null && scorePreviews[area.area_id]?.score !== undefined"
-                      style="color: #2563eb; font-weight: 500;"
+                      style="color: var(--color-brand); font-weight: 500;"
                     >{{ formatScore(scorePreviews[area.area_id].score) }}점<span
                       v-if="scorePreviews[area.area_id].warning"
                       class="text-base"
-                      style="display: block; white-space: normal; color: #d97706;"
+                      style="display: block; white-space: normal; color: var(--color-caution);"
                     >⚠ {{ scorePreviews[area.area_id].warning }}</span></span>
-                    <span v-else style="color: #94a3b8;">—</span>
+                    <span v-else style="color: var(--color-ink-muted);">—</span>
                   </td>
                 </tr>
               </tbody>
@@ -123,22 +123,22 @@
       <!-- 버튼 영역 -->
       <div
         class="flex items-center justify-end gap-3 flex-shrink-0"
-        style="padding: 14px 22px; border-top: 1px solid #f1f5f9;"
+        style="padding: 14px 22px; border-top: 1px solid var(--color-line-soft);"
       >
         <button
           class="text-base"
-          style="padding: 9px 20px; border: 1px solid #e2e8f0; background: white; color: #475569; border-radius: 8px; cursor: pointer;"
+          style="padding: 9px 20px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-soft); border-radius: 8px; cursor: pointer;"
           @click="$emit('close')"
         >닫기</button>
         <button
           class="text-base font-medium"
-          style="padding: 9px 20px; border: 1px solid #fca5a5; background: white; color: #ef4444; border-radius: 8px; cursor: pointer;"
+          style="padding: 9px 20px; border: 1px solid var(--color-danger-line-strong); background: var(--color-surface); color: var(--color-danger); border-radius: 8px; cursor: pointer;"
           :disabled="deleting"
           @click="onDelete"
         >{{ deleting ? '취소 중...' : '지원 취소' }}</button>
         <button
           class="text-base font-semibold"
-          style="padding: 9px 22px; border: none; background: #2563eb; color: white; border-radius: 8px; cursor: pointer;"
+          style="padding: 9px 22px; border: none; background: var(--color-brand); color: var(--color-ink-invert); border-radius: 8px; cursor: pointer;"
           @click="onEdit"
         >수정</button>
       </div>

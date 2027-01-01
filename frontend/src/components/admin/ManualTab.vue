@@ -4,15 +4,15 @@
     <!-- 페이지 헤더 -->
     <div class="flex items-end justify-between flex-wrap gap-3 mb-5">
       <div>
-        <p class="text-base mb-1" style="color: #94a3b8;">관리자</p>
-        <h1 class="text-2xl font-semibold" style="color: #1e293b; margin: 0;">매뉴얼</h1>
+        <p class="text-base mb-1" style="color: var(--color-ink-muted);">관리자</p>
+        <h1 class="text-2xl font-semibold" style="color: var(--color-ink); margin: 0;">매뉴얼</h1>
       </div>
       <a
         href="/manual.html"
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex items-center gap-1.5 text-base font-medium rounded-lg"
-        style="padding: 9px 16px; border: 1px solid #e2e8f0; background: white; color: #475569; text-decoration: none;"
+        style="padding: 9px 16px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-soft); text-decoration: none;"
       >
         <component :is="ExternalLink" :size="16" />
         더 자세한 매뉴얼 확인하기
@@ -20,15 +20,15 @@
     </div>
 
     <!-- 서브탭 네비게이션 -->
-    <div class="flex mb-6 overflow-x-auto" style="border-bottom: 1px solid #e2e8f0;">
+    <div class="flex mb-6 overflow-x-auto" style="border-bottom: 1px solid var(--color-line);">
       <button
         v-for="tab in tabs"
         :key="tab.key"
         class="text-base font-medium transition-colors flex items-center gap-2"
         style="padding: 10px 20px; border: none; background: none; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap;"
         :style="{
-          borderBottomColor: activeTab === tab.key ? '#2563eb' : 'transparent',
-          color: activeTab === tab.key ? '#2563eb' : '#64748b',
+          borderBottomColor: activeTab === tab.key ? 'var(--color-brand)' : 'transparent',
+          color: activeTab === tab.key ? 'var(--color-brand)' : 'var(--color-ink-faint)',
           fontWeight: activeTab === tab.key ? '600' : '400',
         }"
         @click="activeTab = tab.key"
@@ -40,68 +40,68 @@
 
     <!-- ── 전체 흐름 ─────────────────────────────────────────────── -->
     <div v-if="activeTab === 'overview'">
-      <p class="text-base mb-6" style="color: #475569; line-height: 1.7;">
+      <p class="text-base mb-6" style="color: var(--color-ink-soft); line-height: 1.7;">
         학교장추천 선발은 크게 <strong>사전 설정 → 라운드 운영 → 선발 완료</strong> 순서로 진행됩니다.
         처음 시스템을 사용할 때는 사전 설정을 먼저 완료해 주세요. 이후 매 선발마다 라운드 운영만 반복하면 됩니다.
         관리자·담임교사의 주요 화면 상단에는 파란색 <strong>도움말</strong> 박스가 표시되어, 현재 화면에서 해야 할 일과 주의사항을
         라운드 상태(없음·진행중·종료·마감)에 맞추어 안내합니다. 제목 줄을 클릭하면 접고 펼 수 있으며, 접은 상태는 브라우저에 기억됩니다.
       </p>
 
-      <div class="rounded-xl mb-5" style="background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04); overflow: hidden;">
+      <div class="rounded-xl mb-5" style="background: var(--color-surface); box-shadow: var(--shadow-panel); overflow: hidden;">
         <div class="px-6 pt-5 pb-5">
           <div class="flex items-center gap-2 mb-3">
-            <span class="text-base font-bold" style="color: #1d4ed8; background: #dbeafe; padding: 3px 12px; border-radius: 6px;">1단계 · 사전 설정</span>
-            <span class="text-base" style="color: #94a3b8;">학교장추천전형 시작 전 최초 1회</span>
+            <span class="text-base font-bold" style="color: var(--color-brand-strong); background: var(--color-brand-tint); padding: 3px 12px; border-radius: 6px;">1단계 · 사전 설정</span>
+            <span class="text-base" style="color: var(--color-ink-muted);">학교장추천전형 시작 전 최초 1회</span>
           </div>
           <div class="flex flex-wrap gap-3">
             <div
               v-for="step in setupSteps"
               :key="step.num"
               class="flex items-start gap-3 rounded-xl"
-              style="padding: 14px 16px; background: #f8fafc; border: 1px solid #e2e8f0; flex: 1 1 190px;"
+              style="padding: 14px 16px; background: var(--color-surface-sunken); border: 1px solid var(--color-line); flex: 1 1 190px;"
             >
               <div
                 class="flex items-center justify-center rounded-full flex-shrink-0 font-bold text-base"
-                style="width: 28px; height: 28px; background: #dbeafe; color: #1d4ed8;"
+                style="width: 28px; height: 28px; background: var(--color-brand-tint); color: var(--color-brand-strong);"
               >{{ step.num }}</div>
               <div>
-                <p class="text-base font-semibold" style="color: #1e293b; margin: 0;">{{ step.title }}</p>
-                <p class="text-base" style="color: #64748b; margin: 4px 0 0; line-height: 1.5;">{{ step.desc }}</p>
+                <p class="text-base font-semibold" style="color: var(--color-ink); margin: 0;">{{ step.title }}</p>
+                <p class="text-base" style="color: var(--color-ink-faint); margin: 4px 0 0; line-height: 1.5;">{{ step.desc }}</p>
               </div>
             </div>
           </div>
         </div>
 
-        <div style="border-bottom: 1px solid #f1f5f9;"></div>
+        <div style="border-bottom: 1px solid var(--color-line-soft);"></div>
 
         <div class="px-6 pt-5 pb-5">
           <div class="flex items-center gap-2 mb-3">
-            <span class="text-base font-bold" style="color: #7c3aed; background: #f3e8ff; padding: 3px 12px; border-radius: 6px;">2단계 · 라운드 운영</span>
-            <span class="text-base" style="color: #94a3b8;">매 선발마다 반복</span>
+            <span class="text-base font-bold" style="color: var(--color-violet); background: var(--color-violet-tint); padding: 3px 12px; border-radius: 6px;">2단계 · 라운드 운영</span>
+            <span class="text-base" style="color: var(--color-ink-muted);">매 선발마다 반복</span>
           </div>
           <div class="flex flex-wrap gap-3">
             <div
               v-for="step in roundSteps"
               :key="step.num"
               class="flex items-start gap-3 rounded-xl"
-              style="padding: 14px 16px; background: #faf5ff; border: 1px solid #e9d5ff; flex: 1 1 170px;"
+              style="padding: 14px 16px; background: var(--color-violet-soft); border: 1px solid var(--color-violet-line); flex: 1 1 170px;"
             >
               <div
                 class="flex items-center justify-center rounded-full flex-shrink-0 font-bold text-base"
-                style="width: 28px; height: 28px; background: #f3e8ff; color: #7c3aed;"
+                style="width: 28px; height: 28px; background: var(--color-violet-tint); color: var(--color-violet);"
               >{{ step.num }}</div>
               <div>
-                <p class="text-base font-semibold" style="color: #1e293b; margin: 0;">{{ step.title }}</p>
-                <p class="text-base" style="color: #64748b; margin: 4px 0 0; line-height: 1.5;">{{ step.desc }}</p>
+                <p class="text-base font-semibold" style="color: var(--color-ink); margin: 0;">{{ step.title }}</p>
+                <p class="text-base" style="color: var(--color-ink-faint); margin: 4px 0 0; line-height: 1.5;">{{ step.desc }}</p>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="rounded-xl" style="padding: 18px 22px; background: #fffbeb; border: 1px solid #fcd34d;">
-        <h3 class="text-base font-semibold" style="color: #92400e;">시작 전 꼭 확인하세요</h3>
-        <ul class="text-base space-y-2 mt-3" style="color: #78350f; padding-left: 0; list-style: none;">
+      <div class="rounded-xl" style="padding: 18px 22px; background: var(--color-caution-soft); border: 1px solid var(--color-caution-line-strong);">
+        <h3 class="text-base font-semibold" style="color: var(--color-caution-ink);">시작 전 꼭 확인하세요</h3>
+        <ul class="text-base space-y-2 mt-3" style="color: var(--color-caution-deep); padding-left: 0; list-style: none;">
           <li class="flex items-start gap-2">
             <span>•</span>
             <span><strong>대학·모집단위는 지원 기록이 생기면 삭제할 수 없고, 전형요소는 종료·마감된 라운드가 하나라도 있으면 수정·삭제할 수 없습니다.</strong> 전형요소 설정과 대학 설정을 완전히 마친 뒤 라운드를 여세요.</span>
@@ -113,18 +113,18 @@
         </ul>
       </div>
 
-      <div class="rounded-xl mt-4" style="padding: 18px 22px; background: #f0f9ff; border: 1px solid #bae6fd;">
-        <h3 class="text-base font-semibold" style="color: #0c4a6e;">감사 기록 탭</h3>
-        <p class="text-base mt-2" style="color: #0369a1; line-height: 1.7;">
+      <div class="rounded-xl mt-4" style="padding: 18px 22px; background: var(--color-sky-soft); border: 1px solid var(--color-sky-line);">
+        <h3 class="text-base font-semibold" style="color: var(--color-sky-ink);">감사 기록 탭</h3>
+        <p class="text-base mt-2" style="color: var(--color-sky-strong); line-height: 1.7;">
           관리자 사이드바의 <strong>감사 기록</strong> 탭에서 추천 확정·라운드 마감·지원 등록·명단 가져오기 등 주요 작업이 누가·언제 수행됐는지 자동으로 기록됩니다.
           담임교사의 행위는 학급(예: 3학년 2반)과 당시 담임명으로 표시됩니다.
           기록은 수정·삭제할 수 없으며, 라운드·작업 종류로 필터링하거나 엑셀로 내려받을 수 있습니다.
         </p>
       </div>
 
-      <div class="rounded-xl mt-4" style="padding: 18px 22px; background: #f0f9ff; border: 1px solid #bae6fd;">
-        <h3 class="text-base font-semibold" style="color: #0c4a6e;">데이터 백업</h3>
-        <p class="text-base mt-2" style="color: #0369a1; line-height: 1.7;">
+      <div class="rounded-xl mt-4" style="padding: 18px 22px; background: var(--color-sky-soft); border: 1px solid var(--color-sky-line);">
+        <h3 class="text-base font-semibold" style="color: var(--color-sky-ink);">데이터 백업</h3>
+        <p class="text-base mt-2" style="color: var(--color-sky-strong); line-height: 1.7;">
           이 프로그램은 학교 PC 한 대에만 데이터가 저장되므로, 그 PC에 문제가 생기면 백업 없이는 되살릴 방법이 없습니다.
           사이드바의 <strong>업데이트 & 백업</strong> 탭에서 백업 파일을 내려받을 수 있습니다.
           <strong>라운드를 마감(FINALIZED)한 직후</strong>처럼 중요한 시점마다 백업해 두는 것을 권장합니다.
@@ -134,7 +134,7 @@
 
     <!-- ── 사전 설정 ─────────────────────────────────────────────── -->
     <div v-else-if="activeTab === 'setup'">
-      <p class="text-base mb-6" style="color: #475569; line-height: 1.7;">
+      <p class="text-base mb-6" style="color: var(--color-ink-soft); line-height: 1.7;">
         시스템을 처음 사용하거나 새 학년도가 시작되면 아래 순서대로 기초 정보를 설정해 주세요.
         전형요소 설정과 대학 설정은 이후 "전형요소 설정" 탭에서 자세한 방법을 확인할 수 있습니다.
       </p>
@@ -144,28 +144,28 @@
           v-for="item in setupGuides"
           :key="item.step"
           class="rounded-xl"
-          style="background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04); overflow: hidden;"
+          style="background: var(--color-surface); box-shadow: var(--shadow-panel); overflow: hidden;"
         >
-          <div class="flex items-center gap-4 px-6 py-4" style="border-bottom: 1px solid #f1f5f9;">
+          <div class="flex items-center gap-4 px-6 py-4" style="border-bottom: 1px solid var(--color-line-soft);">
             <div
               class="flex items-center justify-center rounded-full font-bold text-base flex-shrink-0"
-              style="width: 32px; height: 32px; background: #dbeafe; color: #1d4ed8;"
+              style="width: 32px; height: 32px; background: var(--color-brand-tint); color: var(--color-brand-strong);"
             >{{ item.step }}</div>
             <div class="flex-1">
-              <p class="text-base font-semibold" style="color: #1e293b; margin: 0;">{{ item.title }}</p>
-              <p class="text-base" style="color: #94a3b8; margin: 2px 0 0;">{{ item.where }}</p>
+              <p class="text-base font-semibold" style="color: var(--color-ink); margin: 0;">{{ item.title }}</p>
+              <p class="text-base" style="color: var(--color-ink-muted); margin: 2px 0 0;">{{ item.where }}</p>
             </div>
           </div>
-          <div class="px-6 py-5 text-base" style="color: #475569; line-height: 1.7;">
+          <div class="px-6 py-5 text-base" style="color: var(--color-ink-soft); line-height: 1.7;">
             {{ item.desc }}
           </div>
           <div v-if="item.note" class="px-6 pb-5">
-            <div class="rounded-lg text-base" style="padding: 10px 14px; background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534;">
+            <div class="rounded-lg text-base" style="padding: 10px 14px; background: var(--color-success-soft); border: 1px solid var(--color-success-line); color: var(--color-success-ink);">
               {{ item.note }}
             </div>
           </div>
           <div v-if="item.warning" class="px-6 pb-5">
-            <div class="rounded-lg text-base" style="padding: 10px 14px; background: #fffbeb; border: 1px solid #fcd34d; color: #92400e;">
+            <div class="rounded-lg text-base" style="padding: 10px 14px; background: var(--color-caution-soft); border: 1px solid var(--color-caution-line-strong); color: var(--color-caution-ink);">
               {{ item.warning }}
             </div>
           </div>
@@ -175,7 +175,7 @@
 
     <!-- ── 전형요소 설정 ─────────────────────────────────────────── -->
     <div v-else-if="activeTab === 'areas'">
-      <p class="text-base mb-6" style="color: #475569; line-height: 1.7;">
+      <p class="text-base mb-6" style="color: var(--color-ink-soft); line-height: 1.7;">
         전형요소는 각 고등학교가 학교장추천 전형에서 반영하는 평가 항목입니다 (예: 교과 성적, 수상 경력, 봉사 시간 등).
         전형요소마다 계산 유형을 지정하고, 유형에 따라 점수 기준표와 기초 데이터를 업로드하면 점수가 자동으로 계산됩니다.
         수치형 전형요소에는 기준값 단위(선택)를 입력하면 점수표 헤더와 입력 화면에 병기됩니다 (예: 시간, 등급). 직접 입력 전형요소의 단위는 항상 '점'으로 자동 표시됩니다.
@@ -183,10 +183,10 @@
       </p>
 
       <!-- 계산 유형 -->
-      <div class="rounded-xl mb-5" style="background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04); overflow: hidden;">
-        <div class="px-6 py-4" style="border-bottom: 1px solid #f1f5f9;">
-          <h2 class="text-base font-semibold" style="color: #1e293b; margin: 0;">계산 유형</h2>
-          <p class="text-base" style="color: #64748b; margin: 4px 0 0;">전형요소를 등록할 때 아래 네 가지 계산 방식 중 하나를 선택합니다.</p>
+      <div class="rounded-xl mb-5" style="background: var(--color-surface); box-shadow: var(--shadow-panel); overflow: hidden;">
+        <div class="px-6 py-4" style="border-bottom: 1px solid var(--color-line-soft);">
+          <h2 class="text-base font-semibold" style="color: var(--color-ink); margin: 0;">계산 유형</h2>
+          <p class="text-base" style="color: var(--color-ink-faint); margin: 4px 0 0;">전형요소를 등록할 때 아래 네 가지 계산 방식 중 하나를 선택합니다.</p>
         </div>
         <div class="px-6 py-5">
           <div class="grid gap-3" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));">
@@ -194,89 +194,89 @@
               v-for="ct in calcTypes"
               :key="ct.key"
               class="rounded-xl text-base"
-              style="padding: 14px 16px; background: #f8fafc; border: 1px solid #e2e8f0;"
+              style="padding: 14px 16px; background: var(--color-surface-sunken); border: 1px solid var(--color-line);"
             >
-              <p class="font-semibold mb-1" style="color: #1e293b;">{{ ct.label }}</p>
-              <p style="color: #64748b; margin: 0; line-height: 1.6;">{{ ct.desc }}</p>
-              <p class="mt-2 text-base" style="color: #94a3b8;">예) {{ ct.example }}</p>
+              <p class="font-semibold mb-1" style="color: var(--color-ink);">{{ ct.label }}</p>
+              <p style="color: var(--color-ink-faint); margin: 0; line-height: 1.6;">{{ ct.desc }}</p>
+              <p class="mt-2 text-base" style="color: var(--color-ink-muted);">예) {{ ct.example }}</p>
             </div>
           </div>
         </div>
       </div>
 
       <!-- 점수 기준표 업로드 -->
-      <div class="rounded-xl mb-5" style="background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04); overflow: hidden;">
-        <div class="px-6 py-4" style="border-bottom: 1px solid #f1f5f9;">
-          <h2 class="text-base font-semibold" style="color: #1e293b; margin: 0;">점수 기준표 업로드</h2>
-          <p class="text-base" style="color: #64748b; margin: 4px 0 0;">어떤 값에 몇 점을 줄지 정하는 기준표입니다. 수치 범위·범주 전형요소에만 사용하며, 직접 입력 전형요소에는 필요 없습니다.</p>
+      <div class="rounded-xl mb-5" style="background: var(--color-surface); box-shadow: var(--shadow-panel); overflow: hidden;">
+        <div class="px-6 py-4" style="border-bottom: 1px solid var(--color-line-soft);">
+          <h2 class="text-base font-semibold" style="color: var(--color-ink); margin: 0;">점수 기준표 업로드</h2>
+          <p class="text-base" style="color: var(--color-ink-faint); margin: 4px 0 0;">어떤 값에 몇 점을 줄지 정하는 기준표입니다. 수치 범위·범주 전형요소에만 사용하며, 직접 입력 전형요소에는 필요 없습니다.</p>
         </div>
-        <div class="px-6 py-5 text-base" style="color: #475569; line-height: 1.7;">
+        <div class="px-6 py-5 text-base" style="color: var(--color-ink-soft); line-height: 1.7;">
           <ul class="space-y-2 mb-4" style="padding-left: 0; list-style: none;">
             <li class="flex items-start gap-2">
-              <span class="font-bold flex-shrink-0" style="color: #2563eb;">①</span>
+              <span class="font-bold flex-shrink-0" style="color: var(--color-brand);">①</span>
               <span><strong>전형요소 설정 탭</strong>에서 해당 전형요소를 클릭합니다.</span>
             </li>
             <li class="flex items-start gap-2">
-              <span class="font-bold flex-shrink-0" style="color: #2563eb;">②</span>
+              <span class="font-bold flex-shrink-0" style="color: var(--color-brand);">②</span>
               <span>우측 상단의 <strong>점수 기준</strong> 탭을 클릭하면 양식 예시와 업로드 버튼이 나타납니다.</span>
             </li>
             <li class="flex items-start gap-2">
-              <span class="font-bold flex-shrink-0" style="color: #2563eb;">③</span>
+              <span class="font-bold flex-shrink-0" style="color: var(--color-brand);">③</span>
               <span>양식 예시를 참고하여 엑셀 파일을 작성한 뒤 업로드합니다.</span>
             </li>
           </ul>
-          <div class="rounded-lg" style="padding: 10px 14px; background: #fffbeb; border: 1px solid #fcd34d; color: #92400e;">
+          <div class="rounded-lg" style="padding: 10px 14px; background: var(--color-caution-soft); border: 1px solid var(--color-caution-line-strong); color: var(--color-caution-ink);">
             ⚠ 업로드하면 기존 점수 기준표가 전부 교체됩니다.
           </div>
         </div>
       </div>
 
       <!-- 기초 데이터 업로드 -->
-      <div class="rounded-xl mb-5" style="background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04); overflow: hidden;">
-        <div class="px-6 py-4" style="border-bottom: 1px solid #f1f5f9;">
-          <h2 class="text-base font-semibold" style="color: #1e293b; margin: 0;">기초 데이터 업로드</h2>
-          <p class="text-base" style="color: #64748b; margin: 4px 0 0;">학생별 실제 데이터(내신 등급, 수상 실적 등)입니다.</p>
+      <div class="rounded-xl mb-5" style="background: var(--color-surface); box-shadow: var(--shadow-panel); overflow: hidden;">
+        <div class="px-6 py-4" style="border-bottom: 1px solid var(--color-line-soft);">
+          <h2 class="text-base font-semibold" style="color: var(--color-ink); margin: 0;">기초 데이터 업로드</h2>
+          <p class="text-base" style="color: var(--color-ink-faint); margin: 4px 0 0;">학생별 실제 데이터(내신 등급, 수상 실적 등)입니다.</p>
         </div>
-        <div class="px-6 py-5 text-base" style="color: #475569; line-height: 1.7;">
+        <div class="px-6 py-5 text-base" style="color: var(--color-ink-soft); line-height: 1.7;">
           <ul class="space-y-2 mb-4" style="padding-left: 0; list-style: none;">
             <li class="flex items-start gap-2">
-              <span class="font-bold flex-shrink-0" style="color: #2563eb;">①</span>
+              <span class="font-bold flex-shrink-0" style="color: var(--color-brand);">①</span>
               <span><strong>전형요소 설정 탭</strong>에서 해당 전형요소를 클릭합니다.</span>
             </li>
             <li class="flex items-start gap-2">
-              <span class="font-bold flex-shrink-0" style="color: #2563eb;">②</span>
+              <span class="font-bold flex-shrink-0" style="color: var(--color-brand);">②</span>
               <span>우측 상단의 <strong>기초 데이터</strong> 탭을 클릭하면 양식 예시와 업로드 버튼이 나타납니다.</span>
             </li>
             <li class="flex items-start gap-2">
-              <span class="font-bold flex-shrink-0" style="color: #2563eb;">③</span>
+              <span class="font-bold flex-shrink-0" style="color: var(--color-brand);">③</span>
               <span>학생 식별 정보(재학생: 학년·반·번호 / 졸업생: 학생코드)와 해당 항목 값이 포함된 엑셀 파일을 업로드합니다.</span>
             </li>
           </ul>
-          <div class="rounded-lg" style="padding: 10px 14px; background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534;">
+          <div class="rounded-lg" style="padding: 10px 14px; background: var(--color-success-soft); border: 1px solid var(--color-success-line); color: var(--color-success-ink);">
             ✓ 담임교사 직접 입력 전형요소(담임 입력 허용 체크)는 기초 데이터 업로드가 필요 없습니다. 담임교사가 지원서 등록 시 직접 입력합니다. 대학별 기준 전형요소의 기초 데이터(석차연명부 등)를 업로드하면 대학과 모집단위가 자동으로 생성됩니다.
           </div>
-          <div class="rounded-lg mt-3" style="padding: 10px 14px; background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534;">
+          <div class="rounded-lg mt-3" style="padding: 10px 14px; background: var(--color-success-soft); border: 1px solid var(--color-success-line); color: var(--color-success-ink);">
             ✓ 기초 데이터 탭에서 현재 저장된 데이터를 재학생·졸업생 구분에 따라 내보낼 수 있습니다. 재학생은 학년·반·번호·이름·값, 졸업생은 학생코드·이름·값 형식으로 내려받으며, 내려받은 파일을 수정한 뒤 같은 구분으로 그대로 재업로드할 수 있습니다.
           </div>
         </div>
       </div>
 
       <!-- 대학별 다른 기준 -->
-      <div class="rounded-xl" style="background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04); overflow: hidden;">
-        <div class="px-6 py-4" style="border-bottom: 1px solid #f1f5f9;">
-          <h2 class="text-base font-semibold" style="color: #1e293b; margin: 0;">대학마다 다른 기준 적용하기</h2>
-          <p class="text-base" style="color: #64748b; margin: 4px 0 0;">같은 전형요소라도 대학별로 점수 기준이 다를 때 사용합니다.</p>
+      <div class="rounded-xl" style="background: var(--color-surface); box-shadow: var(--shadow-panel); overflow: hidden;">
+        <div class="px-6 py-4" style="border-bottom: 1px solid var(--color-line-soft);">
+          <h2 class="text-base font-semibold" style="color: var(--color-ink); margin: 0;">대학마다 다른 기준 적용하기</h2>
+          <p class="text-base" style="color: var(--color-ink-faint); margin: 4px 0 0;">같은 전형요소라도 대학별로 점수 기준이 다를 때 사용합니다.</p>
         </div>
-        <div class="px-6 py-5 text-base" style="color: #475569; line-height: 1.7;">
+        <div class="px-6 py-5 text-base" style="color: var(--color-ink-soft); line-height: 1.7;">
           <p class="mb-3">전형요소를 등록할 때 점수 기준을 모든 대학에 동일하게 적용할지, 대학·모집단위별로 다르게 적용할지 선택할 수 있습니다(<strong>데이터 조회 기준</strong>).</p>
           <div class="grid gap-3" style="grid-template-columns: 1fr 1fr;">
-            <div class="rounded-xl" style="padding: 14px 16px; background: #f8fafc; border: 1px solid #e2e8f0;">
-              <p class="text-base font-semibold mb-1" style="color: #1e293b;">공통 기준</p>
-              <p class="text-base" style="color: #64748b; margin: 0; line-height: 1.6;">모든 대학에 동일한 점수 기준표를 적용합니다.</p>
+            <div class="rounded-xl" style="padding: 14px 16px; background: var(--color-surface-sunken); border: 1px solid var(--color-line);">
+              <p class="text-base font-semibold mb-1" style="color: var(--color-ink);">공통 기준</p>
+              <p class="text-base" style="color: var(--color-ink-faint); margin: 0; line-height: 1.6;">모든 대학에 동일한 점수 기준표를 적용합니다.</p>
             </div>
-            <div class="rounded-xl" style="padding: 14px 16px; background: #f8fafc; border: 1px solid #e2e8f0;">
-              <p class="text-base font-semibold mb-1" style="color: #1e293b;">대학별 기준</p>
-              <p class="text-base" style="color: #64748b; margin: 0; line-height: 1.6;">대학·모집단위마다 다른 점수 기준을 적용합니다. 점수 기준표에 대학명과 모집단위명을 함께 입력합니다.</p>
+            <div class="rounded-xl" style="padding: 14px 16px; background: var(--color-surface-sunken); border: 1px solid var(--color-line);">
+              <p class="text-base font-semibold mb-1" style="color: var(--color-ink);">대학별 기준</p>
+              <p class="text-base" style="color: var(--color-ink-faint); margin: 0; line-height: 1.6;">대학·모집단위마다 다른 점수 기준을 적용합니다. 점수 기준표에 대학명과 모집단위명을 함께 입력합니다.</p>
             </div>
           </div>
         </div>
@@ -285,7 +285,7 @@
 
     <!-- ── 라운드 운영 ─────────────────────────────────────────── -->
     <div v-else-if="activeTab === 'rounds'">
-      <p class="text-base mb-6" style="color: #475569; line-height: 1.7;">
+      <p class="text-base mb-6" style="color: var(--color-ink-soft); line-height: 1.7;">
         라운드는 1회 학교장추천 선발의 단위입니다. 아래 순서대로 진행하면 됩니다.
       </p>
 
@@ -294,32 +294,32 @@
           v-for="step in roundGuides"
           :key="step.id"
           class="rounded-xl"
-          style="background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04); overflow: hidden;"
+          style="background: var(--color-surface); box-shadow: var(--shadow-panel); overflow: hidden;"
         >
-          <div class="flex items-center gap-3 px-6 py-4" style="border-bottom: 1px solid #f1f5f9;">
+          <div class="flex items-center gap-3 px-6 py-4" style="border-bottom: 1px solid var(--color-line-soft);">
             <span
               class="text-base font-bold flex-shrink-0"
               style="padding: 3px 12px; border-radius: 999px;"
               :style="step.badgeStyle"
             >{{ step.badgeLabel }}</span>
-            <h2 class="text-base font-semibold" style="color: #1e293b; margin: 0;">{{ step.title }}</h2>
+            <h2 class="text-base font-semibold" style="color: var(--color-ink); margin: 0;">{{ step.title }}</h2>
           </div>
-          <div class="px-6 py-5 text-base" style="color: #475569; line-height: 1.7;">
+          <div class="px-6 py-5 text-base" style="color: var(--color-ink-soft); line-height: 1.7;">
             <p class="mb-3">{{ step.desc }}</p>
             <ul v-if="step.items" class="space-y-2" style="padding-left: 0; list-style: none; margin: 0;">
               <li v-for="(item, i) in step.items" :key="i" class="flex items-start gap-2">
-                <span class="flex-shrink-0" style="color: #7c3aed;">•</span>
+                <span class="flex-shrink-0" style="color: var(--color-violet);">•</span>
                 <span>{{ item }}</span>
               </li>
             </ul>
           </div>
           <div v-if="step.note" class="px-6 pb-5">
-            <div class="rounded-lg text-base" style="padding: 10px 14px; background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534;">
+            <div class="rounded-lg text-base" style="padding: 10px 14px; background: var(--color-success-soft); border: 1px solid var(--color-success-line); color: var(--color-success-ink);">
               {{ step.note }}
             </div>
           </div>
           <div v-if="step.warning" class="px-6 pb-5">
-            <div class="rounded-lg text-base" style="padding: 10px 14px; background: #fffbeb; border: 1px solid #fcd34d; color: #92400e;">
+            <div class="rounded-lg text-base" style="padding: 10px 14px; background: var(--color-caution-soft); border: 1px solid var(--color-caution-line-strong); color: var(--color-caution-ink);">
               {{ step.warning }}
             </div>
           </div>
@@ -442,7 +442,7 @@ const roundGuides = [
   {
     id: 'open',
     badgeLabel: '진행중',
-    badgeStyle: { background: '#dcfce7', color: '#15803d' },
+    badgeStyle: { background: 'var(--color-success-tint)', color: 'var(--color-success-strong)' },
     title: '라운드 열기 — 관리자',
     desc: '라운드를 열면 담임교사가 지원자를 등록하고 데이터를 입력할 수 있는 상태가 됩니다.',
     items: [
@@ -456,7 +456,7 @@ const roundGuides = [
   {
     id: 'application',
     badgeLabel: '지원 접수 중',
-    badgeStyle: { background: '#e0f2fe', color: '#0369a1' },
+    badgeStyle: { background: 'var(--color-sky-tint)', color: 'var(--color-sky-strong)' },
     title: '담임교사 지원 접수 — 담임교사',
     desc: '담임교사는 시스템에 로그인하여 지원 희망 학생의 지원서를 등록합니다.',
     items: [
@@ -473,7 +473,7 @@ const roundGuides = [
   {
     id: 'close',
     badgeLabel: '종료',
-    badgeStyle: { background: '#dbeafe', color: '#1d4ed8' },
+    badgeStyle: { background: 'var(--color-brand-tint)', color: 'var(--color-brand-strong)' },
     title: '라운드 종료 — 관리자',
     desc: '지원 접수가 끝나면 라운드를 종료합니다. 종료와 동시에 모든 지원자의 점수와 순위가 자동으로 계산됩니다.',
     items: [
@@ -487,7 +487,7 @@ const roundGuides = [
   {
     id: 'recommend',
     badgeLabel: '추천 확정 중',
-    badgeStyle: { background: '#f3e8ff', color: '#7c3aed' },
+    badgeStyle: { background: 'var(--color-violet-tint)', color: 'var(--color-violet)' },
     title: '결과 확인 및 추천 확정 — 관리자',
     desc: '자동 계산된 순위를 바탕으로 추천자를 확정합니다.',
     items: [
@@ -511,7 +511,7 @@ const roundGuides = [
   {
     id: 'finalized',
     badgeLabel: '마감',
-    badgeStyle: { background: '#f1f5f9', color: '#475569' },
+    badgeStyle: { background: 'var(--color-surface-muted)', color: 'var(--color-ink-soft)' },
     title: '라운드 마감 — 관리자',
     desc: '추천 확정이 모두 끝나면 라운드를 최종 마감합니다. 마감 후에는 학과명 외에는 변경할 수 없습니다.',
     items: [
