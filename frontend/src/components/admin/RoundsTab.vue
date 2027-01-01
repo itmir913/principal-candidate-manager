@@ -261,7 +261,7 @@
                         <td class="text-base font-medium" style="padding: 12px 18px; color: var(--color-ink);">{{ app.name }}</td>
                         <td style="padding: 12px 18px;">
                           <span class="text-base font-medium"
-                            :style="{ color: app.is_enrolled ? 'var(--color-success)' : 'var(--color-ink-muted)' }">
+                            :style="{ color: app.is_enrolled ? 'var(--color-brand)' : 'var(--color-ink-muted)' }">
                             {{ app.is_enrolled ? '재학생' : '졸업생' }}
                           </span>
                         </td>
@@ -346,7 +346,7 @@
                 <select
                   v-model="selectedTrackId"
                   class="text-base rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
-                  style="border: 1px solid var(--color-field-line); padding: 9px 12px; color: var(--color-ink);"
+                  style="border: 1px solid var(--color-field-line); padding: 9px 36px 9px 12px; color: var(--color-ink);"
                 >
                   <option value="">전체 대학</option>
                   <option v-for="t in tracksInRound" :key="t.id" :value="t.id">
@@ -509,7 +509,7 @@
                           <td class="text-base font-medium" style="padding: 12px 18px; color: var(--color-ink); max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ r.name }}</td>
                           <td style="padding: 12px 18px;">
                             <span class="text-base font-medium"
-                              :style="{ color: r.is_enrolled ? 'var(--color-success)' : 'var(--color-ink-muted)' }">
+                              :style="{ color: r.is_enrolled ? 'var(--color-brand)' : 'var(--color-ink-muted)' }">
                               {{ r.is_enrolled ? '재학생' : '졸업생' }}
                             </span>
                           </td>
@@ -649,7 +649,7 @@
         class="bg-surface flex flex-col"
         style="border-radius: 14px; box-shadow: var(--shadow-popover); width: 100%; max-width: 480px; margin: 0 16px; padding: 1.5rem 1.75rem;"
       >
-        <h2 class="text-lg font-semibold mb-1" style="margin: 0; color: var(--color-caution-ink);">미선발 처리</h2>
+        <h2 class="text-lg font-semibold " style="margin: 0 0 8px; color: var(--color-caution-ink);">미선발 처리</h2>
         <p class="text-base mb-4" style="color: var(--color-ink-soft);">
           <span class="font-semibold" style="color: var(--color-ink);">{{ excludeTarget?.name }}</span> 학생을 이번 라운드에서 미선발 처리합니다.
         </p>
@@ -658,8 +658,8 @@
           v-model="excludeReasonDraft"
           type="text"
           placeholder="미선발 사유를 입력하세요"
-          class="text-base w-full"
-          style="border: 1px solid var(--color-caution-line-strong); border-radius: 8px; padding: 9px 12px; box-sizing: border-box; outline: none;"
+          class="text-base w-full focus:outline-none focus:ring-2 focus:ring-blue-400"
+          style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;"
           @keyup.enter="confirmExclude"
         />
         <div class="flex justify-end gap-2 mt-5">
@@ -692,7 +692,7 @@
         class="bg-surface flex flex-col"
         style="border-radius: 14px; box-shadow: var(--shadow-popover); width: 100%; max-width: 680px; margin: 0 16px; padding: 1.5rem 1.75rem; max-height: 80vh;"
       >
-        <h2 class="text-lg font-semibold mb-1" style="margin: 0; color: var(--color-danger-deep);">마감할 수 없습니다</h2>
+        <h2 class="text-lg font-semibold " style="margin: 0 0 8px; color: var(--color-danger-deep);">마감할 수 없습니다</h2>
         <p class="text-base mb-1" style="color: var(--color-ink-soft); line-height: 1.6;">
           아래 지원자는 추천도 미선발도 결정되지 않았습니다.<br>
           각 지원자를 추천 확정하거나 미선발 처리한 후 다시 마감하세요.

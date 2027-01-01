@@ -42,7 +42,7 @@
             <div class="flex items-center" style="color: var(--color-caution); font-size: 1.5rem;">→</div>
             <div
               class="flex-1 rounded-lg text-center"
-              style="padding: 12px; background: var(--color-yellow-tint); border: 1px solid var(--color-yellow-line);"
+              style="padding: 12px; background: var(--color-caution-soft); border: 1px solid var(--color-caution-line);"
             >
               <div class="font-semibold mb-1">이 앱 지원 버전</div>
               <div class="text-2xl font-bold" style="color: var(--color-caution-strong);">v{{ appVer }}</div>
@@ -52,7 +52,7 @@
 
         <div
           class="rounded-xl text-base leading-relaxed mb-6"
-          style="padding: 16px 20px; background: var(--color-brand-soft); border: 1px solid var(--color-brand-line); color: var(--color-brand-strong);"
+          style="padding: 16px 20px; background: var(--color-brand-wash); border: 1px solid var(--color-brand-line); color: var(--color-brand-strong);"
         >
           <p class="font-semibold mb-1.5" style="color: var(--color-brand-deep);">해결 방법</p>
           <p>최신 버전의 앱을 다운로드하여 설치한 후 다시 접속해 주세요.</p>

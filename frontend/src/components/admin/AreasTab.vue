@@ -62,7 +62,7 @@
                 <p class="text-base" style="margin: 4px 0 0; color: var(--color-ink-faint);">
                   {{ calcTypeLabel(area.calc_type) }} · {{ lookupScopeLabel(area.lookup_scope) }}
                 </p>
-                <div class="flex gap-3">
+                <div class="flex gap-3 mt-2">
                   <button class="text-base font-medium"
                           style="color: var(--color-brand); background: none; border: none; cursor: pointer; padding: 0;"
                           @click.stop="startEditArea(area)">편집</button>
@@ -74,7 +74,7 @@
             </template>
             <!-- 편집 모드 -->
             <template v-else>
-              <div style="padding: 14px 16px; background: var(--color-yellow-soft); border-radius: 10px;">
+              <div style="padding: 14px 16px; background: var(--color-yellow-soft); border-radius: 11px;">
                 <div class="space-y-3">
                   <div>
                     <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">전형요소 이름</label>
@@ -117,7 +117,7 @@
 
         <!-- 총점 -->
         <div v-if="areas.length > 0" v-show="listOpen"
-          class="flex items-center justify-end gap-2 mt-3 text-base font-semibold"
+          class="flex items-center justify-end gap-2 mt-3 pt-3 text-base font-semibold"
           style="border-top: 1px solid var(--color-line); color: var(--color-ink);">
           <span>총점</span>
           <span>{{ displayScore(totalMaxScore) }}점</span>
@@ -178,7 +178,7 @@
               <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">점수 산출 방식 <span style="color: var(--color-danger);">*</span></label>
               <select v-model="newArea.calc_type"
                       class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                      style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px;">
+                      style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 36px 9px 12px;">
                 <option value="NUMERIC">수치형 입력</option>
                 <option value="CATEGORY">선택형 입력</option>
                 <option value="MANUAL">점수 직접 입력</option>
@@ -188,7 +188,7 @@
               <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">데이터 조회 기준 <span style="color: var(--color-danger);">*</span></label>
               <select v-model="newArea.lookup_scope"
                       class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                      style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px;">
+                      style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 36px 9px 12px;">
                 <option value="SIMPLE">기본 조회</option>
                 <option value="COMPOSITE">대학별 환산점수 조회</option>
               </select>
@@ -197,7 +197,7 @@
               <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">구간 탐색 방향 <span style="color: var(--color-danger);">*</span></label>
               <select v-model="newArea.match_mode"
                       class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                      style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px;">
+                      style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 36px 9px 12px;">
                 <option value="">선택하세요</option>
                 <option value="UPPER">▲ 기준값 이상(클수록 만점)</option>
                 <option value="LOWER">▼ 기준값 이하(작을수록 만점)</option>
@@ -208,7 +208,7 @@
               <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">복수 활동 처리 방식 <span style="color: var(--color-danger);">*</span></label>
               <select v-model="newArea.category_agg"
                       class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                      style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px;">
+                      style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 36px 9px 12px;">
                 <option value="">선택하세요</option>
                 <option value="SUM">중복 선택 가능 (점수 합산)</option>
                 <option value="MAX">최대 1개만 인정 (최고점 반영)</option>
@@ -274,13 +274,13 @@
         <div v-else-if="selected">
 
           <!-- 선택된 전형요소 헤더 -->
-          <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+          <div class="flex items-center justify-between mb-4 min-h-10 flex-wrap gap-2">
             <div class="flex items-center gap-2 min-w-0 flex-wrap">
               <h3 class="text-lg font-semibold" style="color: var(--color-ink); margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ selected.name }}</h3>
               <span class="text-base font-medium flex-shrink-0"
-                style="padding: 3px 12px; background: var(--color-surface-muted); color: var(--color-ink-soft); border-radius: 999px;">{{ calcTypeLabel(selected.calc_type) }}</span>
+                style="padding: 3px 12px; background: var(--color-line-soft); color: var(--color-ink-soft); border-radius: 999px;">{{ calcTypeLabel(selected.calc_type) }}</span>
               <span class="text-base font-medium flex-shrink-0"
-                style="padding: 3px 12px; background: var(--color-surface-muted); color: var(--color-ink-soft); border-radius: 999px;">{{ lookupScopeLabel(selected.lookup_scope) }}</span>
+                style="padding: 3px 12px; background: var(--color-line-soft); color: var(--color-ink-soft); border-radius: 999px;">{{ lookupScopeLabel(selected.lookup_scope) }}</span>
             </div>
           </div>
 
@@ -295,7 +295,7 @@
               <span v-if="selected.calc_type === 'CATEGORY'" class="text-base"><span class="font-medium mr-2" style="color: var(--color-ink-muted);">범주 집계</span><span style="color: var(--color-ink);">{{ categoryAggLabel(selected.category_agg) }}</span></span>
               <span class="text-base"><span class="font-medium mr-2" style="color: var(--color-ink-muted);">담임교사 입력</span><span style="color: var(--color-ink);">{{ selected.teacher_editable ? '허용' : '불가' }}</span></span>
             </div>
-            <p class="text-base" style="color: var(--color-ink-muted); margin: 0; padding-top: 12px; border-top: 1px solid var(--color-line-soft);">
+            <p class="text-base" style="color: var(--color-ink-muted); margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--color-line-soft);">
               전형요소 등록 후에는 이름과 담임교사 입력 허용 여부만 변경할 수 있습니다.
             </p>
           </div>
@@ -327,7 +327,7 @@
             <HelpBox class="mb-4" storage-key="areas-score" :title="HELP_SCORE.title" :intro="HELP_SCORE.intro" :items="HELP_SCORE.items" />
             <!-- 양식 예시 -->
             <div class="rounded-xl mb-4"
-              style="padding: 16px 18px; background: var(--color-brand-soft); border: 1px solid var(--color-brand-line);">
+              style="padding: 16px 18px; background: var(--color-brand-wash); border: 1px solid var(--color-brand-line);">
               <p class="text-base font-semibold mb-3" style="color: var(--color-brand-strong);">양식 예시 — {{ scoreEx.desc }}</p>
               <div class="overflow-x-auto">
                 <table style="border-collapse: collapse;">
@@ -335,7 +335,7 @@
                     <tr>
                       <th v-for="hd in scoreEx.headers" :key="hd"
                         class="text-base font-semibold text-left whitespace-nowrap"
-                        style="padding: 8px 14px; background: var(--color-brand-line); border: 1px solid var(--color-brand-line-strong); color: var(--color-brand-strong);">{{ hd }}</th>
+                        style="padding: 8px 14px; background: var(--color-brand-soft); border: 1px solid var(--color-brand-line); color: var(--color-brand-strong);">{{ hd }}</th>
                       <th style="background: transparent; padding: 8px 14px;"></th>
                     </tr>
                   </thead>
@@ -450,7 +450,7 @@
             <HelpBox class="mb-4" storage-key="areas-base" :title="HELP_BASE.title" :intro="HELP_BASE.intro" :items="HELP_BASE.items" />
             <!-- 양식 예시 -->
             <div class="rounded-xl mb-4"
-              style="padding: 16px 18px; background: var(--color-brand-soft); border: 1px solid var(--color-brand-line);">
+              style="padding: 16px 18px; background: var(--color-brand-wash); border: 1px solid var(--color-brand-line);">
               <p class="text-base font-semibold mb-3" style="color: var(--color-brand-strong);">양식 예시 — {{ baseEx.desc }}</p>
               <div class="overflow-x-auto">
                 <table style="border-collapse: collapse;">
@@ -458,7 +458,7 @@
                     <tr>
                       <th v-for="hd in baseEx.headers" :key="hd"
                         class="text-base font-semibold text-left whitespace-nowrap"
-                        style="padding: 8px 14px; background: var(--color-brand-line); border: 1px solid var(--color-brand-line-strong); color: var(--color-brand-strong);">{{ hd }}</th>
+                        style="padding: 8px 14px; background: var(--color-brand-soft); border: 1px solid var(--color-brand-line); color: var(--color-brand-strong);">{{ hd }}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -507,7 +507,7 @@
                  지워지지 않아(다른 track_id로 들어간다) 여기서 정리 경로를 알려 준다. -->
             <div v-if="selected.lookup_scope === 'COMPOSITE'"
                  v-show="baseStudentType === 'enrolled'"
-                 class="mt-3 rounded-lg text-base"
+                 class="mt-3 rounded-lg text-base break-keep"
                  style="padding: 10px 14px; background: var(--color-caution-soft); border: 1px solid var(--color-caution-line-strong); color: var(--color-caution-ink);">
               석차연명부를 가져오면 파일에 들어 있는 <strong>대학·모집단위가 자동으로 생성</strong>됩니다.
               파일을 잘못 골랐다면 올바른 파일을 다시 올리는 것만으로는 지워지지 않으므로,

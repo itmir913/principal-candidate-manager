@@ -52,7 +52,7 @@
               required
               :disabled="classesLoading"
               class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400 disabled:opacity-50"
-              style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box; background: var(--color-surface);"
+              style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 36px 10px 14px; box-sizing: border-box; background-color: var(--color-surface);"
               @change="onGradeChange"
             >
               <option :value="''">{{ classesLoading ? '로딩 중…' : '선택' }}</option>
@@ -66,7 +66,7 @@
               required
               :disabled="classesLoading || !teacherGrade"
               class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400 disabled:opacity-50"
-              style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box; background: var(--color-surface);"
+              style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 36px 10px 14px; box-sizing: border-box; background-color: var(--color-surface);"
             >
               <option :value="''">선택</option>
               <option v-for="c in availableClassNos" :key="c" :value="c">{{ c }}반</option>

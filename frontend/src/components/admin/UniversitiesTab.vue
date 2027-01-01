@@ -13,27 +13,27 @@
       <div class="flex flex-wrap items-center gap-2">
         <button data-role="secondary"
             class="text-base font-medium rounded-lg disabled:opacity-40"
-            style="padding: 8px 16px; cursor: pointer;"
+            style="padding: 9px 16px; cursor: pointer;"
             :disabled="downloading"
             @click="doExportQuotaStats(true)"
         >전체 명단·정원 현황 내보내기</button>
         <span style="color: var(--color-ink-ghost); user-select: none;">|</span>
         <button data-role="secondary"
           class="text-base font-medium rounded-lg disabled:opacity-40"
-          style="padding: 8px 16px; cursor: pointer;"
+          style="padding: 9px 16px; cursor: pointer;"
           :disabled="settingsBusy"
           @click="dlSettingsTemplate"
         >대학 설정 양식 다운로드</button>
         <button data-role="secondary"
             class="text-base font-medium rounded-lg disabled:opacity-40"
-            style="padding: 8px 16px; cursor: pointer;"
+            style="padding: 9px 16px; cursor: pointer;"
             :disabled="settingsBusy"
             @click="dlSettingsExport"
         >대학 설정 내보내기</button>
         <label data-role="primary"
             class="text-base font-medium rounded-lg cursor-pointer"
             :class="settingsBusy ? 'opacity-60 pointer-events-none' : ''"
-            style="padding: 8px 16px;"
+            style="padding: 9px 16px;"
         >
           {{ settingsBusy ? '불러오는 중…' : '대학 설정 가져오기' }}
           <input type="file" accept=".xlsx,.csv" class="hidden" :disabled="settingsBusy" @change="onSettingsFile" />
@@ -65,7 +65,7 @@
       </div>
       <button data-role="primary"
         class="text-base font-medium rounded-lg disabled:opacity-40"
-        style="padding: 8px 16px; cursor: pointer;"
+        style="padding: 9px 16px; cursor: pointer;"
         :disabled="saving"
         @click="startAddUniv"
       >+ 대학 추가</button>
@@ -87,10 +87,10 @@
         </div>
         <div>
           <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">전체 정원</label>
-          <QuotaInput v-model:unlimited="univForm.unlimited" v-model:quota="univForm.total_quota" />
+          <QuotaInput class="[&>.flex]:min-h-[44px]" v-model:unlimited="univForm.unlimited" v-model:quota="univForm.total_quota" />
         </div>
         <div class="flex items-end">
-          <div class="flex items-center gap-2" style="padding-bottom: 9px;">
+          <div class="flex items-center gap-2" style="padding-bottom: 10px;">
             <input v-model="univForm.prioritize_enrolled" type="checkbox" id="add-univ-pe" class="accent-blue-600 w-4 h-4" />
             <label for="add-univ-pe" class="text-base" style="color: var(--color-ink-soft);">재학생 우선</label>
           </div>
@@ -184,10 +184,10 @@
             </div>
             <div>
               <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">전체 정원</label>
-              <QuotaInput v-model:unlimited="univForm.unlimited" v-model:quota="univForm.total_quota" />
+              <QuotaInput class="[&>.flex]:min-h-[44px]" v-model:unlimited="univForm.unlimited" v-model:quota="univForm.total_quota" />
             </div>
             <div class="flex items-end">
-              <div class="flex items-center gap-2" style="padding-bottom: 9px;">
+              <div class="flex items-center gap-2" style="padding-bottom: 10px;">
                 <input v-model="univForm.prioritize_enrolled" type="checkbox"
                   :id="`edit-univ-pe-${u.id}`" class="accent-blue-600 w-4 h-4" />
                 <label :for="`edit-univ-pe-${u.id}`" class="text-base" style="color: var(--color-ink-soft);">재학생 우선</label>
@@ -209,10 +209,10 @@
 
         <!-- 모집단위 표 -->
         <div class="overflow-x-auto">
-          <table style="border-collapse: collapse; table-layout: fixed; width: 100%; min-width: 740px;">
+          <table style="border-collapse: collapse; table-layout: fixed; width: 100%; min-width: 760px;">
             <colgroup>
               <col>
-              <col style="width: 100px;">
+              <col style="width: 120px;">
               <col style="width: 96px;">
               <col style="width: 96px;">
               <col style="width: 120px;">
@@ -221,7 +221,7 @@
             </colgroup>
             <thead>
               <tr style="background: var(--color-surface-sunken); border-bottom: 1px solid var(--color-line);">
-                <th class="text-base font-semibold text-left" style="padding: 12px 14px; color: var(--color-ink-soft);">모집단위명</th>
+                <th class="text-base font-semibold text-left" style="padding: 12px 14px 12px 22px; color: var(--color-ink-soft);">모집단위명</th>
                 <th class="text-base font-semibold text-left" style="padding: 12px 14px; color: var(--color-ink-soft);">제한인원</th>
                 <th class="text-base font-semibold text-left" style="padding: 12px 14px; color: var(--color-ink-soft);">추천인원</th>
                 <th class="text-base font-semibold text-left" style="padding: 12px 14px; color: var(--color-ink-soft);">잔여인원</th>
@@ -232,14 +232,14 @@
             <tbody>
               <!-- 추가 행 -->
               <tr v-if="addingTrackUnivId === u.id" data-testid="track-add-form" style="background: var(--color-brand-soft); border-bottom: 1px solid var(--color-brand-line);">
-                <td style="padding: 10px 12px;">
+                <td style="padding: 10px 12px 10px 22px;">
                   <input v-model="trackForm.track_name" type="text"
                     class="text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
                     style="width: 100%; border: 1px solid var(--color-brand-line-strong); border-radius: 6px; padding: 8px 10px; box-sizing: border-box;"
                     placeholder="예) 자연계열" />
                 </td>
                 <td style="padding: 10px 12px;">
-                  <QuotaInput v-model:unlimited="trackForm.unlimited" v-model:quota="trackForm.unit_quota" />
+                  <QuotaInput class="whitespace-nowrap [&>.flex]:flex-wrap [&>p]:whitespace-normal" v-model:unlimited="trackForm.unlimited" v-model:quota="trackForm.unit_quota" />
                 </td>
                 <td class="text-base" style="padding: 10px 12px; color: var(--color-ink-muted);">—</td>
                 <td class="text-base" style="padding: 10px 12px; color: var(--color-ink-muted);">—</td>
@@ -268,7 +268,7 @@
                 <!-- 보기 행 -->
                 <tr v-if="editingTrackId !== t.id"
                   style="border-bottom: 1px solid var(--color-line-soft); transition: background 0.1s;">
-                  <td class="text-base" style="padding: 13px 14px; color: var(--color-ink);">{{ t.track_name }}</td>
+                  <td class="text-base" style="padding: 13px 14px 13px 22px; color: var(--color-ink);">{{ t.track_name }}</td>
                   <td class="text-base" style="padding: 13px 14px; color: var(--color-ink);">
                     {{ t.unit_quota != null ? t.unit_quota + '명' : '무제한' }}
                   </td>
@@ -299,13 +299,13 @@
                 </tr>
                 <!-- 편집 행 -->
                 <tr v-else data-testid="track-edit-form" style="background: var(--color-yellow-soft); border-bottom: 1px solid var(--color-caution-line);">
-                  <td style="padding: 10px 12px;">
+                  <td style="padding: 10px 12px 10px 22px;">
                     <input v-model="trackForm.track_name" type="text"
                       class="text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
                       style="width: 100%; border: 1px solid var(--color-caution-light); border-radius: 6px; padding: 8px 10px; box-sizing: border-box;" />
                   </td>
                   <td style="padding: 10px 12px;">
-                    <QuotaInput v-model:unlimited="trackForm.unlimited" v-model:quota="trackForm.unit_quota" />
+                    <QuotaInput class="whitespace-nowrap [&>.flex]:flex-wrap [&>p]:whitespace-normal" v-model:unlimited="trackForm.unlimited" v-model:quota="trackForm.unit_quota" />
                   </td>
                   <td class="text-base" style="padding: 10px 12px; color: var(--color-ink-muted);">—</td>
                   <td class="text-base" style="padding: 10px 12px; color: var(--color-ink-muted);">—</td>
@@ -314,15 +314,15 @@
                       :disabled="!!u.prioritize_enrolled" />
                   </td>
                   <td style="padding: 10px 12px;">
-                    <div class="flex gap-2">
+                    <div class="flex gap-2 flex-wrap">
                       <button data-role="primary" data-weak
-                        class="text-base font-semibold rounded-lg disabled:opacity-40"
-                        style="padding: 7px 14px; cursor: pointer;"
+                        class="text-base font-semibold rounded-lg disabled:opacity-40 whitespace-nowrap"
+                        style="flex: 0 0 auto; padding: 7px 14px; cursor: pointer;"
                         :disabled="saving || !trackFormValid"
                         @click="saveEditTrack(t.id)"
                       >{{ saving ? '저장 중…' : '저장' }}</button>
-                      <button data-role="secondary" class="text-base rounded-lg"
-                        style="padding: 7px 14px; cursor: pointer;"
+                      <button data-role="secondary" class="text-base rounded-lg whitespace-nowrap"
+                        style="flex: 0 0 auto; padding: 7px 14px; cursor: pointer;"
                         :disabled="saving" @click="editingTrackId = null">취소</button>
                     </div>
                   </td>
@@ -388,7 +388,7 @@
               style="border: 1px solid var(--color-line);">
               <table class="w-full" style="border-collapse: collapse; table-layout: fixed; min-width: 400px;">
                 <colgroup>
-                  <col style="width: 50px;">
+                  <col style="width: 72px;">
                   <col>
                   <col style="width: 150px;">
                   <col style="width: 70px;">
@@ -396,7 +396,7 @@
                 </colgroup>
                 <thead>
                   <tr style="background: var(--color-surface-sunken); border-bottom: 1px solid var(--color-line);">
-                    <th class="text-base font-semibold text-left" style="padding: 10px 14px; color: var(--color-ink-soft);">순위</th>
+                    <th class="text-base font-semibold text-center" style="padding: 10px 14px; color: var(--color-ink-soft);">순위</th>
                     <th class="text-base font-semibold text-left" style="padding: 10px 14px; color: var(--color-ink-soft);">이름</th>
                     <th class="text-base font-semibold text-left" style="padding: 10px 14px; color: var(--color-ink-soft);">학생코드</th>
                     <th class="text-base font-semibold text-center" style="padding: 10px 14px; color: var(--color-ink-soft);">구분</th>

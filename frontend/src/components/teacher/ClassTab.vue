@@ -2,7 +2,7 @@
   <div class="py-8 px-4 sm:px-10">
 
     <!-- 페이지 헤더 -->
-    <div class="flex items-start justify-between flex-wrap gap-3 mb-5">
+    <div class="flex items-end justify-between flex-wrap gap-3 mb-5">
       <div>
         <p class="text-base mb-1" style="color: var(--color-ink-muted);">담임 교사</p>
         <h1 class="text-2xl font-semibold" style="color: var(--color-ink); margin: 0;">
@@ -95,7 +95,7 @@
                 <div
                   v-for="app in getStudentApps(s.id)"
                   :key="`${app.round_id}-${app.track_id}`"
-                  class="flex items-center gap-2 mb-1.5"
+                  class="flex items-center gap-2 mb-1.5 last:mb-0"
                 >
                   <span
                     class="text-base"

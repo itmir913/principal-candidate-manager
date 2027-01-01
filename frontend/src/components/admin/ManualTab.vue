@@ -1,5 +1,5 @@
 ﻿<template>
-  <div class="py-8 px-4 sm:px-10">
+  <div class="py-8 px-4 sm:px-10 break-keep">
 
     <!-- 페이지 헤더 -->
     <div class="flex items-end justify-between flex-wrap gap-3 mb-5">
