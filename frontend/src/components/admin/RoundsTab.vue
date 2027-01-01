@@ -473,8 +473,8 @@
                         <th class="text-base font-semibold text-left" style="padding: 13px 10px; color: var(--color-ink-soft);">구분</th>
                         <th class="text-base font-semibold text-left" style="padding: 13px 10px; color: var(--color-ink-soft);">{{ rankView === 'track' ? '지원 학과' : '모집단위 · 지원 학과' }}</th>
                         <th class="text-base font-semibold text-left" style="padding: 13px 10px; color: var(--color-ink-soft);">총점</th>
-                        <th class="text-base font-semibold text-center" style="padding: 13px 4px; color: var(--color-ink-soft);">미선발</th>
-                        <th class="text-base font-semibold text-center pin pin-edge" style="right: 90px; padding: 13px 4px; color: var(--color-ink-soft);">추천</th>
+                        <th class="text-base font-semibold text-center pin pin-edge" style="right: 202px; padding: 13px 4px; color: var(--color-ink-soft);">미선발</th>
+                        <th class="text-base font-semibold text-center pin" style="right: 90px; padding: 13px 4px; color: var(--color-ink-soft);">추천</th>
                         <th class="text-base font-semibold text-center pin" style="right: 0px; padding: 13px 4px; color: var(--color-ink-soft);">포기처리</th>
                       </tr>
                     </thead>
@@ -553,7 +553,7 @@
                           <td class="text-base text-left font-semibold" style="padding: 12px 10px; color: var(--color-ink);">
                             {{ formatScore(r.total_score) }}
                           </td>
-                          <td class="text-center" style="padding: 12px 4px;" @click.stop>
+                          <td class="text-center pin pin-edge" style="right: 202px; padding: 12px 4px;" @click.stop>
                             <div class="flex flex-col items-center gap-1">
                             <template v-if="r.excluded">
                               <span class="text-base font-semibold" :title="r.excluded_reason" style="color: var(--color-caution-ink);">미선발</span>
@@ -575,7 +575,7 @@
                             <span v-else style="color: var(--color-ink-ghost);">-</span>
                             </div>
                           </td>
-                          <td class="text-center pin pin-edge" style="right: 90px; padding: 12px 4px;" @click.stop>
+                          <td class="text-center pin" style="right: 90px; padding: 12px 4px;" @click.stop>
                             <div class="flex flex-col items-center gap-1">
                             <span v-if="r.abandoned" class="text-base font-semibold" style="color: var(--color-danger-ink);">포기됨</span>
                             <template v-else-if="r.recommended">
