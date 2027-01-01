@@ -3,7 +3,7 @@
     <!-- 헤더(토글 버튼) — 접힌 상태에서도 항상 표시 -->
     <button
       type="button"
-      class="w-full flex items-center gap-2 text-base font-semibold"
+      class="w-full flex items-center gap-2 text-base font-semibold whitespace-normal"
       style="padding: 12px 16px; background: none; border: none; cursor: pointer; text-align: left;"
       :style="{ color: c.title }"
       @click="toggle"

@@ -296,7 +296,7 @@
                           </div>
                           <button
                             v-else
-                            class="text-base text-left"
+                            class="text-base text-left whitespace-normal"
                             style="border: none; background: none; color: var(--color-ink-soft); cursor: pointer; padding: 0; text-decoration: underline dotted var(--color-ink-ghost); text-underline-offset: 3px;"
                             title="학과명 수정 (점수에 영향 없음)"
                             @click="startDeptEdit(app)"
@@ -544,7 +544,7 @@
                             </div>
                             <button
                               v-else
-                              class="text-base text-left"
+                              class="text-base text-left whitespace-normal"
                               :style="{ border: 'none', background: 'none', padding: 0, cursor: 'pointer', display: 'block', width: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: rankView === 'univ' ? 'var(--color-ink-muted)' : 'var(--color-ink-soft)', textDecoration: 'underline dotted var(--color-ink-ghost)', textUnderlineOffset: '3px' }"
                               title="학과명 수정 (점수에 영향 없음)"
                               @click.stop="startDeptEdit(r)"
