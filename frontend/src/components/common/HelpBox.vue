@@ -42,7 +42,7 @@ const props = defineProps({
   title: { type: String, required: true },
   /** 접힘 상태 기억용 localStorage 키. 탭×상태별로 고유해야 함 */
   storageKey: { type: String, required: true },
-  /** 'info'(파랑, 기본) | 'warning'(호박) */
+  /** 'info'(보라, 기본) | 'warning'(호박) */
   variant: { type: String, default: 'info' },
   /** 이 탭이 무엇을 하는 곳인지 설명하는 1문장 */
   intro: { type: String, default: '' },

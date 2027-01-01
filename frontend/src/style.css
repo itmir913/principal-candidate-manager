@@ -96,6 +96,10 @@
     --color-surface-strong: #e2e8f0;
     --color-surface-subtle: rgb(255 255 255 / .28);
     --color-surface-sunken: rgb(255 255 255 / .28);
+    --color-closed-tint: #dbeafe;
+    --color-closed-ink: #1e40af;
+    --color-closed-line: #93c5fd;
+    --color-final: #3b0764;
     --color-surface-warm: #f5f3f0;
     --color-violet: #7c3aed;
     --color-violet-line: #e9d5ff;

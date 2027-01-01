@@ -74,7 +74,7 @@
               @click="settleDialog(false)"
             >{{ s.cancelText }}</button>
 
-            <!-- normal: 파란 배경 -->
+            <!-- normal: 주 작업 -->
             <button data-role="primary"
               v-if="s.level === 'normal'"
               class="text-base font-semibold rounded-lg"
@@ -82,7 +82,7 @@
               @click="settleDialog(true)"
             >{{ s.confirmText }}</button>
 
-            <!-- warn: 흰 배경 + 빨간 테두리 -->
+            <!-- warn: 옅은 위험 단추 -->
             <button data-role="danger" data-weak
               v-else-if="s.level === 'warn'"
               class="text-base font-semibold rounded-lg"
@@ -90,7 +90,7 @@
               @click="settleDialog(true)"
             >{{ s.confirmText }}</button>
 
-            <!-- danger 1단계: 흰 배경 + 빨간 테두리 → 누르면 2단계 진입 -->
+            <!-- danger 1단계: 옅은 위험 단추 → 누르면 2단계 진입 -->
             <button data-role="danger" data-weak
               v-else-if="s.step === 1"
               class="text-base font-semibold rounded-lg"

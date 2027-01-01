@@ -137,11 +137,9 @@
         <div v-if="data.round" class="flex items-center gap-3 flex-wrap">
           <span class="text-3xl font-bold" style="color: var(--color-ink);">{{ data.round.id }}차 라운드</span>
           <span
-            class="text-base font-semibold"
+            class="status-badge text-base font-semibold"
             style="padding: 4px 14px; border-radius: 999px;"
-            :style="data.round.status === 'OPEN'
-              ? { background: 'var(--color-success-tint)', color: 'var(--color-success-strong)' }
-              : { background: 'var(--color-brand-tint)', color: 'var(--color-brand-strong)' }"
+            :data-status="data.round.status"
           >
             {{ roundStatusLabel(data.round.status) }}
           </span>

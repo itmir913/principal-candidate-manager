@@ -3,7 +3,7 @@
 
     <!-- 사이드바 -->
     <aside
-      class="flex flex-col flex-shrink-0 bg-surface overflow-hidden"
+      class="app-aside flex flex-col flex-shrink-0 bg-surface overflow-hidden"
       :style="{
         width: collapsed ? '64px' : '240px',
         borderRight: '1px solid var(--color-line-stone)',

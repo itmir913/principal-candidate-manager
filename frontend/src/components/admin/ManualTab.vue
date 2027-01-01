@@ -473,7 +473,7 @@ const roundGuides = [
   {
     id: 'close',
     badgeLabel: '종료',
-    badgeStyle: { background: 'var(--color-brand-tint)', color: 'var(--color-brand-strong)' },
+    badgeStyle: { background: 'var(--color-closed-tint)', color: 'var(--color-closed-ink)' },
     title: '라운드 종료 — 관리자',
     desc: '지원 접수가 끝나면 라운드를 종료합니다. 종료와 동시에 모든 지원자의 점수와 순위가 자동으로 계산됩니다.',
     items: [
@@ -511,7 +511,7 @@ const roundGuides = [
   {
     id: 'finalized',
     badgeLabel: '마감',
-    badgeStyle: { background: 'var(--color-surface-muted)', color: 'var(--color-ink-soft)' },
+    badgeStyle: { background: 'var(--color-final)', color: 'var(--color-ink-invert)' },
     title: '라운드 마감 — 관리자',
     desc: '추천 확정이 모두 끝나면 라운드를 최종 마감합니다. 마감 후에는 학과명 외에는 변경할 수 없습니다.',
     items: [
