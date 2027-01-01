@@ -3,8 +3,9 @@
  *
  * - 열리면 `[data-autofocus]` 로 초점을 옮긴다(없으면 옮기지 않는다 — 여는 쪽이 직접 옮긴다)
  * - Tab 은 맨 위 모달 안에서만 돈다
- * - 닫히면 열기 전에 초점이 있던 곳으로 돌려놓는다. Enter 로 닫혔으면 키를 뗀 뒤에 돌린다.
- *   누른 채로 돌리면 그 keyup 이 입력칸에 떨어져 `@keyup.enter` 저장이 다시 실행된다
+ * - 닫히면 열기 전에 초점이 있던 곳으로 돌려놓는다. Enter·Esc 로 닫혔으면 그 키를 뗀 뒤에
+ *   돌린다. 누른 채로 돌리면 그 keyup 이 입력칸에 떨어져 `@keyup.enter` 저장이 다시 실행되고
+ *   `@keyup.esc` 취소가 입력값을 버린다
  *
  * Esc·Enter 는 건드리지 않는다.
  */
@@ -15,10 +16,12 @@ const FOCUSABLE = [
 
 const stack = []
 
-// 모달을 닫는 Enter 의 keydown 까지 봐야 하므로 모달이 열리기 전부터 듣는다
-let enterDown = false
-document.addEventListener('keydown', e => { if (e.key === 'Enter') enterDown = true }, true)
-document.addEventListener('keyup', e => { if (e.key === 'Enter') enterDown = false }, true)
+// 모달을 닫는 키의 keydown 까지 봐야 하므로 모달이 열리기 전부터 듣는다.
+// 창이 초점을 잃으면 keyup 이 오지 않을 수 있어 그때는 잊는다
+let heldKey = null
+document.addEventListener('keydown', e => { heldKey = e.key }, true)
+document.addEventListener('keyup', e => { if (e.key === heldKey) heldKey = null }, true)
+window.addEventListener('blur', () => { heldKey = null })
 
 function onKeydown(e) {
   if (e.key !== 'Tab') return
@@ -60,9 +63,10 @@ export const vModalFocus = {
       const top = stack[stack.length - 1]
       if (opener?.isConnected && (!top || top.contains(opener))) opener.focus()
     }
-    if (!enterDown) return restore()
+    const key = heldKey
+    if (key !== 'Enter' && key !== 'Escape') return restore()
     const onKeyup = e => {
-      if (e.key !== 'Enter') return
+      if (e.key !== key) return
       document.removeEventListener('keyup', onKeyup, true)
       // capture 단계라 이 keyup 의 대상은 이미 정해졌다. 지금 옮겨도 입력칸에는 가지 않는다
       restore()

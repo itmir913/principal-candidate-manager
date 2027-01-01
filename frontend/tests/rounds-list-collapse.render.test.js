@@ -53,4 +53,23 @@ describe('라운드 목록 접기', () => {
     expect(open.classes()).not.toContain('invisible')
     wrapper.unmount()
   })
+
+  it('접은 채여도 목록 조회 실패가 보인다', async () => {
+    const axios = (await import('axios')).default
+    const get = axios.get
+    axios.get = (url) => /\/api\/rounds$/.test(String(url))
+      ? Promise.reject(Object.assign(new Error('x'), { response: { status: 500, data: '목록실패', headers: {} } }))
+      : get(url)
+    const RoundsTab = (await import('../src/components/admin/RoundsTab.vue')).default
+    const wrapper = mount(RoundsTab, {
+      attachTo: document.body,
+      global: { stubs: { RouterLink: true, RouterView: true } },
+    })
+    await settle()
+    await wrapper.findAll('button').find((b) => b.text() === '라운드 목록').trigger('click')
+    const error = wrapper.findAll('div').filter((d) => d.text().startsWith('라운드 목록을 불러오지 못했습니다')).at(-1)
+    expect(error.isVisible()).toBe(true)
+    axios.get = get
+    wrapper.unmount()
+  })
 })

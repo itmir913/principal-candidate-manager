@@ -60,6 +60,34 @@ describe('모달 초점', () => {
     expect(document.activeElement).toBe(opener)
   })
 
+  it('Esc 로 닫는 keyup 이 입력칸의 취소를 부르지 않는다', async () => {
+    const input = document.createElement('input')
+    let cancels = 0
+    input.addEventListener('keyup', e => { if (e.key === 'Escape') cancels++ })
+    document.body.appendChild(input)
+    input.focus()
+    dialog.alert({ title: 'A', message: 'B' })
+    await settle()
+    const key = (type) => document.activeElement.dispatchEvent(
+      new KeyboardEvent(type, { key: 'Escape', bubbles: true }))
+    key('keydown')
+    await settle()
+    key('keyup')
+    await settle()
+    expect(cancels).toBe(0)
+    expect(document.activeElement).toBe(input)
+  })
+
+  it('keyup 을 못 받고 창이 초점을 잃어도 닫으면 바로 돌아간다', async () => {
+    opener.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+    window.dispatchEvent(new Event('blur'))
+    dialog.alert({ title: 'A', message: 'B' })
+    await settle()
+    button('확인').click()
+    await settle()
+    expect(document.activeElement).toBe(opener)
+  })
+
   it('Enter 로 닫으면 키를 뗄 때까지 입력칸에 초점을 돌리지 않는다', async () => {
     const input = document.createElement('input')
     let saves = 0

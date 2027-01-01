@@ -45,6 +45,12 @@
           >+ 라운드 열기</button>
         </div>
 
+        <!-- 접히는 상자 밖에 둔다. 상태 전이 뒤 재조회 실패는 이 문구로만 알린다.
+             로드 오류 — 서버 오류를 "라운드 없음" 빈 상태로 위장하지 않는다 -->
+        <div v-if="roundsLoadError" class="text-base text-center" style="padding: 32px 12px; color: var(--color-danger-ink);">
+          라운드 목록을 불러오지 못했습니다:<br>{{ roundsLoadError }}
+        </div>
+
         <div v-show="listOpen" class="flex flex-col gap-2">
           <div
             v-for="r in rounds"
@@ -84,11 +90,7 @@
             </div>
           </div>
 
-          <!-- 로드 오류 — 서버 오류를 "라운드 없음" 빈 상태로 위장하지 않는다 -->
-          <div v-if="roundsLoadError" class="text-base text-center" style="padding: 32px 12px; color: var(--color-danger-ink);">
-            라운드 목록을 불러오지 못했습니다:<br>{{ roundsLoadError }}
-          </div>
-          <div v-else-if="rounds.length === 0" class="text-base text-center" style="padding: 32px 0; color: var(--color-ink-muted);">
+          <div v-if="!roundsLoadError && rounds.length === 0" class="text-base text-center" style="padding: 32px 0; color: var(--color-ink-muted);">
             라운드 없음
           </div>
         </div>
