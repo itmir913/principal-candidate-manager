@@ -104,9 +104,9 @@
                   >
                     {{ app.univ_name }} — {{ app.track_name }} — {{ app.department_name }}
                   </span>
-                  <span v-if="app.abandoned" class="text-base font-semibold" style="color: var(--color-danger);">(포기됨)</span>
-                  <span v-else-if="app.recommended && app.round_status === 'FINALIZED'" class="text-base font-semibold" style="color: var(--color-success);">추천 확정</span>
-                  <span v-else-if="!app.recommended && app.round_status === 'FINALIZED'" class="text-base font-semibold" style="color: var(--color-danger);">미선발</span>
+                  <span v-if="app.abandoned" class="text-base font-semibold whitespace-nowrap" style="color: var(--color-danger);">(포기됨)</span>
+                  <span v-else-if="app.recommended && app.round_status === 'FINALIZED'" class="text-base font-semibold whitespace-nowrap" style="color: var(--color-success);">추천 확정</span>
+                  <span v-else-if="!app.recommended && app.round_status === 'FINALIZED'" class="text-base font-semibold whitespace-nowrap" style="color: var(--color-danger);">미선발</span>
                   <button data-role="danger" data-weak
                     v-if="currentRound && app.round_id === currentRound.id && !app.abandoned"
                     class="text-base"

@@ -208,7 +208,7 @@
         </div>
 
         <!-- 모집단위 표 -->
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto scroll-x-visible">
           <table style="border-collapse: collapse; table-layout: fixed; width: 100%; min-width: 700px;">
             <colgroup>
               <col>
