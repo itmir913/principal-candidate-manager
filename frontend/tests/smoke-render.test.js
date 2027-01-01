@@ -469,7 +469,7 @@ describe('스모크 렌더 — 라운드 결과 패널', () => {
     // `#fef3c7` 는 "재계산 필요" 배지 색이기도 하다(`RoundsTab.vue` 의 "재계산 필요" 배지). 행 배경 변수까지
     // 붙여 그 배지와 섞이지 않게 한다 — 픽스처를 한 글자 바꾸면 방어선 셋이 전부
     // 거짓 초록이 될 수 있었다.
-    const TIE = '--row-bg:#fef3c7'
+    const TIE = '--row-bg:var(--color-caution-tint)'
     const tieMark = () => wrapper.html().replace(/\s/g, '')
     expect(tieMark(), '필터 전에 동점 표식이 없다 — 픽스처를 확인하라').toContain(TIE)
 

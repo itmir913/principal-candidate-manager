@@ -4,37 +4,37 @@
     <div
       v-if="s.open"
       class="fixed inset-0 flex items-center justify-center"
-      style="background: rgba(0,0,0,0.35); z-index: 80;"
+      style="background: var(--color-scrim); z-index: 80;"
       role="dialog"
       aria-modal="true"
     >
       <div
-        class="bg-white flex flex-col"
-        style="border-radius: 14px; box-shadow: 0 8px 32px rgba(0,0,0,0.15); width: 100%; max-width: 460px; margin: 0 16px; padding: 1.5rem 1.75rem; max-height: 80vh; overflow-y: auto;"
+        class="bg-surface flex flex-col"
+        style="border-radius: 14px; box-shadow: var(--shadow-popover); width: 100%; max-width: 460px; margin: 0 16px; padding: 1.5rem 1.75rem; max-height: 80vh; overflow-y: auto;"
       >
         <!-- 제목 -->
         <div class="flex items-center gap-2 mb-3">
           <AlertTriangle
             v-if="isErrorAlert || (s.kind === 'confirm' && s.level === 'danger')"
-            :size="20" style="color: #ef4444;" class="flex-shrink-0"
+            :size="20" style="color: var(--color-danger);" class="flex-shrink-0"
           />
-          <h2 class="text-lg font-semibold" style="margin: 0;" :style="{ color: isErrorAlert ? '#b91c1c' : '#1e293b' }">
+          <h2 class="text-lg font-semibold" style="margin: 0;" :style="{ color: isErrorAlert ? 'var(--color-danger-deep)' : 'var(--color-ink)' }">
             {{ s.title }}
           </h2>
         </div>
 
         <!-- 메시지 (\n 줄바꿈 유지) -->
-        <p class="text-base" style="margin: 0; color: #475569; line-height: 1.6; white-space: pre-line;">{{ s.message }}</p>
+        <p class="text-base" style="margin: 0; color: var(--color-ink-soft); line-height: 1.6; white-space: pre-line;">{{ s.message }}</p>
 
         <!-- 일반 경고 패널 — 레벨·단계와 무관하게 warnNotice 가 있으면 띄운다 -->
         <div
           v-if="s.warnNotice"
           class="rounded-lg mt-4"
-          style="padding: 12px 16px; background: #fef2f2; border: 1px solid #fca5a5;"
+          style="padding: 12px 16px; background: var(--color-danger-soft); border: 1px solid var(--color-danger-line-strong);"
         >
           <div class="flex items-start gap-2">
-            <AlertTriangle :size="16" style="color: #ef4444;" class="flex-shrink-0 mt-1" />
-            <p class="text-base" style="margin: 0; color: #b91c1c; line-height: 1.6; white-space: pre-line;">
+            <AlertTriangle :size="16" style="color: var(--color-danger);" class="flex-shrink-0 mt-1" />
+            <p class="text-base" style="margin: 0; color: var(--color-danger-deep); line-height: 1.6; white-space: pre-line;">
               {{ s.warnNotice }}
             </p>
           </div>
@@ -44,13 +44,13 @@
         <div
           v-if="s.kind === 'confirm' && s.level === 'danger' && s.step === 2"
           class="rounded-lg mt-4"
-          style="padding: 12px 16px; background: #fef2f2; border: 1px solid #fca5a5;"
+          style="padding: 12px 16px; background: var(--color-danger-soft); border: 1px solid var(--color-danger-line-strong);"
         >
           <div class="flex items-center gap-2" :class="s.dangerNotice ? 'mb-1' : ''">
-            <AlertTriangle :size="16" style="color: #ef4444;" class="flex-shrink-0" />
-            <span class="text-base font-semibold" style="color: #b91c1c;">정말로 진행하시겠습니까?</span>
+            <AlertTriangle :size="16" style="color: var(--color-danger);" class="flex-shrink-0" />
+            <span class="text-base font-semibold" style="color: var(--color-danger-deep);">정말로 진행하시겠습니까?</span>
           </div>
-          <p v-if="s.dangerNotice" class="text-base" style="margin: 0; color: #b91c1c; line-height: 1.6; white-space: pre-line;">
+          <p v-if="s.dangerNotice" class="text-base" style="margin: 0; color: var(--color-danger-deep); line-height: 1.6; white-space: pre-line;">
             {{ s.dangerNotice }}
           </p>
         </div>
@@ -58,51 +58,51 @@
         <!-- 버튼 -->
         <div class="flex gap-2 justify-end mt-6">
           <!-- alert: 확인 하나 -->
-          <button
+          <button data-role="primary"
             v-if="s.kind === 'alert'"
             ref="primaryBtn"
             class="text-base font-semibold rounded-lg"
-            style="padding: 9px 20px; border: none; background: #2563eb; color: white; cursor: pointer;"
+            style="padding: 9px 20px; cursor: pointer;"
             @click="settleDialog(true)"
           >{{ s.confirmText }}</button>
 
           <template v-else>
-            <button
+            <button data-role="secondary"
               ref="cancelBtn"
               class="text-base rounded-lg"
-              style="padding: 9px 20px; border: 1px solid #e2e8f0; background: white; color: #64748b; cursor: pointer;"
+              style="padding: 9px 20px; cursor: pointer;"
               @click="settleDialog(false)"
             >{{ s.cancelText }}</button>
 
-            <!-- normal: 파란 배경 -->
-            <button
+            <!-- normal: 주 작업 -->
+            <button data-role="primary"
               v-if="s.level === 'normal'"
               class="text-base font-semibold rounded-lg"
-              style="padding: 9px 20px; border: none; background: #2563eb; color: white; cursor: pointer;"
+              style="padding: 9px 20px; cursor: pointer;"
               @click="settleDialog(true)"
             >{{ s.confirmText }}</button>
 
-            <!-- warn: 흰 배경 + 빨간 테두리 -->
-            <button
+            <!-- warn: 옅은 위험 단추 -->
+            <button data-role="danger" data-weak
               v-else-if="s.level === 'warn'"
               class="text-base font-semibold rounded-lg"
-              style="padding: 9px 20px; border: 1px solid #fca5a5; background: white; color: #ef4444; cursor: pointer;"
+              style="padding: 9px 20px; cursor: pointer;"
               @click="settleDialog(true)"
             >{{ s.confirmText }}</button>
 
-            <!-- danger 1단계: 흰 배경 + 빨간 테두리 → 누르면 2단계 진입 -->
-            <button
+            <!-- danger 1단계: 옅은 위험 단추 → 누르면 2단계 진입 -->
+            <button data-role="danger" data-weak
               v-else-if="s.step === 1"
               class="text-base font-semibold rounded-lg"
-              style="padding: 9px 20px; border: 1px solid #fca5a5; background: white; color: #ef4444; cursor: pointer;"
+              style="padding: 9px 20px; cursor: pointer;"
               @click="s.step = 2"
             >{{ s.confirmText }}</button>
 
             <!-- danger 2단계: 빨간 배경 최종 실행 -->
-            <button
+            <button data-role="danger"
               v-else
               class="text-base font-semibold rounded-lg"
-              style="padding: 9px 20px; border: none; background: #ef4444; color: white; cursor: pointer;"
+              style="padding: 9px 20px; cursor: pointer;"
               @click="settleDialog(true)"
             >{{ s.finalConfirmText }}</button>
           </template>

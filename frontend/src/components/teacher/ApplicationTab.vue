@@ -5,17 +5,17 @@
     <!-- 페이지 헤더 -->
     <div ref="pageTopRef" class="flex-shrink-0 pt-8 pb-5 px-4 sm:px-10 flex items-start justify-between gap-4 flex-wrap">
       <div>
-        <p class="text-base mb-1" style="color: #94a3b8;">담임 교사</p>
-        <h1 class="text-2xl font-semibold" style="color: #1e293b; margin: 0;">지원자 등록</h1>
+        <p class="text-base mb-1" style="color: var(--color-ink-muted);">담임 교사</p>
+        <h1 class="text-2xl font-semibold" style="color: var(--color-ink); margin: 0;">지원자 등록</h1>
       </div>
 
       <!-- 확정 영역 (OPEN 라운드 있을 때만) -->
       <div v-if="currentRound && loaded" class="flex items-center gap-3 flex-wrap mt-2">
         <!-- 미확정 -->
         <template v-if="!confirmation?.confirmed">
-          <button
+          <button data-role="confirm"
             class="text-base font-semibold rounded-lg disabled:opacity-40"
-            style="padding: 9px 20px; border: none; background: #16a34a; color: white; cursor: pointer;"
+            style="padding: 9px 20px; cursor: pointer;"
             :disabled="confirmActing"
             @click="handleConfirm"
           >입력 완료 확정</button>
@@ -24,12 +24,12 @@
         <template v-else>
           <span
             class="text-base font-semibold"
-            style="padding: 7px 16px; border-radius: 8px; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0;"
+            style="padding: 7px 16px; border-radius: 8px; background: var(--color-success-soft); color: var(--color-success-strong); border: 1px solid var(--color-success-line);"
           >✓ 입력 확정됨</span>
-          <span class="text-base" style="color: #94a3b8;">{{ fmtLocal(confirmation.confirmed_at) }}</span>
-          <button
+          <span class="text-base" style="color: var(--color-ink-muted);">{{ fmtLocal(confirmation.confirmed_at) }}</span>
+          <button data-role="secondary"
             class="text-base rounded-lg disabled:opacity-40"
-            style="padding: 7px 14px; border: 1px solid #e2e8f0; background: white; color: #64748b; cursor: pointer;"
+            style="padding: 7px 14px; cursor: pointer;"
             :disabled="confirmActing"
             @click="handleRevokeConfirmation"
           >확정 취소</button>
@@ -57,19 +57,19 @@
     <div v-if="loadError" class="px-4 sm:px-10 pb-8">
       <div
         class="rounded-xl flex items-center justify-center"
-        style="background: #fef2f2; box-shadow: 0 0 0 1px #fca5a5; height: 240px;"
+        style="background: var(--color-danger-soft); box-shadow: 0 0 0 1px var(--color-danger-line-strong); height: 240px;"
       >
-        <p class="text-base" style="color: #991b1b;">지원자 정보를 불러오지 못했습니다: {{ loadError }}</p>
+        <p class="text-base" style="color: var(--color-danger-ink);">지원자 정보를 불러오지 못했습니다: {{ loadError }}</p>
       </div>
     </div>
 
     <!-- 진행 중 라운드 없음 — currentRound 접근 전에 차단 (렌더 오류 방지) -->
     <div v-else-if="!currentRound" class="px-4 sm:px-10 pb-8">
       <div
-        class="rounded-xl flex items-center justify-center"
-        style="background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04); height: 240px;"
+        class="panel rounded-xl flex items-center justify-center"
+        style="height: 240px;"
       >
-        <p class="text-base" style="color: #94a3b8;">진행 중인 라운드가 없습니다. 관리자가 라운드를 열면 지원자를 등록할 수 있습니다.</p>
+        <p class="text-base" style="color: var(--color-ink-muted);">진행 중인 라운드가 없습니다. 관리자가 라운드를 열면 지원자를 등록할 수 있습니다.</p>
       </div>
     </div>
 
@@ -78,10 +78,9 @@
 
       <!-- ── 좌측: 학생 목록 ── -->
       <div
-        class="flex flex-col w-full lg:flex-shrink-0 lg:w-[220px] lg:overflow-hidden rounded-xl"
-        style="background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04);"
+        class="panel flex flex-col w-full lg:flex-shrink-0 lg:w-[220px] lg:overflow-hidden rounded-xl"
       >
-        <div class="flex-shrink-0 text-base font-semibold" style="padding: 14px 16px; border-bottom: 1px solid #e2e8f0; color: #475569;">
+        <div class="flex-shrink-0 text-base font-semibold" style="padding: 14px 16px; border-bottom: 1px solid var(--color-line); color: var(--color-ink-soft);">
           학생 목록 ({{ students.length }}명)
         </div>
         <div>
@@ -89,21 +88,21 @@
             v-for="s in students"
             :key="s.id"
             class="flex items-center justify-between cursor-pointer text-base"
-            style="padding: 12px 16px; border-bottom: 1px solid #f1f5f9; border-left: 3px solid transparent; transition: background 0.1s;"
+            style="padding: 12px 16px; border-bottom: 1px solid var(--color-line-soft); border-left: 3px solid transparent; transition: background 0.1s;"
             :style="{
-              background: selectedStudent?.id === s.id ? '#eff6ff' : 'transparent',
-              borderLeftColor: selectedStudent?.id === s.id ? '#2563eb' : 'transparent',
+              background: selectedStudent?.id === s.id ? 'var(--color-brand-soft)' : 'transparent',
+              borderLeftColor: selectedStudent?.id === s.id ? 'var(--color-brand)' : 'transparent',
             }"
             @click="selectStudent(s)"
           >
-            <span class="font-medium" style="color: #1e293b;">
+            <span class="font-medium" style="color: var(--color-ink);">
               <template v-if="auth.teacherKind === 'graduate'">{{ s.student_code }} {{ s.name }}</template>
               <template v-else>{{ s.seq_no }}번 {{ s.name }}</template>
             </span>
             <span
               v-if="getStudentAppCount(s.id) > 0"
               class="text-base font-semibold"
-              style="color: #2563eb;"
+              style="color: var(--color-brand);"
             >{{ getStudentAppCount(s.id) }}</span>
           </div>
         </div>
@@ -115,60 +114,58 @@
         <!-- 학생 미선택 -->
         <div
           v-if="!selectedStudent"
-          class="rounded-xl flex items-center justify-center"
-          style="background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04); height: 240px;"
+          class="panel rounded-xl flex items-center justify-center"
+          style="height: 240px;"
         >
-          <p class="text-base" style="color: #94a3b8;">좌측에서 학생을 선택하세요.</p>
+          <p class="text-base" style="color: var(--color-ink-muted);">좌측에서 학생을 선택하세요.</p>
         </div>
 
         <template v-else>
           <!-- 현재 라운드 지원 현황 -->
           <div
-            class="rounded-xl mb-4"
-            style="background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04); padding: 1.25rem 1.5rem;"
+            class="panel rounded-xl mb-4"
+            style="padding: 1.25rem 1.5rem;"
           >
             <div class="flex items-center justify-between">
-              <h2 class="text-base font-semibold" style="color: #1e293b; margin: 0;">
+              <h2 class="text-base font-semibold" style="color: var(--color-ink); margin: 0;">
                 {{ selectedStudent.name }} 학생의 {{ currentRound.id }}차 라운드 지원 현황
               </h2>
-              <button
+              <button data-role="primary"
                 class="text-base font-semibold"
-                style="padding: 8px 18px; border: none; background: #2563eb; color: white; border-radius: 8px; cursor: pointer;"
+                style="padding: 8px 18px; border-radius: 8px; cursor: pointer;"
                 :style="{ visibility: showForm ? 'hidden' : 'visible' }"
                 @click="openNewForm"
               >+ 새 지원 추가</button>
             </div>
 
-            <div v-if="studentApps.length === 0 && !showForm" class="text-base" style="color: #94a3b8; margin-top: 12px;">
+            <div v-if="studentApps.length === 0 && !showForm" class="text-base" style="color: var(--color-ink-muted); margin-top: 12px;">
               등록된 지원이 없습니다.
             </div>
 
             <div
               v-for="app in studentApps"
               :key="`${app.track_id}`"
-              class="flex items-center justify-between gap-2 rounded-lg cursor-pointer"
-              style="padding: 8px 12px; border: 1px solid #e2e8f0; transition: background 0.1s; margin-top: 10px;"
-              :style="{ background: detailApp?.track_id === app.track_id ? '#eff6ff' : '#fafafa' }"
+              class="tile-link flex items-center justify-between gap-2 rounded-lg cursor-pointer"
+              style="padding: 8px 12px; border: 1px solid var(--color-line); transition: background 0.1s; margin-top: 10px;"
+              :data-selected="detailApp?.track_id === app.track_id || undefined"
               @click="openDetail(app)"
-              @mouseenter="e => e.currentTarget.style.background = '#eff6ff'"
-              @mouseleave="e => e.currentTarget.style.background = detailApp?.track_id === app.track_id ? '#eff6ff' : '#fafafa'"
             >
-              <span class="text-base" style="color: #1e293b;">
+              <span class="text-base" style="color: var(--color-ink);">
                 {{ app.univ_name }} — {{ app.track_name }}
-                <span v-if="app.department_name" style="color: #64748b;"> ({{ app.department_name }})</span>
+                <span v-if="app.department_name" style="color: var(--color-ink-faint);"> ({{ app.department_name }})</span>
               </span>
-              <span class="text-base" style="color: #94a3b8;">›</span>
+              <span class="text-base" style="color: var(--color-ink-muted);">›</span>
             </div>
           </div>
 
           <!-- 새 지원 등록 폼 -->
           <div
             v-if="showForm"
-            class="rounded-xl"
-            style="background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04); padding: 1.5rem;"
+            class="panel rounded-xl"
+            style="padding: 1.5rem;"
           >
             <div class="flex items-center justify-between mb-5">
-              <h3 class="text-base font-semibold" style="color: #1e293b; margin: 0;">
+              <h3 class="text-base font-semibold" style="color: var(--color-ink); margin: 0;">
                 <template v-if="editingPrevTrackId">
                   지원 수정 — {{ editingUnivName }} {{ editingTrackName }}
                 </template>
@@ -176,7 +173,7 @@
               </h3>
               <button
                 class="text-base"
-                style="background: none; border: none; cursor: pointer; color: #94a3b8;"
+                style="background: none; border: none; cursor: pointer; color: var(--color-ink-muted);"
                 @click="closeForm"
               >닫기</button>
             </div>
@@ -184,13 +181,13 @@
             <!-- 대학 / 모집단위 / 학과명 -->
             <div class="grid grid-cols-1 @3xl:grid-cols-3 gap-4 mb-6">
               <div>
-                <label class="block text-base font-medium mb-1.5" style="color: #64748b;">
-                  대학 <span style="color: #ef4444;">*</span>
+                <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">
+                  대학 <span style="color: var(--color-danger);">*</span>
                 </label>
                 <select
                   v-model="form.univId"
                   class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                  style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; box-sizing: border-box;"
+                  style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 12px; box-sizing: border-box;"
                   @change="onUnivChange"
                 >
                   <option value="">대학 선택</option>
@@ -198,13 +195,13 @@
                 </select>
               </div>
               <div>
-                <label class="block text-base font-medium mb-1.5" style="color: #64748b;">
-                  모집단위 <span style="color: #ef4444;">*</span>
+                <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">
+                  모집단위 <span style="color: var(--color-danger);">*</span>
                 </label>
                 <select
                   v-model="form.trackId"
                   class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                  style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; box-sizing: border-box;"
+                  style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 12px; box-sizing: border-box;"
                   :disabled="!form.univId || tracksLoading"
                   @change="onTrackChange"
                 >
@@ -213,27 +210,27 @@
                 </select>
               </div>
               <div>
-                <label class="block text-base font-medium mb-1.5" style="color: #64748b;">
-                  학과명 <span style="color: #ef4444;">*</span>
+                <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">
+                  학과명 <span style="color: var(--color-danger);">*</span>
                 </label>
                 <input
                   v-model="form.departmentName"
                   type="text"
                   placeholder="예: 컴퓨터공학과"
                   class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                  style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; box-sizing: border-box;"
+                  style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 12px; box-sizing: border-box;"
                   :disabled="!form.trackId"
                 />
               </div>
             </div>
 
             <!-- 전형요소 섹션 -->
-            <div v-if="contextLoading" class="text-base text-center" style="color: #94a3b8; padding: 2rem 0;">
+            <div v-if="contextLoading" class="text-base text-center" style="color: var(--color-ink-muted); padding: 2rem 0;">
               전형요소 로딩 중...
             </div>
 
             <div v-else-if="areaContext.length > 0">
-              <p class="text-base font-semibold mb-4" style="color: #475569; text-transform: uppercase; letter-spacing: 0.05em;">
+              <p class="text-base font-semibold mb-4" style="color: var(--color-ink-soft); text-transform: uppercase; letter-spacing: 0.05em;">
                 전형요소
               </p>
 
@@ -244,39 +241,39 @@
                   class="rounded-xl"
                   style="padding: 1rem 1.125rem;"
                   :style="{
-                    border: area.editable ? '1px solid #e2e8f0' : '1px solid #f1f5f9',
-                    background: area.editable ? 'white' : '#f8fafc',
+                    border: area.editable ? '1px solid var(--color-line)' : '1px solid var(--color-line-soft)',
+                    background: area.editable ? 'var(--color-surface)' : 'var(--color-surface-sunken)',
                   }"
                 >
                   <!-- 전형요소 헤더 -->
                   <div class="mb-3">
                     <div class="flex items-center justify-between gap-2">
                       <div class="flex items-center gap-2 min-w-0">
-                        <span class="text-base font-semibold truncate" style="color: #1e293b;">{{ area.area_name }}</span>
+                        <span class="text-base font-semibold truncate" style="color: var(--color-ink);">{{ area.area_name }}</span>
                         <span
                           class="text-base flex-shrink-0"
-                          style="padding: 2px 8px; border-radius: 6px; background: #f1f5f9; color: #64748b;"
+                          style="padding: 2px 8px; border-radius: 6px; background: var(--color-surface-muted); color: var(--color-ink-faint);"
                         >{{ area.calc_type }}</span>
                       </div>
                       <span
                         v-if="!area.editable"
                         class="text-base flex-shrink-0"
-                        style="padding: 2px 8px; border-radius: 6px; background: #fffbeb; color: #92400e;"
+                        style="padding: 2px 8px; border-radius: 6px; background: var(--color-caution-soft); color: var(--color-caution-ink);"
                       >관리자 입력 고정</span>
                     </div>
                     <div class="flex items-center justify-between flex-wrap gap-x-3 mt-1">
-                      <span class="text-base" style="color: #94a3b8;">만점 {{ area.max_score }}점</span>
+                      <span class="text-base" style="color: var(--color-ink-muted);">만점 {{ area.max_score }}점</span>
                       <template v-if="scorePreview[area.area_id]">
-                        <span v-if="scorePreview[area.area_id].error" class="text-base" style="color: #ef4444;">
+                        <span v-if="scorePreview[area.area_id].error" class="text-base" style="color: var(--color-danger);">
                           {{ scorePreview[area.area_id].error }}
                         </span>
                         <span
                           v-else-if="scorePreview[area.area_id].score !== null && scorePreview[area.area_id].score !== undefined"
                           class="text-base font-medium"
-                          style="color: #2563eb;"
+                          style="color: var(--color-brand);"
                         >
                           예상 {{ formatScore(scorePreview[area.area_id].score) }}점
-                          <span v-if="scorePreview[area.area_id].warning" style="color: #d97706;"> ⚠ {{ scorePreview[area.area_id].warning }}</span>
+                          <span v-if="scorePreview[area.area_id].warning" style="color: var(--color-caution);"> ⚠ {{ scorePreview[area.area_id].warning }}</span>
                         </span>
                       </template>
                     </div>
@@ -287,17 +284,17 @@
                     v-if="area.table && area.table.length > 0"
                     :ref="el => setTableRef(el, area.area_id)"
                     class="rounded-lg overflow-hidden overflow-y-auto mb-3"
-                    style="border: 1px solid #e2e8f0; max-height: 240px;"
+                    style="border: 1px solid var(--color-line); max-height: 240px;"
                   >
                     <table class="w-full" style="border-collapse: collapse;">
                       <thead class="sticky top-0">
-                      <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;">
-                        <th class="text-base font-semibold text-left" style="padding: 8px 12px; color: #475569;">
+                      <tr style="background: var(--color-surface-sunken); border-bottom: 1px solid var(--color-line);">
+                        <th class="text-base font-semibold text-left" style="padding: 8px 12px; color: var(--color-ink-soft);">
                           <template v-if="area.calc_type === 'NUMERIC'">기준값<span v-if="area.unit"> ({{ area.unit }})</span></template>
                           <template v-else>범주</template>
                         </th>
 
-                        <th class="text-base font-semibold text-right whitespace-nowrap w-12" style="padding: 8px 12px; color: #475569;">
+                        <th class="text-base font-semibold text-right whitespace-nowrap w-12" style="padding: 8px 12px; color: var(--color-ink-soft);">
                           점수 (점)
                         </th>
                       </tr>
@@ -307,16 +304,16 @@
                             v-for="row in area.table"
                             :key="row.key"
                             :data-highlighted="isHighlighted(area, row.key) || null"
-                            style="border-bottom: 1px solid #f1f5f9; transition: background 0.3s;"
+                            style="border-bottom: 1px solid var(--color-line-soft); transition: background 0.3s;"
                             :style="{
-                              background: isHighlighted(area, row.key) ? '#fefce8' : 'transparent'
+                              background: isHighlighted(area, row.key) ? 'var(--color-yellow-soft)' : 'transparent'
                             }"
                         >
                           <td
                               class="text-base text-left break-keep word-break-keep-all min-w-0"
                               style="padding: 8px 12px;"
                               :style="{
-                                color: isHighlighted(area, row.key) ? '#5c320a' : '#475569',
+                                color: isHighlighted(area, row.key) ? 'var(--color-caution-max)' : 'var(--color-ink-soft)',
                                 fontWeight: isHighlighted(area, row.key) ? '600' : '400'
                               }"
                           >
@@ -327,7 +324,7 @@
                               class="text-base text-right whitespace-nowrap w-12"
                               style="padding: 8px 12px;"
                               :style="{
-                                color: isHighlighted(area, row.key) ? '#5c320a' : '#64748b',
+                                color: isHighlighted(area, row.key) ? 'var(--color-caution-max)' : 'var(--color-ink-faint)',
                                 fontWeight: isHighlighted(area, row.key) ? '600' : '400'
                               }"
                           >
@@ -347,8 +344,8 @@
                         type="number"
                         step="any"
                         class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                        style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 12px; box-sizing: border-box;"
-                        :style="{ background: area.editable ? 'white' : '#f1f5f9', color: area.editable ? '#1e293b' : '#94a3b8' }"
+                        style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;"
+                        :style="{ background: area.editable ? 'var(--color-surface)' : 'var(--color-surface-muted)', color: area.editable ? 'var(--color-ink)' : 'var(--color-ink-muted)' }"
                         :disabled="!area.editable"
                         :placeholder="area.editable ? (area.unit ? `데이터 입력 (${area.unit})` : '데이터 입력') : (area.current_values[0] ?? '데이터 없음')"
                         @input="onNumericInput(area, $event.target.value)"
@@ -360,8 +357,8 @@
                       <select
                         :value="areaValues[area.area_id] ?? ''"
                         class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                        style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 12px; box-sizing: border-box;"
-                        :style="{ background: area.editable ? 'white' : '#f1f5f9', color: area.editable ? '#1e293b' : '#94a3b8' }"
+                        style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;"
+                        :style="{ background: area.editable ? 'var(--color-surface)' : 'var(--color-surface-muted)', color: area.editable ? 'var(--color-ink)' : 'var(--color-ink-muted)' }"
                         :disabled="!area.editable"
                         @change="onCategoryChange(area, $event.target.value)"
                       >
@@ -377,7 +374,7 @@
                           v-for="row in area.table"
                           :key="row.key"
                           class="flex items-center gap-2 text-base cursor-pointer"
-                          :style="{ color: area.editable ? '#1e293b' : '#94a3b8' }"
+                          :style="{ color: area.editable ? 'var(--color-ink)' : 'var(--color-ink-muted)' }"
                         >
                           <input
                             type="checkbox"
@@ -399,8 +396,8 @@
                         type="number"
                         step="any"
                         class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                        style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 12px; box-sizing: border-box;"
-                        :style="{ background: area.editable ? 'white' : '#f1f5f9', color: area.editable ? '#1e293b' : '#94a3b8' }"
+                        style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;"
+                        :style="{ background: area.editable ? 'var(--color-surface)' : 'var(--color-surface-muted)', color: area.editable ? 'var(--color-ink)' : 'var(--color-ink-muted)' }"
                         :disabled="!area.editable"
                         :placeholder="area.editable ? '점수 직접 입력 (점)' : (area.current_values[0] ?? '데이터 없음')"
                         @input="onNumericInput(area, $event.target.value)"
@@ -412,19 +409,19 @@
             </div>
 
             <!-- 저장 버튼 -->
-            <div class="flex items-center gap-3 mt-6 pt-5" style="border-top: 1px solid #f1f5f9;">
-              <button
+            <div class="flex items-center gap-3 mt-6 pt-5" style="border-top: 1px solid var(--color-line-soft);">
+              <button data-role="primary"
                 class="text-base font-semibold disabled:opacity-40"
-                style="padding: 10px 24px; border: none; background: #2563eb; color: white; border-radius: 8px; cursor: pointer;"
+                style="padding: 10px 24px; border-radius: 8px; cursor: pointer;"
                 :disabled="!canSave || saving"
                 @click="saveApplication"
               >{{ saving ? (editingPrevTrackId ? '수정 중...' : '등록 중...') : '저장' }}</button>
-              <button
+              <button data-role="secondary"
                 class="text-base"
-                style="padding: 10px 20px; border: 1px solid #e2e8f0; background: white; color: #475569; border-radius: 8px; cursor: pointer;"
+                style="padding: 10px 20px; border-radius: 8px; cursor: pointer;"
                 @click="closeForm"
               >취소</button>
-              <span v-if="saveError" class="text-base" style="color: #ef4444;">{{ saveError }}</span>
+              <span v-if="saveError" class="text-base" style="color: var(--color-danger);">{{ saveError }}</span>
             </div>
           </div>
         </template>
@@ -658,7 +655,7 @@ const helpBox = computed(() => {
           ? '④ 전형요소 값을 입력하면 예상 점수가 바로 표시됩니다. 관리자가 이미 넣은 값은 미리 채워지며, 고쳐 저장하면 그 값으로 바뀝니다.'
           : '④ 전형요소 값을 입력하면 예상 점수가 바로 표시됩니다. "관리자 입력 고정" 항목은 관리자가 이미 입력해 둔 값이라 수정할 수 없습니다.',
         '모든 항목을 입력해야 "저장" 버튼이 활성화됩니다. 저장 전에 예상 점수가 맞는지 확인하세요.',
-        '저장한 지원은 학생 이름 옆 파란 숫자로 표시됩니다. 지원을 클릭하면 상세 정보를 확인하고 수정하거나 취소할 수 있습니다. 수정 시 대학·모집단위도 변경할 수 있습니다.',
+        '저장한 지원은 학생 이름 옆 보라색 숫자로 표시됩니다. 지원을 클릭하면 상세 정보를 확인하고 수정하거나 취소할 수 있습니다. 수정 시 대학·모집단위도 변경할 수 있습니다.',
         '모든 학생의 지원 입력을 마쳤으면 오른쪽 위 \'입력 완료 확정\' 버튼을 눌러 주세요. 확정 후 지원을 수정하면 확정이 자동으로 해제되니 다시 확정하면 됩니다.',
       ],
     }

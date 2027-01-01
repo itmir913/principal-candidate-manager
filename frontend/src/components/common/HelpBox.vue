@@ -42,7 +42,7 @@ const props = defineProps({
   title: { type: String, required: true },
   /** 접힘 상태 기억용 localStorage 키. 탭×상태별로 고유해야 함 */
   storageKey: { type: String, required: true },
-  /** 'info'(파랑, 기본) | 'warning'(호박) */
+  /** 'info'(보라, 기본) | 'warning'(호박) */
   variant: { type: String, default: 'info' },
   /** 이 탭이 무엇을 하는 곳인지 설명하는 1문장 */
   intro: { type: String, default: '' },
@@ -51,8 +51,8 @@ const props = defineProps({
 })
 
 const COLORS = {
-  info:    { bg: '#eff6ff', border: '#bfdbfe', title: '#1d4ed8', body: '#1e40af', warn: '#b45309' },
-  warning: { bg: '#fffbeb', border: '#fcd34d', title: '#92400e', body: '#78350f', warn: '#b91c1c' },
+  info:    { bg: 'var(--color-brand-soft)', border: 'var(--color-brand-line)', title: 'var(--color-brand-strong)', body: 'var(--color-brand-deep)', warn: 'var(--color-caution-strong)' },
+  warning: { bg: 'var(--color-caution-soft)', border: 'var(--color-caution-line-strong)', title: 'var(--color-caution-ink)', body: 'var(--color-caution-deep)', warn: 'var(--color-danger-deep)' },
 }
 const c = computed(() => COLORS[props.variant] ?? COLORS.info)
 

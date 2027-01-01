@@ -1,0 +1,128 @@
+/*
+ * 유리 질감 규칙. 색·그림자 토큰은 style.css 에 있고, 여기는 토큰만으로 안 되는 것을 둔다.
+ * 레이어 밖에 두므로 Tailwind 유틸리티보다 우선한다. 인라인 style 은 이기지 못하므로
+ * 여기서 칠하는 속성은 화면의 인라인 style 에 두지 않는다.
+ */
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(50rem 38rem at 20% 0%, oklch(.87 .07 290), transparent 70%),
+        radial-gradient(44rem 38rem at 100% 16%, oklch(.9 .05 255), transparent 70%),
+        radial-gradient(46rem 34rem at 80% 80%, oklch(.89 .06 297), transparent 70%),
+        radial-gradient(44rem 34rem at 22% 100%, oklch(.91 .045 265), transparent 70%),
+        #eef0f8;
+    background-attachment: fixed;
+}
+/* 제목·문장은 어절 단위로 줄바꿈한다. body 에 걸지 않는다 — 고정 폭 표에 상속되면
+   점수 같은 숫자가 중간에서 끊긴다 */
+#app :is(h1, h2, h3, p, li) { word-break: keep-all; overflow-wrap: break-word; }
+#app :is(h1, h2, h3) { text-wrap: balance; }
+#app table :is(p, li) { word-break: normal; overflow-wrap: normal; }
+
+/* 붙는 것·뜨는 것·입력칸은 비치지 않는다 */
+:is(.fixed, .sticky, .solid, thead, input, select, textarea, .round-card-head, .round-card-th) {
+    --color-surface: #fff;
+    --color-surface-sunken: #f1f5f9;
+    --color-surface-strong: #e2e8f0;
+    --color-brand-soft: #f1ebfe;
+}
+.fixed.inset-0 { backdrop-filter: blur(6px); }
+
+/* 카드 */
+.panel {
+    background-color: var(--color-surface);
+    background-image: linear-gradient(135deg, rgb(255 255 255 / .5), rgb(255 255 255 / .1) 45%, rgb(255 255 255 / .28));
+    box-shadow: var(--shadow-panel);
+}
+.panel-raised { box-shadow: var(--shadow-raised); }
+
+/* 카드 안의 작은 카드. tile-flat 은 자기 테두리가 있어 링을 겹치지 않는다 */
+.tile, .tile-flat { background: rgb(255 255 255 / .42); }
+.tile { box-shadow: 0 0 0 1px rgb(71 85 105 / .22); }
+.tile-ring { box-shadow: 0 0 0 1px rgb(71 85 105 / .3); }
+.tile-link { background: rgb(255 255 255 / .42); transition: background-color .12s; }
+.tile-link:hover, .tile-link[data-selected] { background: var(--color-brand-soft); }
+
+/* 사이드바 */
+.app-aside {
+    --color-surface: #e8ebf5;
+    --color-surface-warm: #dde2f0;
+    box-shadow: 1px 0 0 rgb(71 85 105 / .2), 4px 0 16px -8px oklch(.45 .12 275 / .35);
+}
+.nav-item { color: var(--color-ink-faint); background: transparent; transition: background-color .12s, box-shadow .12s; }
+.nav-item:hover { background: rgb(139 92 246 / .09); }
+.nav-item[data-active] {
+    color: var(--color-brand-strong);
+    background: var(--color-brand-soft);
+    box-shadow: inset 0 0 0 1px rgb(124 58 237 / .35);
+}
+.nav-item[data-active]:hover { background: rgb(139 92 246 / .24); }
+
+/* 표 행 호버는 배경을 덮지 않고 td 위에 겹친다. src/docs/13_frontend_pitfalls.md §2 */
+tbody tr:hover td { box-shadow: inset 0 0 0 999px var(--color-row-hover); }
+
+#app .cursor-pointer:not(button, tr, input, select, .tile-link, [data-role]):hover { filter: brightness(.97); }
+
+/* 결과 표 위에 붙는 단추 줄: 스크롤한 내용과 겹치지 않게 불투명 바탕 */
+.result-bar {
+    background: #f3f3fb;
+    border: 1px solid rgb(71 85 105 / .24);
+    border-radius: 12px;
+    padding: 10px;
+    margin: -10px -10px 6px;
+}
+
+/* 라운드 상태 */
+.status-badge { background: var(--color-success-tint); color: var(--color-success-strong); border-color: var(--color-success-line); }
+.status-badge[data-status="CLOSED"] { background: var(--color-closed-tint); color: var(--color-closed-ink); border-color: var(--color-closed-line); }
+.status-badge[data-status="FINALIZED"] { background: var(--color-final); color: var(--color-ink-invert); border-color: var(--color-final); }
+
+/* ── 단추: 역할이 같으면 색이 같다 ── */
+[data-role] { border: 1px solid var(--rim); transition: background-color .12s, box-shadow .12s; }
+[data-role="primary"]   { --rim: #5b21b6; --fill: linear-gradient(180deg, #7446e8, #6430d8); --hover: linear-gradient(135deg, #4338ca, #6d28d9);
+                          --fg: #4c1d95; --tint: rgb(139 92 246 / .16); --edge: rgb(109 40 217 / .6); }
+[data-role="confirm"]   { --rim: #14532d; --fill: linear-gradient(180deg, #1b8044, #166b3a); --hover: linear-gradient(135deg, #166534, #065f46);
+                          --fg: #14532d; --tint: rgb(34 197 94 / .16); --edge: rgb(21 128 61 / .65); }
+[data-role="danger"]    { --rim: #9f1239; --fill: linear-gradient(180deg, #d42a3c, #bb1a3c); --hover: linear-gradient(135deg, #b91c1c, #9f1239);
+                          --fg: #991b1b; --tint: rgb(239 68 68 / .12); --edge: rgb(185 28 28 / .6); }
+[data-role="caution"]   { --rim: #78350f; --fill: linear-gradient(180deg, #b3570f, #984510); --hover: linear-gradient(135deg, #92400e, #78350f);
+                          --fg: #78350f; --tint: rgb(245 158 11 / .18); --edge: rgb(146 64 14 / .6); }
+
+/* 채움 */
+[data-role]:not([data-role="secondary"]) {
+    color: var(--color-ink-invert);
+    background: var(--fill);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), 0 1px 2px rgb(30 27 75 / .12), 0 6px 14px -8px var(--rim);
+}
+[data-role]:not([data-role="secondary"]):hover { background: var(--hover); }
+
+/* 흰 보조 */
+[data-role="secondary"] {
+    --rim: rgb(71 85 105 / .34);
+    color: var(--color-ink-soft);
+    background: linear-gradient(180deg, rgb(255 255 255 / .82), rgb(255 255 255 / .56));
+    box-shadow: inset 0 1px 0 var(--color-line-invert), 0 1px 2px rgb(30 27 75 / .06);
+}
+[data-role="secondary"]:hover { box-shadow: inset 0 0 0 999px rgb(15 23 42 / .07); }
+
+/* 옅은 단추: 표 안에서 반복되는 것, 위험 확인의 1단계 */
+[data-role][data-weak]:not([data-role="secondary"]) { color: var(--fg); background: var(--tint); border-color: var(--edge); box-shadow: none; }
+[data-role][data-weak]:not([data-role="secondary"]):hover { background: var(--tint); box-shadow: inset 0 0 0 999px rgb(15 23 42 / .07); }
+
+[data-role]:not(:disabled):active { filter: brightness(.9); }
+
+/* 잠긴 단추: 흐리게 하지 않고 옅은 면 + 점선 */
+[data-role][data-role]:disabled,
+[data-role][data-role]:disabled:hover {
+    opacity: 1;
+    color: #3f4b5e;
+    background: rgb(100 116 139 / .14);
+    border: 1px dashed #64748b;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+/* 파일을 올리는 중인 가져오기 label. :disabled 가 없는 요소라 따로 표시한다 */
+[data-role][data-busy]:not([data-role="secondary"]),
+[data-role][data-busy]:not([data-role="secondary"]):hover { background: var(--color-control-busy); }

@@ -4,35 +4,35 @@
     <!-- 페이지 헤더 -->
     <div class="flex items-end justify-between flex-wrap gap-3 mb-5">
       <div>
-        <p class="text-base mb-1" style="color: #94a3b8;">관리자</p>
-        <h1 class="text-2xl font-semibold" style="color: #1e293b; margin: 0;">학급 관리</h1>
+        <p class="text-base mb-1" style="color: var(--color-ink-muted);">관리자</p>
+        <h1 class="text-2xl font-semibold" style="color: var(--color-ink); margin: 0;">학급 관리</h1>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <button
+        <button data-role="secondary"
             class="flex items-center gap-1.5 text-base font-medium rounded-lg disabled:opacity-40"
-            style="padding: 9px 16px; border: 1px solid #e2e8f0; background: white; color: #475569; cursor: pointer;"
+            style="padding: 9px 16px; cursor: pointer;"
             :disabled="uploading || downloading"
             @click="dlTemplate"
         >양식 다운로드</button>
-        <label
+        <label data-role="primary"
             class="flex items-center gap-1.5 text-base font-medium rounded-lg cursor-pointer"
             :class="uploading ? 'opacity-60' : ''"
-            style="padding: 9px 16px; background: #2563eb; color: white;"
+            style="padding: 9px 16px;"
         >
           {{ uploading ? '가져오는 중…' : '가져오기' }}
           <input type="file" accept=".xlsx,.csv" class="hidden" :disabled="uploading" @change="onFileChange" />
         </label>
-        <span style="color: #cbd5e1; user-select: none;">|</span>
-        <button
+        <span style="color: var(--color-ink-ghost); user-select: none;">|</span>
+        <button data-role="primary"
             class="flex items-center gap-1.5 text-base font-medium rounded-lg disabled:opacity-40"
-            style="padding: 9px 16px; border: none; background: #16a34a; color: white; cursor: pointer;"
+            style="padding: 9px 16px; cursor: pointer;"
             :disabled="showAddForm"
             @click="showAddForm = true"
         >+ 추가</button>
-        <span style="color: #cbd5e1; user-select: none;">|</span>
-        <button
+        <span style="color: var(--color-ink-ghost); user-select: none;">|</span>
+        <button data-role="secondary"
           class="flex items-center gap-1.5 text-base font-medium rounded-lg disabled:opacity-40"
-          style="padding: 9px 16px; border: 1px solid #e2e8f0; background: white; color: #475569; cursor: pointer;"
+          style="padding: 9px 16px; cursor: pointer;"
           :disabled="uploading || downloading"
           @click="dlExport"
         >전체 목록 다운로드</button>
@@ -45,9 +45,9 @@
     <div v-if="importResult" class="mb-5 rounded-xl text-base"
       :style="{
         padding: '14px 18px',
-        border: importResult.errors.length ? '1px solid #fca5a5' : '1px solid #86efac',
-        background: importResult.errors.length ? '#fef2f2' : '#f0fdf4',
-        color: importResult.errors.length ? '#991b1b' : '#15803d',
+        border: importResult.errors.length ? '1px solid var(--color-danger-line-strong)' : '1px solid var(--color-success-line-strong)',
+        background: importResult.errors.length ? 'var(--color-danger-soft)' : 'var(--color-success-soft)',
+        color: importResult.errors.length ? 'var(--color-danger-ink)' : 'var(--color-success-strong)',
       }">
       <p class="font-semibold mb-1">
         {{ importResult.errors.length
@@ -60,66 +60,65 @@
     </div>
 
     <!-- 학급 추가 폼 -->
-    <div v-if="showAddForm" class="mb-5 rounded-xl"
-      style="padding: 20px 22px; background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04);">
-      <h3 class="text-lg font-semibold mb-4" style="color: #1e293b;">새 학급 추가</h3>
+    <div v-if="showAddForm" class="panel mb-5 rounded-xl"
+      style="padding: 20px 22px;">
+      <h3 class="text-lg font-semibold mb-4" style="color: var(--color-ink);">새 학급 추가</h3>
       <div class="flex gap-4 items-end flex-wrap">
         <div>
-          <label class="block text-base font-medium mb-1.5" style="color: #64748b;">학년</label>
+          <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">학년</label>
           <input v-model.number="newGrade" type="number" min="1" max="3"
             class="text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-            style="width: 72px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 12px;"
+            style="width: 72px; border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px;"
             placeholder="3" />
         </div>
         <div>
-          <label class="block text-base font-medium mb-1.5" style="color: #64748b;">반</label>
+          <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">반</label>
           <input v-model.number="newClassNo" type="number" min="1"
             class="text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-            style="width: 72px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 12px;"
+            style="width: 72px; border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px;"
             placeholder="1" />
         </div>
         <div>
-          <label class="block text-base font-medium mb-1.5" style="color: #64748b;">담임명</label>
+          <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">담임명</label>
           <input v-model="newTeacherName" type="text"
             class="text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-            style="width: 140px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 12px;"
+            style="width: 140px; border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px;"
             placeholder="홍길동" />
         </div>
         <div>
-          <label class="block text-base font-medium mb-1.5" style="color: #64748b;">
-            비밀번호 <span style="color: #94a3b8;">(4글자 이상)</span>
+          <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">
+            비밀번호 <span style="color: var(--color-ink-muted);">(4글자 이상)</span>
           </label>
           <input v-model="newPassword" type="password"
             class="text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
             :style="{
               width: '170px', border: '1px solid', borderRadius: '8px', padding: '9px 12px',
-              borderColor: newPassword && newPassword.length < 4 ? '#f87171' : '#e2e8f0',
+              borderColor: newPassword && newPassword.length < 4 ? 'var(--color-danger-light)' : 'var(--color-field-line)',
             }" />
         </div>
         <div class="flex gap-2 items-center">
-          <button
+          <button data-role="primary"
             class="text-base font-semibold rounded-lg disabled:opacity-40"
-            style="padding: 9px 20px; border: none; background: #2563eb; color: white; cursor: pointer;"
+            style="padding: 9px 20px; cursor: pointer;"
             :disabled="saving"
             @click="addRow"
           >{{ saving ? '저장 중…' : '저장' }}</button>
-          <button
+          <button data-role="secondary"
             class="text-base rounded-lg"
-            style="padding: 9px 20px; border: 1px solid #e2e8f0; background: white; color: #64748b; cursor: pointer;"
+            style="padding: 9px 20px; cursor: pointer;"
             @click="cancelAdd"
           >취소</button>
-          <span v-if="newPassword && newPassword.length < 4" class="text-base" style="color: #ef4444;">
+          <span v-if="newPassword && newPassword.length < 4" class="text-base" style="color: var(--color-danger);">
             비밀번호를 4글자 이상 입력하세요
           </span>
         </div>
       </div>
     </div>
 
-    <p v-if="error" class="text-base mb-3" style="color: #ef4444;">{{ error }}</p>
+    <p v-if="error" class="text-base mb-3" style="color: var(--color-danger);">{{ error }}</p>
 
     <!-- 학급 테이블 -->
-    <div class="rounded-xl overflow-hidden"
-      style="background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04);">
+    <div class="panel rounded-xl overflow-hidden">
       <div class="overflow-x-auto">
         <table style="border-collapse: collapse; table-layout: fixed; width: 100%; min-width: 660px;">
           <colgroup>
@@ -129,56 +128,56 @@
             <col>
           </colgroup>
           <thead>
-            <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;">
-              <th class="text-base font-semibold text-left" style="padding: 14px 20px; color: #475569;">학년</th>
-              <th class="text-base font-semibold text-left" style="padding: 14px 20px; color: #475569;">반</th>
-              <th class="text-base font-semibold text-left" style="padding: 14px 20px; color: #475569;">담임명</th>
-              <th class="text-base font-semibold text-left" style="padding: 14px 20px; color: #475569;">편집</th>
+            <tr style="background: var(--color-surface-sunken); border-bottom: 1px solid var(--color-line);">
+              <th class="text-base font-semibold text-left" style="padding: 14px 20px; color: var(--color-ink-soft);">학년</th>
+              <th class="text-base font-semibold text-left" style="padding: 14px 20px; color: var(--color-ink-soft);">반</th>
+              <th class="text-base font-semibold text-left" style="padding: 14px 20px; color: var(--color-ink-soft);">담임명</th>
+              <th class="text-base font-semibold text-left" style="padding: 14px 20px; color: var(--color-ink-soft);">편집</th>
             </tr>
           </thead>
           <tbody>
             <template v-for="row in classes" :key="`${row.grade}-${row.class_no}`">
               <!-- 일반 행 -->
               <tr v-if="editing?.grade !== row.grade || editing?.class_no !== row.class_no"
-                style="border-bottom: 1px solid #f1f5f9; transition: background 0.1s;"
-                class="hover:bg-slate-50">
-                <td class="text-base" style="padding: 14px 20px; color: #1e293b;">{{ row.grade }}</td>
-                <td class="text-base" style="padding: 14px 20px; color: #1e293b;">{{ row.class_no }}</td>
-                <td class="text-base" style="padding: 14px 20px; color: #1e293b;">{{ row.teacher_name ?? '-' }}</td>
+                style="border-bottom: 1px solid var(--color-line-soft); transition: background 0.1s;"
+               >
+                <td class="text-base" style="padding: 14px 20px; color: var(--color-ink);">{{ row.grade }}</td>
+                <td class="text-base" style="padding: 14px 20px; color: var(--color-ink);">{{ row.class_no }}</td>
+                <td class="text-base" style="padding: 14px 20px; color: var(--color-ink);">{{ row.teacher_name ?? '-' }}</td>
                 <td style="padding: 14px 20px;">
                   <div class="flex gap-3">
                     <button class="text-base font-medium disabled:opacity-40"
-                      style="color: #2563eb; background: none; border: none; cursor: pointer; padding: 0;"
+                      style="color: var(--color-brand); background: none; border: none; cursor: pointer; padding: 0;"
                       :disabled="saving" @click="startEdit(row)">편집</button>
                     <button class="text-base font-medium disabled:opacity-40"
-                      style="color: #ef4444; background: none; border: none; cursor: pointer; padding: 0;"
+                      style="color: var(--color-danger); background: none; border: none; cursor: pointer; padding: 0;"
                       :disabled="saving" @click="remove(row)">삭제</button>
                   </div>
                 </td>
               </tr>
               <!-- 편집 행 -->
-              <tr v-else style="background: #eff6ff; border-bottom: 1px solid #bfdbfe;">
-                <td class="text-base" style="padding: 14px 20px; color: #1e293b;">{{ row.grade }}</td>
-                <td class="text-base" style="padding: 14px 20px; color: #1e293b;">{{ row.class_no }}</td>
+              <tr v-else style="background: var(--color-brand-soft); border-bottom: 1px solid var(--color-brand-line);">
+                <td class="text-base" style="padding: 14px 20px; color: var(--color-ink);">{{ row.grade }}</td>
+                <td class="text-base" style="padding: 14px 20px; color: var(--color-ink);">{{ row.class_no }}</td>
                 <td style="padding: 10px 20px;">
                   <input v-model="editTeacherName" type="text"
                     class="text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                    style="width: 120px; border: 1px solid #93c5fd; border-radius: 6px; padding: 7px 10px;" />
+                    style="width: 120px; border: 1px solid var(--color-brand-line-strong); border-radius: 6px; padding: 7px 10px;" />
                 </td>
                 <td style="padding: 10px 20px;">
                   <div class="flex gap-2 items-center flex-wrap">
                     <input v-model="editPassword" type="password" placeholder="새 비밀번호"
                       class="text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                      style="width: 140px; border: 1px solid #93c5fd; border-radius: 6px; padding: 7px 10px;" />
-                    <button
+                      style="width: 140px; border: 1px solid var(--color-brand-line-strong); border-radius: 6px; padding: 7px 10px;" />
+                    <button data-role="primary" data-weak
                       class="text-base font-semibold rounded-lg disabled:opacity-40"
-                      style="padding: 7px 16px; border: none; background: #2563eb; color: white; cursor: pointer;"
+                      style="padding: 7px 16px; cursor: pointer;"
                       :disabled="saving"
                       @click="saveEdit(row)"
                     >{{ saving ? '저장 중…' : '저장' }}</button>
-                    <button
+                    <button data-role="secondary"
                       class="text-base rounded-lg"
-                      style="padding: 7px 16px; border: 1px solid #e2e8f0; background: white; color: #64748b; cursor: pointer;"
+                      style="padding: 7px 16px; cursor: pointer;"
                       :disabled="saving" @click="editing = null"
                     >취소</button>
                   </div>
@@ -186,7 +185,7 @@
               </tr>
             </template>
             <tr v-if="classes.length === 0">
-              <td colspan="4" class="text-base text-center" style="padding: 48px 20px; color: #94a3b8;">
+              <td colspan="4" class="text-base text-center" style="padding: 48px 20px; color: var(--color-ink-muted);">
                 등록된 학급이 없습니다. 양식을 다운로드하여 업로드하세요.
               </td>
             </tr>

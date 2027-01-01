@@ -211,12 +211,11 @@ describe('가져오기 결과 — 경고만 있는 경우', () => {
     const box = wrapper.findAll('div').find(d => d.text().includes('이름 불일치')
       && (d.attributes('style') ?? '').includes('border-radius: 12px'))
     expect(box, '결과 상자를 찾지 못했다').toBeTruthy()
-    // jsdom 은 style 속성의 hex 를 rgb() 로 정규화한다. 소스의 `#fffbeb` 를 그대로
-    // 찾으면 영영 못 찾고, 그 실패는 "색이 틀렸다"처럼 보인다. 변환값으로 단언한다.
+    // 화면은 색을 토큰 이름으로 쓰므로 style 속성에서 토큰 이름을 찾는다.
     const style = box.attributes('style') ?? ''
-    expect(style, `경고만 있는데 성공 초록(#f0fdf4)으로 그려졌다: ${style}`)
-      .not.toContain('rgb(240, 253, 244)')
-    expect(style, `주의 색(#fffbeb)이 아니다: ${style}`).toContain('rgb(255, 251, 235)')
+    expect(style, `경고만 있는데 성공 초록(success-soft)으로 그려졌다: ${style}`)
+      .not.toContain('var(--color-success-soft)')
+    expect(style, `주의 색(caution-soft)이 아니다: ${style}`).toContain('var(--color-caution-soft)')
     wrapper.unmount()
   })
 })

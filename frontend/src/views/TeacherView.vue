@@ -1,12 +1,12 @@
 <template>
-  <div class="flex h-screen overflow-hidden" style="background: #eeecea;">
+  <div class="flex h-screen overflow-hidden" style="background: var(--color-canvas);">
 
     <!-- 사이드바 -->
     <aside
-      class="flex flex-col flex-shrink-0 bg-white overflow-hidden"
+      class="app-aside flex flex-col flex-shrink-0 bg-surface overflow-hidden"
       :style="{
         width: collapsed ? '64px' : '240px',
-        borderRight: '1px solid #d4d0cc',
+        borderRight: '1px solid var(--color-line-stone)',
         transition: 'width 0.2s ease',
       }"
     >
@@ -15,7 +15,7 @@
         class="flex items-center flex-shrink-0"
         :style="{
           height: '60px',
-          borderBottom: '1px solid #f1f5f9',
+          borderBottom: '1px solid var(--color-line-soft)',
           justifyContent: collapsed ? 'center' : 'space-between',
           padding: collapsed ? '0' : '0 14px 0 16px',
         }"
@@ -24,13 +24,13 @@
              학교 이름을 넣으면 기본 문구보다 훨씬 길어져 버튼이 사이드바 밖으로 나갔다.
              잘린 제목은 title 속성으로 전체를 볼 수 있게 한다. -->
         <div v-if="!collapsed" class="flex items-center gap-2 min-w-0 flex-1">
-          <svg class="flex-shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="flex-shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" style="stroke: var(--color-brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
             <path d="M6 12v5c3 3 9 3 12 0v-5"/>
           </svg>
           <span
             class="text-base font-bold truncate"
-            style="color: #1e293b;"
+            style="color: var(--color-ink);"
             :title="appInfo.sidebarTitle"
           >{{ appInfo.sidebarTitle }}</span>
         </div>
@@ -38,7 +38,7 @@
           data-testid="sidebar-toggle"
           @click="collapsed = !collapsed"
           class="flex items-center justify-center p-1.5 rounded-md flex-shrink-0"
-          style="background: none; border: none; cursor: pointer; color: #94a3b8;"
+          style="background: none; border: none; cursor: pointer; color: var(--color-ink-muted);"
         >
           <ChevronRight v-if="collapsed" :size="18" />
           <Menu v-else :size="18" />
@@ -52,7 +52,8 @@
           :key="item.key"
           @click="active = item.key"
           :title="item.label"
-          class="w-full rounded-lg text-base transition-all duration-150"
+          :data-active="active === item.key || undefined"
+          class="nav-item w-full rounded-lg text-base transition-all duration-150"
           :style="{
             display: 'flex',
             alignItems: 'center',
@@ -62,8 +63,6 @@
             border: 'none',
             cursor: 'pointer',
             fontWeight: active === item.key ? '600' : '400',
-            color: active === item.key ? '#1d4ed8' : '#64748b',
-            background: active === item.key ? '#eff6ff' : 'transparent',
           }"
         >
           <span class="relative flex-shrink-0 flex">
@@ -72,14 +71,14 @@
           <span v-if="!collapsed" class="whitespace-nowrap">{{ item.label }}</span>
         </button>
 
-        <div style="margin: 8px 0; border-top: 1px solid #f1f5f9;" />
+        <div style="margin: 8px 0; border-top: 1px solid var(--color-line-soft);" />
 
         <a
           href="/manual.html"
           target="_blank"
           rel="noopener noreferrer"
           title="매뉴얼 (새 창)"
-          class="w-full rounded-lg text-base transition-all duration-150"
+          class="nav-item w-full rounded-lg text-base transition-all duration-150"
           :style="{
             display: 'flex',
             alignItems: 'center',
@@ -89,8 +88,6 @@
             border: 'none',
             cursor: 'pointer',
             fontWeight: '400',
-            color: '#64748b',
-            background: 'transparent',
             textDecoration: 'none',
             boxSizing: 'border-box',
           }"
@@ -106,29 +103,29 @@
       </nav>
 
       <!-- 하단 사용자 카드 -->
-      <div :style="{ padding: collapsed ? '10px 8px' : '10px', flexShrink: 0, borderTop: '1px solid #e8e5e2' }">
+      <div :style="{ padding: collapsed ? '10px 8px' : '10px', flexShrink: 0, borderTop: '1px solid var(--color-line-warm)' }">
         <!-- 접힘: 아바타 -->
         <div v-if="collapsed" class="flex justify-center items-center" style="padding: 6px 0;">
           <div
             class="flex items-center justify-center rounded-full font-bold"
-            style="width: 36px; height: 36px; background: #dbeafe; color: #1d4ed8; font-size: 16px;"
+            style="width: 36px; height: 36px; background: var(--color-brand-tint); color: var(--color-brand-strong); font-size: 16px;"
             v-if="identityOk"
           >{{ auth.teacherKind === 'graduate' ? '졸' : '담' }}</div>
         </div>
         <!-- 펼침: 정보 카드 -->
         <div
           v-else
-          style="background: #f5f3f0; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px;"
+          style="padding: 6px 8px; display: flex; flex-direction: column; gap: 10px;"
         >
           <!-- 라운드 상태 -->
-          <div class="flex items-center gap-2 pb-2" style="border-bottom: 1px solid #e8e5e2;">
+          <div class="flex items-center gap-2 pb-2" style="border-bottom: 1px solid var(--color-line-warm);">
             <div
               class="rounded-full flex-shrink-0"
-              :style="{ width: '8px', height: '8px', background: roundLoadError ? '#ef4444' : currentRound ? '#22c55e' : '#94a3b8' }"
+              :style="{ width: '8px', height: '8px', background: roundLoadError ? 'var(--color-danger)' : currentRound ? 'var(--color-success-mid)' : 'var(--color-control-busy)' }"
             />
             <span
               class="text-base font-medium whitespace-nowrap"
-              :style="{ color: roundLoadError ? '#b91c1c' : currentRound ? '#15803d' : '#64748b' }"
+              :style="{ color: roundLoadError ? 'var(--color-danger-deep)' : currentRound ? 'var(--color-success-strong)' : 'var(--color-ink-faint)' }"
               :title="roundLoadError || undefined"
             >
               {{ roundLoadError ? '라운드 확인 실패' : currentRound ? `${currentRound.id}차 라운드 진행 중` : '진행 중인 라운드 없음' }}
@@ -136,10 +133,10 @@
           </div>
           <!-- 사용자 정보 -->
           <div>
-            <p class="text-base font-semibold whitespace-nowrap" style="margin: 0; color: #1e293b;">
+            <p class="text-base font-semibold whitespace-nowrap" style="margin: 0; color: var(--color-ink);">
               {{ auth.teacherName ? `${auth.teacherName} 선생님` : '선생님' }}
             </p>
-            <p class="text-base whitespace-nowrap" style="margin: 2px 0 0; color: #94a3b8;">{{ roleLabel }}</p>
+            <p class="text-base whitespace-nowrap" style="margin: 2px 0 0; color: var(--color-ink-muted);">{{ roleLabel }}</p>
           </div>
           <!-- 액션 버튼 -->
           <div class="flex gap-3">
@@ -147,14 +144,14 @@
               v-if="auth.teacherKind === 'homeroom'"
               @click="showPwModal = true"
               class="flex items-center gap-1 text-base"
-              style="background: none; border: none; cursor: pointer; color: #94a3b8; padding: 0;"
+              style="background: none; border: none; cursor: pointer; color: var(--color-ink-muted); padding: 0;"
             >
               <KeyRound :size="14" /> 비번변경
             </button>
             <button
               @click="logout"
               class="flex items-center gap-1 text-base"
-              style="background: none; border: none; cursor: pointer; color: #94a3b8; padding: 0;"
+              style="background: none; border: none; cursor: pointer; color: var(--color-ink-muted); padding: 0;"
             >
               <LogOut :size="14" /> 로그아웃
             </button>
@@ -169,11 +166,11 @@
       <!-- 신원 관문(이슈 #49): 졸업생·일반 담임 둘 중 하나가 아니면(401 직후의 null 포함)
            탭을 그리지 않는다. 사이드바는 그대로 둔다. -->
       <div v-if="!identityOk" data-testid="identity-invalid" class="flex flex-col items-center justify-center gap-4" style="height: 320px;">
-        <p class="text-base" style="color: #b91c1c; margin: 0;">로그인 정보가 올바르지 않습니다. 다시 로그인해 주세요.</p>
-        <button
+        <p class="text-base" style="color: var(--color-danger-deep); margin: 0;">로그인 정보가 올바르지 않습니다. 다시 로그인해 주세요.</p>
+        <button data-role="primary"
           @click="logout"
           class="text-base font-semibold"
-          style="background: #2563eb; color: white; border: none; border-radius: 8px; padding: 10px 18px; cursor: pointer;"
+          style="border-radius: 8px; padding: 10px 18px; cursor: pointer;"
         >다시 로그인</button>
       </div>
       <Transition v-else name="tab-fade" mode="out-in">
@@ -182,61 +179,61 @@
             <component :is="currentTab" />
           </Suspense>
           <div v-else class="flex items-center justify-center" style="height: 320px;">
-            <p class="text-base" style="color: #94a3b8;">{{ currentMenuItem?.label ?? '' }} 탭 준비 중</p>
+            <p class="text-base" style="color: var(--color-ink-muted);">{{ currentMenuItem?.label ?? '' }} 탭 준비 중</p>
           </div>
         </div>
       </Transition>
     </main>
 
     <!-- 비밀번호 변경 모달 -->
-    <div v-if="showPwModal" class="fixed inset-0 flex items-center justify-center z-50" style="background: rgba(0,0,0,0.35);">
-      <div class="bg-white" style="border-radius: 14px; box-shadow: 0 8px 32px rgba(0,0,0,0.15); padding: 1.75rem; width: 340px;">
-        <h2 class="text-lg font-semibold mb-5" style="color: #1e293b;">비밀번호 변경</h2>
+    <div v-if="showPwModal" class="fixed inset-0 flex items-center justify-center z-50" style="background: var(--color-scrim);">
+      <div class="bg-surface" style="border-radius: 14px; box-shadow: var(--shadow-popover); padding: 1.75rem; width: 340px;">
+        <h2 class="text-lg font-semibold mb-5" style="color: var(--color-ink);">비밀번호 변경</h2>
         <div class="space-y-4 mb-5">
           <div>
-            <label class="block text-base font-medium mb-1.5" style="color: #64748b;">현재 비밀번호</label>
+            <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">현재 비밀번호</label>
             <input
               v-model="currentPw"
               type="password"
               autocomplete="current-password"
               class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-              style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
+              style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
             />
           </div>
           <div>
-            <label class="block text-base font-medium mb-1.5" style="color: #64748b;">새 비밀번호</label>
+            <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">새 비밀번호</label>
             <input
               v-model="newPw"
               type="password"
               autocomplete="new-password"
               class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-              style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
+              style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
             />
           </div>
           <div>
-            <label class="block text-base font-medium mb-1.5" style="color: #64748b;">새 비밀번호 재입력</label>
+            <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">새 비밀번호 재입력</label>
             <input
               v-model="confirmPw"
               type="password"
               autocomplete="new-password"
               class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-              style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
+              style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
               @keyup.enter="changePw"
             />
           </div>
         </div>
         <p v-if="pwError" class="text-base text-red-500 mb-3">{{ pwError }}</p>
         <div class="flex gap-2 justify-end">
-          <button
+          <button data-role="secondary"
             @click="closePwModal"
             class="text-base"
-            style="padding: 10px 20px; border-radius: 8px; border: 1px solid #e2e8f0; background: white; cursor: pointer; color: #64748b;"
+            style="padding: 10px 20px; border-radius: 8px; cursor: pointer;"
           >취소</button>
-          <button
+          <button data-role="primary"
             :disabled="!currentPw || !newPw || !confirmPw || pwLoading"
             @click="changePw"
             class="text-base font-semibold disabled:opacity-40"
-            style="padding: 10px 20px; border-radius: 8px; border: none; background: #2563eb; cursor: pointer; color: white;"
+            style="padding: 10px 20px; border-radius: 8px; cursor: pointer;"
           >{{ pwLoading ? '변경 중...' : '변경' }}</button>
         </div>
       </div>

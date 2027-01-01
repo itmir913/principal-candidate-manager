@@ -4,8 +4,8 @@
     <!-- 페이지 헤더 -->
     <div class="flex items-start justify-between flex-wrap gap-3 mb-5">
       <div>
-        <p class="text-base mb-1" style="color: #94a3b8;">담임 교사</p>
-        <h1 class="text-2xl font-semibold" style="color: #1e293b; margin: 0;">라운드 결과</h1>
+        <p class="text-base mb-1" style="color: var(--color-ink-muted);">담임 교사</p>
+        <h1 class="text-2xl font-semibold" style="color: var(--color-ink); margin: 0;">라운드 결과</h1>
       </div>
     </div>
 
@@ -24,28 +24,28 @@
     <!-- 로딩 -->
     <div
       v-if="loading"
-      class="rounded-xl flex items-center justify-center"
-      style="background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04); height: 240px;"
+      class="panel rounded-xl flex items-center justify-center"
+      style="height: 240px;"
     >
-      <p class="text-base" style="color: #94a3b8;">불러오는 중...</p>
+      <p class="text-base" style="color: var(--color-ink-muted);">불러오는 중...</p>
     </div>
 
     <!-- 로드 오류 — 서버 오류를 "라운드 없음" 빈 상태로 위장하지 않는다 -->
     <div
       v-else-if="loadError"
       class="rounded-xl flex items-center justify-center"
-      style="background: #fef2f2; box-shadow: 0 0 0 1px #fca5a5; height: 240px;"
+      style="background: var(--color-danger-soft); box-shadow: 0 0 0 1px var(--color-danger-line-strong); height: 240px;"
     >
-      <p class="text-base" style="color: #991b1b;">결과를 불러오지 못했습니다: {{ loadError }}</p>
+      <p class="text-base" style="color: var(--color-danger-ink);">결과를 불러오지 못했습니다: {{ loadError }}</p>
     </div>
 
     <!-- 빈 상태 -->
     <div
       v-else-if="rounds.length === 0"
-      class="rounded-xl flex items-center justify-center"
-      style="background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04); height: 240px;"
+      class="panel rounded-xl flex items-center justify-center"
+      style="height: 240px;"
     >
-      <p class="text-base" style="color: #94a3b8;">아직 개설된 라운드가 없습니다.</p>
+      <p class="text-base" style="color: var(--color-ink-muted);">아직 개설된 라운드가 없습니다.</p>
     </div>
 
     <!-- 라운드별 결과 카드 -->
@@ -54,34 +54,26 @@
       <!-- flex-wrap 이 없으면 좁은 폭에서 버튼들이 한 줄을 두고 다퉈 글자가 세로로
            쌓인다. (CSV 버튼은 `v-if` 라 항상 셋은 아니다.) -->
       <div v-if="results.length > 0" class="flex flex-wrap gap-2">
-        <button
+        <button :data-role="rankView === 'track' ? 'primary' : 'secondary'"
           class="text-base font-medium rounded-lg"
           :style="{
             padding: '6px 14px', cursor: 'pointer',
-            border: '1px solid',
-            borderColor: rankView === 'track' ? '#2563eb' : '#e2e8f0',
-            background: rankView === 'track' ? '#2563eb' : 'white',
-            color: rankView === 'track' ? 'white' : '#475569',
           }"
           @click="rankView = 'track'"
         >모집단위별 순위</button>
-        <button
+        <button :data-role="rankView === 'univ' ? 'primary' : 'secondary'"
           class="text-base font-medium rounded-lg"
           :style="{
             padding: '6px 14px', cursor: 'pointer',
-            border: '1px solid',
-            borderColor: rankView === 'univ' ? '#2563eb' : '#e2e8f0',
-            background: rankView === 'univ' ? '#2563eb' : 'white',
-            color: rankView === 'univ' ? 'white' : '#475569',
           }"
           @click="rankView = 'univ'"
         >대학 전체 순위</button>
 
         <!-- 문자 일괄발송용 CSV (이슈 #24). 마감된 라운드가 하나도 없으면 받을 것이 없다. -->
-        <button
+        <button data-role="secondary"
           v-if="hasFinalized"
           class="text-base font-medium rounded-lg disabled:opacity-40 ml-auto"
-          style="padding: 6px 14px; border: none; background: #16a34a; color: white; cursor: pointer;"
+          style="padding: 6px 14px; cursor: pointer;"
           :disabled="downloading"
           @click="downloadAllCsv"
         >{{ downloading ? '내려받는 중…' : '전체 결과 CSV' }}</button>
@@ -91,8 +83,7 @@
       <div
         v-for="round in rounds"
         :key="round.id"
-        class="rounded-xl @container round-card"
-        style="background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04);"
+        class="panel rounded-xl @container round-card"
       >
         <!-- 카드 헤더 -->
         <!-- 카드 위 두 줄(라운드 제목 / 표 머리글)을 고정한다. 기준 스크롤 영역은
@@ -105,25 +96,21 @@
              본문이 아주 좁아지면 제목은 0px 까지 잘린다 — 줄바꿈이 막혀 있으니
              그 폭에서는 잘리는 쪽이 쌓이는 쪽보다 낫다는 판단이다. -->
         <div class="flex items-center gap-2 sm:gap-3 px-3 sm:px-6 round-card-head min-w-0"
-          style="height: 64px; border-bottom: 1px solid #f1f5f9; border-top-left-radius: 12px; border-top-right-radius: 12px;">
-          <h2 class="text-base font-semibold truncate min-w-0" style="color: #1e293b; margin: 0;">
+          style="height: 64px; border-bottom: 1px solid var(--color-line-soft); border-top-left-radius: 12px; border-top-right-radius: 12px;">
+          <h2 class="text-base font-semibold truncate min-w-0" style="color: var(--color-ink); margin: 0;">
             <template v-if="auth.teacherKind === 'graduate'">졸업생 — {{ round.id }}라운드 결과</template>
             <template v-else>{{ auth.grade }}학년 {{ auth.classNo }}반 — {{ round.id }}라운드 결과</template>
           </h2>
           <span
-            class="text-base font-semibold flex-shrink-0 whitespace-nowrap"
+            class="status-badge text-base font-semibold flex-shrink-0 whitespace-nowrap"
+            :data-status="round.status"
             style="padding: 3px 12px; border-radius: 999px;"
-            :style="round.status === 'FINALIZED'
-              ? { background: '#f3e8ff', color: '#7c3aed' }
-              : round.status === 'CLOSED'
-                ? { background: '#dbeafe', color: '#1d4ed8' }
-                : { background: '#dcfce7', color: '#15803d' }"
           >{{ roundStatusLabel(round.status) }}</span>
 
-          <button
+          <button data-role="secondary"
             v-if="round.status === 'FINALIZED'"
             class="text-base font-medium rounded-lg disabled:opacity-40 ml-auto flex-shrink-0 whitespace-nowrap"
-            style="padding: 6px 14px; border: none; background: #16a34a; color: white; cursor: pointer;"
+            style="padding: 6px 14px; cursor: pointer;"
             :disabled="downloading"
             @click="downloadRoundCsv(round.id)"
           >{{ downloading ? '내려받는 중…' : '이 라운드 CSV' }}</button>
@@ -131,10 +118,10 @@
 
         <!-- 진행중/종료 -->
         <div v-if="round.status === 'OPEN'" class="flex items-center justify-center" style="height: 120px;">
-          <p class="text-base" style="color: #94a3b8;">현재 진행중인 라운드입니다.</p>
+          <p class="text-base" style="color: var(--color-ink-muted);">현재 진행중인 라운드입니다.</p>
         </div>
         <div v-else-if="round.status === 'CLOSED'" class="flex items-center justify-center" style="height: 120px;">
-          <p class="text-base" style="color: #94a3b8;">접수가 종료되어 관리자가 결과를 확정하는 중입니다.</p>
+          <p class="text-base" style="color: var(--color-ink-muted);">접수가 종료되어 관리자가 결과를 확정하는 중입니다.</p>
         </div>
 
         <!-- FINALIZED 결과 -->
@@ -153,7 +140,7 @@
             class="flex items-center justify-center"
             style="height: 120px;"
           >
-            <p class="text-base" style="color: #94a3b8;">
+            <p class="text-base" style="color: var(--color-ink-muted);">
               <template v-if="auth.teacherKind === 'graduate'">이 라운드에 지원한 졸업생이 없습니다.</template>
               <template v-else>이 라운드에 지원한 우리 반 학생이 없습니다.</template>
             </p>
@@ -188,8 +175,8 @@
                     scope="col"
                     :style="{
                       padding: h.pad,
-                      color: '#334155', background: '#e2e8f0',
-                      boxShadow: 'inset 0 -1px 0 #cbd5e1',
+                      color: 'var(--color-ink-strong)', background: 'var(--color-surface-strong)',
+                      boxShadow: 'inset 0 -1px 0 var(--color-line-strong)',
                     }"
                   >{{ h.label }}</th>
                 </tr>
@@ -203,11 +190,11 @@
                   <tr>
                     <td
                       :colspan="headers.length"
-                      style="padding: 11px 20px; background: #f1f5f9; border-top: 1px solid #cbd5e1; border-bottom: 1px solid #e2e8f0;"
+                      style="padding: 11px 20px; background: var(--color-surface-muted); border-top: 1px solid var(--color-line-strong); border-bottom: 1px solid var(--color-line);"
                     >
-                      <span class="text-base font-semibold" style="color: #0f172a;">{{ student.name }}</span>
-                      <span class="text-base" style="color: #475569; margin-left: 10px;">{{ student.student_code }}</span>
-                      <span v-if="auth.teacherKind !== 'graduate'" class="text-base" style="color: #64748b; margin-left: 10px;">{{ student.seq_no }}번</span>
+                      <span class="text-base font-semibold" style="color: var(--color-ink-max);">{{ student.name }}</span>
+                      <span class="text-base" style="color: var(--color-ink-soft); margin-left: 10px;">{{ student.student_code }}</span>
+                      <span v-if="auth.teacherKind !== 'graduate'" class="text-base" style="color: var(--color-ink-faint); margin-left: 10px;">{{ student.seq_no }}번</span>
                     </td>
                   </tr>
 
@@ -216,7 +203,7 @@
                     :key="r.track_id"
                     class="result-row"
                     :style="{
-                      borderBottom: '1px solid #f1f5f9',
+                      borderBottom: '1px solid var(--color-line-soft)',
                       // 담임은 마감된 라운드만 본다. 색은 선발 결과만 나타낸다 —
                       // 추천 확정은 초록, 미선발과 포기는 빨강.
                       // 동점(노란색)은 관리자가 추천을 고르는 동안(CLOSED)에만 쓰는 '유의' 표시라
@@ -225,32 +212,32 @@
                       // 색은 tr 이 아니라 td 에 칠한다(아래 .result-row td). tr 에 직접 주면
                       // 이 표처럼 sticky 셀이 있는 곳에서 행 높이가 바뀔 때 배경이 다시 칠해지지
                       // 않는 일이 생긴다 — 값은 멀쩡한데 화면만 비는 리페인트 문제다.
-                      '--row-bg': r.recommended && !r.abandoned ? '#dcfce7' : '#fee2e2',
+                      '--row-bg': r.recommended && !r.abandoned ? 'var(--color-success-tint)' : 'var(--color-danger-tint)',
                     }"
                   >
-                    <td class="text-base" style="padding: 12px 20px; color: #1e293b;">{{ r.univ_name }}</td>
-                    <td class="text-base" style="padding: 12px 16px; color: #1e293b;">{{ r.track_name }}</td>
+                    <td class="text-base" style="padding: 12px 20px; color: var(--color-ink);">{{ r.univ_name }}</td>
+                    <td class="text-base" style="padding: 12px 16px; color: var(--color-ink);">{{ r.track_name }}</td>
                     <!-- 학과명은 점수에 영향이 없어 마감 후에도 고칠 수 있다 (이슈 #32) -->
-                    <td class="text-base" style="padding: 12px 16px; color: #475569;">
+                    <td class="text-base" style="padding: 12px 16px; color: var(--color-ink-soft);">
                       <div v-if="isEditing(r)" class="flex flex-col gap-1.5" style="min-width: 0;">
                         <input
                           v-model="editingName"
                           class="text-base"
-                          style="padding: 4px 10px; border: 1px solid #93c5fd; border-radius: 6px; width: 100%; min-width: 0; box-sizing: border-box;"
+                          style="padding: 4px 10px; border: 1px solid var(--color-brand-line-strong); border-radius: 6px; width: 100%; min-width: 0; box-sizing: border-box;"
                           placeholder="학과명"
                           @keyup.enter="saveDepartment(r)"
                           @keyup.esc="cancelEdit"
                         />
                         <div class="flex gap-1.5 flex-wrap">
-                          <button
+                          <button data-role="primary" data-weak
                             class="text-base whitespace-nowrap"
-                            style="flex: 0 0 auto; padding: 4px 10px; border: 1px solid #2563eb; border-radius: 6px; background: #2563eb; color: white; cursor: pointer;"
+                            style="flex: 0 0 auto; padding: 4px 10px; border-radius: 6px; cursor: pointer;"
                             :disabled="savingDepartment || !editingName.trim()"
                             @click="saveDepartment(r)"
                           >저장</button>
-                          <button
+                          <button data-role="secondary"
                             class="text-base whitespace-nowrap"
-                            style="flex: 0 0 auto; padding: 4px 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: white; color: #64748b; cursor: pointer;"
+                            style="flex: 0 0 auto; padding: 4px 10px; border-radius: 6px; cursor: pointer;"
                             :disabled="savingDepartment"
                             @click="cancelEdit"
                           >취소</button>
@@ -259,25 +246,25 @@
                       <button
                         v-else
                         class="text-base text-left"
-                        style="border: none; background: none; color: #475569; cursor: pointer; padding: 0; text-decoration: underline dotted #cbd5e1; text-underline-offset: 3px;"
+                        style="border: none; background: none; color: var(--color-ink-soft); cursor: pointer; padding: 0; text-decoration: underline dotted var(--color-ink-ghost); text-underline-offset: 3px;"
                         title="학과명 수정 (점수에 영향 없음)"
                         @click="startEdit(r)"
                       >{{ r.department_name || '—' }}</button>
                     </td>
-                    <td class="text-base text-center" style="padding: 12px 16px; color: #64748b;">{{ rankView === 'track' ? (r.track_rank ?? '-') : (r.ranking ?? '-') }}</td>
-                    <td class="text-base text-left font-semibold" style="padding: 12px 20px; color: #1e293b;">
+                    <td class="text-base text-center" style="padding: 12px 16px; color: var(--color-ink-faint);">{{ rankView === 'track' ? (r.track_rank ?? '-') : (r.ranking ?? '-') }}</td>
+                    <td class="text-base text-left font-semibold" style="padding: 12px 20px; color: var(--color-ink);">
                       {{ formatScore(r.total_score) }}
                     </td>
                     <td class="text-center" style="padding: 12px 16px;">
-                      <span v-if="r.abandoned" class="text-base font-semibold" style="color: #991b1b;">포기됨</span>
-                      <span v-else-if="r.recommended" class="text-base font-semibold" style="color: #166534;">추천 확정</span>
-                      <span v-else class="text-base font-semibold" style="color: #991b1b;">미선발</span>
+                      <span v-if="r.abandoned" class="text-base font-semibold" style="color: var(--color-danger-ink);">포기됨</span>
+                      <span v-else-if="r.recommended" class="text-base font-semibold" style="color: var(--color-success-ink);">추천 확정</span>
+                      <span v-else class="text-base font-semibold" style="color: var(--color-danger-ink);">미선발</span>
                     </td>
                     <td class="text-center" style="padding: 12px 16px;">
-                      <button
+                      <button data-role="danger" data-weak
                         v-if="r.recommended && !r.abandoned"
                         class="text-base whitespace-nowrap"
-                        style="padding: 6px 12px; border: 1px solid #fca5a5; border-radius: 6px; background: white; color: #ef4444; cursor: pointer;"
+                        style="padding: 6px 12px; border-radius: 6px; cursor: pointer;"
                         @click="handleAbandon(r)"
                       >추천 포기</button>
                     </td>
@@ -506,7 +493,7 @@ onMounted(load)
 
 <style scoped>
 /* 배경은 항상 칠한다. 투명하면 고정됐을 때 아래 행들이 헤더 글자 뒤로 비쳐 지나간다. */
-.round-card-head { background: white; }
+.round-card-head { background: var(--color-surface); }
 
 /* 카드 제목 줄과 표 머리글을 **같은 조건에서 함께** 고정한다.
    기준 스크롤 영역은 TeacherView 의 <main class="overflow-y-auto"> 다.
@@ -551,6 +538,6 @@ onMounted(load)
   transition: box-shadow 0.12s ease, background-color 0.12s ease;
 }
 .result-row:hover td {
-  box-shadow: inset 0 0 0 999px rgba(15, 23, 42, 0.06);
+  box-shadow: inset 0 0 0 999px var(--color-row-hover);
 }
 </style>

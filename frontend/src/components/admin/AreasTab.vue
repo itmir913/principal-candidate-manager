@@ -3,8 +3,8 @@
 
     <!-- 페이지 헤더 -->
     <div class="mb-5">
-      <p class="text-base mb-1" style="color: #94a3b8;">관리자</p>
-      <h1 class="text-2xl font-semibold" style="color: #1e293b; margin: 0;">전형요소 설정</h1>
+      <p class="text-base mb-1" style="color: var(--color-ink-muted);">관리자</p>
+      <h1 class="text-2xl font-semibold" style="color: var(--color-ink); margin: 0;">전형요소 설정</h1>
     </div>
 
     <HelpBox class="mb-5" storage-key="areas-main" :title="HELP_MAIN.title" :intro="HELP_MAIN.intro" :items="HELP_MAIN.items" />
@@ -24,82 +24,80 @@
       <!-- ── 좌측: 전형요소 목록 ────────────────────────────────── -->
       <div class="flex flex-col w-full lg:w-[300px]">
         <div class="flex items-center justify-between mb-4">
-          <h2 class="text-lg font-semibold" style="color: #1e293b;">전형요소 목록</h2>
-          <button
+          <h2 class="text-lg font-semibold" style="color: var(--color-ink);">전형요소 목록</h2>
+          <button data-role="primary"
             class="text-base font-medium rounded-lg"
-            style="padding: 7px 14px; border: none; background: #2563eb; color: white; cursor: pointer;"
+            style="padding: 7px 14px; cursor: pointer;"
             @click="openAddForm">+ 전형요소 추가</button>
         </div>
 
-        <p v-if="error" class="text-base mb-4" style="color: #ef4444;">{{ error }}</p>
+        <p v-if="error" class="text-base mb-4" style="color: var(--color-danger);">{{ error }}</p>
 
         <!-- 전형요소 카드 목록 -->
         <div class="flex flex-col gap-2">
           <div
             v-for="area in areas" :key="area.id"
-            class="rounded-xl transition-all"
+            class="panel rounded-xl transition-all"
             :style="{
-              background: 'white',
-              border: editingAreaId === area.id ? '1px solid #fbbf24' : (selected?.id === area.id ? '1px solid #93c5fd' : '1px solid #e2e8f0'),
-              boxShadow: '0 1px 4px rgba(0,0,0,0.07)',
+              border: editingAreaId === area.id ? '1px solid var(--color-caution-light)' : (selected?.id === area.id ? '1px solid var(--color-brand-line-strong)' : '1px solid var(--color-line)'),
             }"
           >
             <!-- 보기 모드 -->
             <template v-if="editingAreaId !== area.id">
               <div class="cursor-pointer" style="padding: 14px 16px;" @click="selectArea(area)">
-                <p class="text-lg font-semibold" style="color: #1e293b; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ area.name }}</p>
-                <p class="text-base" style="margin: 4px 0 0; color: #64748b;">
+                <p class="text-lg font-semibold" style="color: var(--color-ink); margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ area.name }}</p>
+                <p class="text-base" style="margin: 4px 0 0; color: var(--color-ink-faint);">
                   {{ calcTypeLabel(area.calc_type) }} · {{ lookupScopeLabel(area.lookup_scope) }}
                 </p>
                 <div class="flex gap-3">
                   <button class="text-base font-medium"
-                          style="color: #2563eb; background: none; border: none; cursor: pointer; padding: 0;"
+                          style="color: var(--color-brand); background: none; border: none; cursor: pointer; padding: 0;"
                           @click.stop="startEditArea(area)">편집</button>
                   <button class="text-base font-medium"
-                          style="color: #ef4444; background: none; border: none; cursor: pointer; padding: 0;"
+                          style="color: var(--color-danger); background: none; border: none; cursor: pointer; padding: 0;"
                           @click.stop="removeArea(area.id)">삭제</button>
                 </div>
               </div>
             </template>
             <!-- 편집 모드 -->
             <template v-else>
-              <div style="padding: 14px 16px; background: #fefce8; border-radius: 10px;">
+              <div style="padding: 14px 16px; background: var(--color-yellow-soft); border-radius: 10px;">
                 <div class="space-y-3">
                   <div>
-                    <label class="block text-base font-medium mb-1.5" style="color: #64748b;">전형요소 이름</label>
+                    <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">전형요소 이름</label>
                     <input v-model="editArea.name" type="text"
                       class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                      style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 12px; box-sizing: border-box;" />
+                      style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;" />
                   </div>
                   <!-- MANUAL은 단위가 항상 '점'(프로그램 강제)이므로 NUMERIC만 단위 입력 -->
                   <div v-if="area.calc_type === 'NUMERIC'">
-                    <label class="block text-base font-medium mb-1.5" style="color: #64748b;">기준값 단위 <span style="color: #94a3b8;">(선택)</span></label>
+                    <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">기준값 단위 <span style="color: var(--color-ink-muted);">(선택)</span></label>
                     <input v-model="editArea.unit" type="text" placeholder="예: 시간, 등급 (선택)"
                       class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                      style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 12px; box-sizing: border-box;" />
+                      style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;" />
                   </div>
                   <div class="flex items-center gap-2">
                     <input v-model="editArea.teacher_editable" type="checkbox"
                       :id="`edit-te-${area.id}`" class="accent-blue-600 w-4 h-4" />
-                    <label :for="`edit-te-${area.id}`" class="text-base" style="color: #475569;">담임교사 입력 허용</label>
+                    <label :for="`edit-te-${area.id}`" class="text-base" style="color: var(--color-ink-soft);">담임교사 입력 허용</label>
                   </div>
-                  <p v-if="editError" class="text-base" style="color: #ef4444;">{{ editError }}</p>
+                  <p v-if="editError" class="text-base" style="color: var(--color-danger);">{{ editError }}</p>
                 </div>
                 <div class="flex gap-2 mt-4">
-                  <button
+                  <button data-role="primary"
                     class="text-base font-semibold rounded-lg"
-                    style="padding: 8px 18px; border: none; background: #2563eb; color: white; cursor: pointer;"
+                    style="padding: 8px 18px; cursor: pointer;"
                     :disabled="savingArea"
                     @click="saveEdit">저장</button>
-                  <button
+                  <button data-role="secondary"
                     class="text-base rounded-lg"
-                    style="padding: 8px 18px; border: 1px solid #e2e8f0; background: white; color: #64748b; cursor: pointer;"
+                    style="padding: 8px 18px; cursor: pointer;"
                     @click="cancelEdit">취소</button>
                 </div>
               </div>
             </template>
           </div>
-          <div v-if="areas.length === 0" class="text-base text-center" style="padding: 32px 0; color: #94a3b8;">
+          <div v-if="areas.length === 0" class="text-base text-center" style="padding: 32px 0; color: var(--color-ink-muted);">
             등록된 전형요소 없음
           </div>
         </div>
@@ -107,7 +105,7 @@
         <!-- 총점 -->
         <div v-if="areas.length > 0"
           class="flex items-center justify-end gap-2 mt-3 text-base font-semibold"
-          style="border-top: 1px solid #e2e8f0; color: #1e293b;">
+          style="border-top: 1px solid var(--color-line); color: var(--color-ink);">
           <span>총점</span>
           <span>{{ displayScore(totalMaxScore) }}점</span>
         </div>
@@ -117,27 +115,27 @@
       <div class="flex-1 min-w-0">
 
         <!-- 전형요소 추가 폼 -->
-        <div v-if="showAddForm" class="rounded-xl @container"
-             style="padding: 20px; background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04);">
-          <h3 class="text-base font-semibold mb-4" style="color: #1e293b;">새 전형요소 추가</h3>
+        <div v-if="showAddForm" class="panel rounded-xl @container"
+             style="padding: 20px;">
+          <h3 class="text-base font-semibold mb-4" style="color: var(--color-ink);">새 전형요소 추가</h3>
 
           <!-- ── 1. 기본 템플릿 (맨 위) ───────────────────────── -->
-          <p class="text-base font-semibold mb-1" style="color: #1e293b;">템플릿으로 빠르게 시작</p>
-          <p class="text-base mb-3" style="color: #94a3b8;">
+          <p class="text-base font-semibold mb-1" style="color: var(--color-ink);">템플릿으로 빠르게 시작</p>
+          <p class="text-base mb-3" style="color: var(--color-ink-muted);">
             템플릿을 선택하면 아래 항목이 자동으로 채워집니다. 매뉴얼을 참고하여 적절한 전형요소 설정을 입력하세요.
           </p>
           <div class="grid grid-cols-1 @2xl:grid-cols-3 gap-3 mb-6">
             <div
               v-for="tpl in AREA_TEMPLATES" :key="tpl.id"
               class="template-btn rounded-xl text-left flex flex-col"
-              style="padding: 14px 16px; background: white; border: 1px solid #e2e8f0; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.06);"
+              style="padding: 14px 16px; background: var(--color-surface); border: 1px solid var(--color-line); cursor: pointer; box-shadow: var(--shadow-hairline);"
               @click="applyTemplate(tpl)">
-              <p class="text-base font-semibold" style="color: #1e293b; margin: 0 0 4px;">{{ tpl.name }}</p>
-              <p class="break-keep word-break-keep-all text-base" style="color: #64748b; margin: 0 0 8px; line-height: 1.5;">{{ tpl.description }}</p>
-              <p class="break-keep word-break-keep-all text-base" style="color: #94a3b8; margin: 0 0 12px;">{{ tpl.hint }}</p>
+              <p class="text-base font-semibold" style="color: var(--color-ink); margin: 0 0 4px;">{{ tpl.name }}</p>
+              <p class="break-keep word-break-keep-all text-base" style="color: var(--color-ink-faint); margin: 0 0 8px; line-height: 1.5;">{{ tpl.description }}</p>
+              <p class="break-keep word-break-keep-all text-base" style="color: var(--color-ink-muted); margin: 0 0 12px;">{{ tpl.hint }}</p>
               <button
                 class="text-base mt-auto"
-                style="padding: 0; border: none; background: none; color: #2563eb; cursor: pointer; text-align: left; text-decoration: underline; text-underline-offset: 2px;"
+                style="padding: 0; border: none; background: none; color: var(--color-brand); cursor: pointer; text-align: left; text-decoration: underline; text-underline-offset: 2px;"
                 :disabled="dlTemplateId === tpl.id"
                 @click.stop="dlScoreTemplate(tpl)">
                 {{ dlTemplateId === tpl.id ? '다운로드 중…' : '점수 기준 샘플 ↓' }}
@@ -146,47 +144,47 @@
           </div>
 
           <!-- ── 구분선 ────────────────────────────────────────── -->
-          <hr style="margin: 0 0 20px; border: none; border-top: 1px solid #e2e8f0;" />
+          <hr style="margin: 0 0 20px; border: none; border-top: 1px solid var(--color-line);" />
 
           <!-- ── 2. 세부 설정 폼 ──────────────────────────────── -->
-          <p class="text-base font-semibold mb-3" style="color: #1e293b;">세부 설정</p>
+          <p class="text-base font-semibold mb-3" style="color: var(--color-ink);">세부 설정</p>
           <div class="space-y-3">
             <div>
-              <label class="block text-base font-medium mb-1.5" style="color: #64748b;">전형요소 이름 <span style="color: #ef4444;">*</span></label>
+              <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">전형요소 이름 <span style="color: var(--color-danger);">*</span></label>
               <input v-model="newArea.name" type="text"
                      class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                     style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 12px; box-sizing: border-box;" />
+                     style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;" />
             </div>
             <div>
-              <label class="block text-base font-medium mb-1.5" style="color: #64748b;">만점(반영 비율) <span style="color: #ef4444;">*</span></label>
+              <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">만점(반영 비율) <span style="color: var(--color-danger);">*</span></label>
               <input v-model="newArea.max_score_display" type="number" step="0.00001"
                      class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                     style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 12px; box-sizing: border-box;" />
+                     style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;" />
             </div>
             <div>
-              <label class="block text-base font-medium mb-1.5" style="color: #64748b;">점수 산출 방식 <span style="color: #ef4444;">*</span></label>
+              <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">점수 산출 방식 <span style="color: var(--color-danger);">*</span></label>
               <select v-model="newArea.calc_type"
                       class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                      style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 12px;">
+                      style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px;">
                 <option value="NUMERIC">수치형 입력</option>
                 <option value="CATEGORY">선택형 입력</option>
                 <option value="MANUAL">점수 직접 입력</option>
               </select>
             </div>
             <div>
-              <label class="block text-base font-medium mb-1.5" style="color: #64748b;">데이터 조회 기준 <span style="color: #ef4444;">*</span></label>
+              <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">데이터 조회 기준 <span style="color: var(--color-danger);">*</span></label>
               <select v-model="newArea.lookup_scope"
                       class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                      style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 12px;">
+                      style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px;">
                 <option value="SIMPLE">기본 조회</option>
                 <option value="COMPOSITE">대학별 환산점수 조회</option>
               </select>
             </div>
             <div v-if="newArea.calc_type === 'NUMERIC'">
-              <label class="block text-base font-medium mb-1.5" style="color: #64748b;">구간 탐색 방향 <span style="color: #ef4444;">*</span></label>
+              <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">구간 탐색 방향 <span style="color: var(--color-danger);">*</span></label>
               <select v-model="newArea.match_mode"
                       class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                      style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 12px;">
+                      style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px;">
                 <option value="">선택하세요</option>
                 <option value="UPPER">▲ 기준값 이상(클수록 만점)</option>
                 <option value="LOWER">▼ 기준값 이하(작을수록 만점)</option>
@@ -194,67 +192,67 @@
               </select>
             </div>
             <div v-if="newArea.calc_type === 'CATEGORY'">
-              <label class="block text-base font-medium mb-1.5" style="color: #64748b;">복수 활동 처리 방식 <span style="color: #ef4444;">*</span></label>
+              <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">복수 활동 처리 방식 <span style="color: var(--color-danger);">*</span></label>
               <select v-model="newArea.category_agg"
                       class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                      style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 12px;">
+                      style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px;">
                 <option value="">선택하세요</option>
                 <option value="SUM">중복 선택 가능 (점수 합산)</option>
                 <option value="MAX">최대 1개만 인정 (최고점 반영)</option>
               </select>
             </div>
             <div v-if="newArea.calc_type === 'NUMERIC'">
-              <label class="block text-base font-medium mb-1.5" style="color: #64748b;">기준값 단위 <span style="color: #94a3b8;">(선택)</span></label>
+              <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">기준값 단위 <span style="color: var(--color-ink-muted);">(선택)</span></label>
               <input v-model="newArea.unit" type="text" placeholder="예: 시간, 등급 (선택)"
                      class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                     style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 12px; box-sizing: border-box;" />
+                     style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;" />
             </div>
             <div class="flex items-center gap-2">
               <input v-model="newArea.teacher_editable" type="checkbox" id="te" class="accent-blue-600 w-4 h-4" />
-              <label for="te" class="text-base" style="color: #475569;">담임교사 입력 허용</label>
+              <label for="te" class="text-base" style="color: var(--color-ink-soft);">담임교사 입력 허용</label>
             </div>
-            <p v-if="addError" class="text-base" style="color: #ef4444;">{{ addError }}</p>
+            <p v-if="addError" class="text-base" style="color: var(--color-danger);">{{ addError }}</p>
             <div class="flex gap-2 pt-1">
-              <button
+              <button data-role="primary"
                   class="text-base font-semibold rounded-lg"
-                  style="padding: 8px 18px; border: none; background: #2563eb; color: white; cursor: pointer;"
+                  style="padding: 8px 18px; cursor: pointer;"
                   :disabled="savingArea"
                   @click="addArea">저장</button>
-              <button
+              <button data-role="secondary"
                   class="text-base rounded-lg"
-                  style="padding: 8px 18px; border: 1px solid #e2e8f0; background: white; color: #64748b; cursor: pointer;"
+                  style="padding: 8px 18px; cursor: pointer;"
                   @click="showAddForm = false">취소</button>
             </div>
           </div>
 
           <!-- ── 구분선 + 유형 안내 (참고용) ──────────────────── -->
-          <hr style="margin: 24px 0; border: none; border-top: 1px solid #e2e8f0;" />
+          <hr style="margin: 24px 0; border: none; border-top: 1px solid var(--color-line);" />
 
-          <p class="text-base font-semibold mb-3" style="color: #1e293b;">유형 안내</p>
+          <p class="text-base font-semibold mb-3" style="color: var(--color-ink);">유형 안내</p>
 
           <!-- 점수 산출 방식 -->
-          <p class="text-base font-medium mb-2" style="color: #64748b;">점수 산출 방식</p>
+          <p class="text-base font-medium mb-2" style="color: var(--color-ink-faint);">점수 산출 방식</p>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
             <div v-for="d in CALC_TYPE_DESCS" :key="d.key"
-                 class="rounded-lg text-base"
-                 style="padding: 12px 14px; background: #f8fafc; border: 1px solid #e2e8f0;">
-              <p class="font-semibold" style="color: #1e293b; margin: 0 0 4px;">{{ d.label }}</p>
-              <p style="color: #64748b; margin: 0; line-height: 1.5;">{{ d.desc }}</p>
+                 class="tile-flat rounded-lg text-base"
+                 style="padding: 12px 14px; border: 1px solid var(--color-line);">
+              <p class="font-semibold" style="color: var(--color-ink); margin: 0 0 4px;">{{ d.label }}</p>
+              <p style="color: var(--color-ink-faint); margin: 0; line-height: 1.5;">{{ d.desc }}</p>
             </div>
           </div>
 
           <!-- 데이터 조회 기준 -->
-          <p class="text-base font-medium mb-2" style="color: #64748b;">데이터 조회 기준</p>
+          <p class="text-base font-medium mb-2" style="color: var(--color-ink-faint);">데이터 조회 기준</p>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
             <div v-for="d in LOOKUP_SCOPE_DESCS" :key="d.key"
-                 class="rounded-lg text-base"
-                 style="padding: 12px 14px; background: #f8fafc; border: 1px solid #e2e8f0;">
-              <p class="font-semibold" style="color: #1e293b; margin: 0 0 4px;">{{ d.label }}</p>
-              <p style="color: #64748b; margin: 0; line-height: 1.5;">{{ d.desc }}</p>
+                 class="tile-flat rounded-lg text-base"
+                 style="padding: 12px 14px; border: 1px solid var(--color-line);">
+              <p class="font-semibold" style="color: var(--color-ink); margin: 0 0 4px;">{{ d.label }}</p>
+              <p style="color: var(--color-ink-faint); margin: 0; line-height: 1.5;">{{ d.desc }}</p>
             </div>
           </div>
 
-          <div class="rounded-lg text-base" style="padding: 10px 14px; background: #fffbeb; border: 1px solid #fcd34d; color: #92400e;">
+          <div class="rounded-lg text-base" style="padding: 10px 14px; background: var(--color-caution-soft); border: 1px solid var(--color-caution-line-strong); color: var(--color-caution-ink);">
             ⚠ 전형요소 등록 후에는 이름과 담임교사 입력 허용 여부만 변경할 수 있습니다.
           </div>
         </div>
@@ -265,38 +263,38 @@
           <!-- 선택된 전형요소 헤더 -->
           <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
             <div class="flex items-center gap-2 min-w-0 flex-wrap">
-              <h3 class="text-lg font-semibold" style="color: #1e293b; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ selected.name }}</h3>
+              <h3 class="text-lg font-semibold" style="color: var(--color-ink); margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ selected.name }}</h3>
               <span class="text-base font-medium flex-shrink-0"
-                style="padding: 3px 12px; background: #f1f5f9; color: #475569; border-radius: 999px;">{{ calcTypeLabel(selected.calc_type) }}</span>
+                style="padding: 3px 12px; background: var(--color-surface-muted); color: var(--color-ink-soft); border-radius: 999px;">{{ calcTypeLabel(selected.calc_type) }}</span>
               <span class="text-base font-medium flex-shrink-0"
-                style="padding: 3px 12px; background: #f1f5f9; color: #475569; border-radius: 999px;">{{ lookupScopeLabel(selected.lookup_scope) }}</span>
+                style="padding: 3px 12px; background: var(--color-surface-muted); color: var(--color-ink-soft); border-radius: 999px;">{{ lookupScopeLabel(selected.lookup_scope) }}</span>
             </div>
           </div>
 
           <!-- 기본 정보 카드 -->
-          <div class="rounded-xl mb-5"
-            style="padding: 18px 20px; background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04);">
+          <div class="panel rounded-xl mb-5"
+            style="padding: 18px 20px;">
             <div class="flex flex-wrap gap-x-8 gap-y-2">
-              <span class="text-base"><span class="font-medium mr-2" style="color: #94a3b8;">만점</span><span style="color: #1e293b;">{{ displayScore(selected.max_score) }}점</span></span>
-              <span class="text-base"><span class="font-medium mr-2" style="color: #94a3b8;">조회 기준</span><span style="color: #1e293b;">{{ lookupScopeLabel(selected.lookup_scope) }}</span></span>
-              <span class="text-base"><span class="font-medium mr-2" style="color: #94a3b8;">계산 유형</span><span style="color: #1e293b;">{{ calcTypeLabel(selected.calc_type) }}</span></span>
-              <span v-if="selected.calc_type === 'NUMERIC'" class="text-base"><span class="font-medium mr-2" style="color: #94a3b8;">탐색 방향</span><span style="color: #1e293b;">{{ matchModeLabel(selected.match_mode) }}</span></span>
-              <span v-if="selected.calc_type === 'CATEGORY'" class="text-base"><span class="font-medium mr-2" style="color: #94a3b8;">범주 집계</span><span style="color: #1e293b;">{{ categoryAggLabel(selected.category_agg) }}</span></span>
-              <span class="text-base"><span class="font-medium mr-2" style="color: #94a3b8;">담임교사 입력</span><span style="color: #1e293b;">{{ selected.teacher_editable ? '허용' : '불가' }}</span></span>
+              <span class="text-base"><span class="font-medium mr-2" style="color: var(--color-ink-muted);">만점</span><span style="color: var(--color-ink);">{{ displayScore(selected.max_score) }}점</span></span>
+              <span class="text-base"><span class="font-medium mr-2" style="color: var(--color-ink-muted);">조회 기준</span><span style="color: var(--color-ink);">{{ lookupScopeLabel(selected.lookup_scope) }}</span></span>
+              <span class="text-base"><span class="font-medium mr-2" style="color: var(--color-ink-muted);">계산 유형</span><span style="color: var(--color-ink);">{{ calcTypeLabel(selected.calc_type) }}</span></span>
+              <span v-if="selected.calc_type === 'NUMERIC'" class="text-base"><span class="font-medium mr-2" style="color: var(--color-ink-muted);">탐색 방향</span><span style="color: var(--color-ink);">{{ matchModeLabel(selected.match_mode) }}</span></span>
+              <span v-if="selected.calc_type === 'CATEGORY'" class="text-base"><span class="font-medium mr-2" style="color: var(--color-ink-muted);">범주 집계</span><span style="color: var(--color-ink);">{{ categoryAggLabel(selected.category_agg) }}</span></span>
+              <span class="text-base"><span class="font-medium mr-2" style="color: var(--color-ink-muted);">담임교사 입력</span><span style="color: var(--color-ink);">{{ selected.teacher_editable ? '허용' : '불가' }}</span></span>
             </div>
-            <p class="text-base" style="color: #94a3b8; margin: 0; padding-top: 12px; border-top: 1px solid #f1f5f9;">
+            <p class="text-base" style="color: var(--color-ink-muted); margin: 0; padding-top: 12px; border-top: 1px solid var(--color-line-soft);">
               전형요소 등록 후에는 이름과 담임교사 입력 허용 여부만 변경할 수 있습니다.
             </p>
           </div>
 
           <!-- 서브탭 -->
-          <div class="flex mb-5" style="border-bottom: 1px solid #e2e8f0;">
+          <div class="flex mb-5" style="border-bottom: 1px solid var(--color-line);">
             <button v-if="selected.calc_type !== 'MANUAL'"
               class="text-base font-medium transition-colors"
               style="padding: 10px 20px; border: none; background: none; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px;"
               :style="{
-                borderBottomColor: activeTab === 'score' ? '#2563eb' : 'transparent',
-                color: activeTab === 'score' ? '#2563eb' : '#64748b',
+                borderBottomColor: activeTab === 'score' ? 'var(--color-brand)' : 'transparent',
+                color: activeTab === 'score' ? 'var(--color-brand)' : 'var(--color-ink-faint)',
                 fontWeight: activeTab === 'score' ? '600' : '400',
               }"
               @click="activeTab = 'score'">점수 기준</button>
@@ -304,8 +302,8 @@
               class="text-base font-medium transition-colors"
               style="padding: 10px 20px; border: none; background: none; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px;"
               :style="{
-                borderBottomColor: activeTab === 'base' ? '#2563eb' : 'transparent',
-                color: activeTab === 'base' ? '#2563eb' : '#64748b',
+                borderBottomColor: activeTab === 'base' ? 'var(--color-brand)' : 'transparent',
+                color: activeTab === 'base' ? 'var(--color-brand)' : 'var(--color-ink-faint)',
                 fontWeight: activeTab === 'base' ? '600' : '400',
               }"
               @click="activeTab = 'base'">기초 데이터</button>
@@ -316,15 +314,15 @@
             <HelpBox class="mb-4" storage-key="areas-score" :title="HELP_SCORE.title" :intro="HELP_SCORE.intro" :items="HELP_SCORE.items" />
             <!-- 양식 예시 -->
             <div class="rounded-xl mb-4"
-              style="padding: 16px 18px; background: #eff6ff; border: 1px solid #bfdbfe;">
-              <p class="text-base font-semibold mb-3" style="color: #1d4ed8;">양식 예시 — {{ scoreEx.desc }}</p>
+              style="padding: 16px 18px; background: var(--color-brand-soft); border: 1px solid var(--color-brand-line);">
+              <p class="text-base font-semibold mb-3" style="color: var(--color-brand-strong);">양식 예시 — {{ scoreEx.desc }}</p>
               <div class="overflow-x-auto">
                 <table style="border-collapse: collapse;">
                   <thead>
                     <tr>
                       <th v-for="hd in scoreEx.headers" :key="hd"
                         class="text-base font-semibold text-left whitespace-nowrap"
-                        style="padding: 8px 14px; background: #bfdbfe; border: 1px solid #93c5fd; color: #1d4ed8;">{{ hd }}</th>
+                        style="padding: 8px 14px; background: var(--color-brand-line); border: 1px solid var(--color-brand-line-strong); color: var(--color-brand-strong);">{{ hd }}</th>
                       <th style="background: transparent; padding: 8px 14px;"></th>
                     </tr>
                   </thead>
@@ -332,17 +330,17 @@
                     <tr v-for="(row, i) in scoreEx.rows" :key="i">
                       <td v-for="(cell, j) in row" :key="j"
                         class="text-base whitespace-nowrap"
-                        style="padding: 7px 14px; border: 1px solid #bfdbfe; color: #1e293b;">{{ cell }}</td>
-                      <td class="text-base whitespace-nowrap" style="padding: 7px 14px 7px 20px; color: #94a3b8;">{{ scoreEx.rowDescs[i] }}</td>
+                        style="padding: 7px 14px; border: 1px solid var(--color-brand-line); color: var(--color-ink);">{{ cell }}</td>
+                      <td class="text-base whitespace-nowrap" style="padding: 7px 14px 7px 20px; color: var(--color-ink-muted);">{{ scoreEx.rowDescs[i] }}</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
             </div>
-            <p class="text-base mb-2" :class="selected.lookup_scope === 'COMPOSITE' ? 'mb-1' : 'mb-4'" style="color: #64748b;">
+            <p class="text-base mb-2" :class="selected.lookup_scope === 'COMPOSITE' ? 'mb-1' : 'mb-4'" style="color: var(--color-ink-faint);">
               기준값·점수는 실제 값으로 작성 (예: 1.25, 30.5 / 소수점 최대 5자리)
             </p>
-            <p v-if="selected.lookup_scope === 'COMPOSITE'" class="text-base mb-4" style="color: #2563eb;">
+            <p v-if="selected.lookup_scope === 'COMPOSITE'" class="text-base mb-4" style="color: var(--color-brand);">
               대학명·모집단위명을 비워두면 모든 대학에 공통 적용됩니다.
             </p>
 
@@ -363,12 +361,12 @@
               @highlight="onDemoHighlight" />
 
             <!-- 점수 기준 목록 -->
-            <div class="mt-5 rounded-xl overflow-hidden"
-              style="background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04); max-height: 400px; overflow-x: auto; overflow-y: auto;">
-              <p v-if="scoreLoadError" class="text-base text-center" style="padding: 32px; color: #ef4444;">
+            <div class="panel mt-5 rounded-xl overflow-hidden"
+              style="max-height: 400px; overflow-x: auto; overflow-y: auto;">
+              <p v-if="scoreLoadError" class="text-base text-center" style="padding: 32px; color: var(--color-danger);">
                 점수 기준을 불러오지 못했습니다: {{ scoreLoadError }}
               </p>
-              <p v-else-if="scorePage.rows.length === 0" class="text-base text-center" style="padding: 32px; color: #94a3b8;">
+              <p v-else-if="scorePage.rows.length === 0" class="text-base text-center" style="padding: 32px; color: var(--color-ink-muted);">
                 등록된 점수 기준 없음
               </p>
               <table v-else class="w-full" style="border-collapse: collapse; table-layout: fixed;" :style="selected.lookup_scope === 'COMPOSITE' ? 'min-width: 660px' : 'min-width: 300px'">
@@ -385,50 +383,50 @@
                   </template>
                 </colgroup>
                 <thead style="position: sticky; top: 0; z-index: 1;">
-                  <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;">
-                    <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: #475569;">
+                  <tr style="background: var(--color-surface-sunken); border-bottom: 1px solid var(--color-line);">
+                    <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">
                       <template v-if="selected.calc_type === 'NUMERIC'">기준값<span v-if="selected.unit"> ({{ selected.unit }})</span></template>
                       <template v-else>범주</template>
                     </th>
-                    <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: #475569;">점수 (점)</th>
+                    <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">점수 (점)</th>
                     <template v-if="selected.lookup_scope === 'COMPOSITE'">
-                      <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: #475569;">대학명</th>
-                      <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: #475569;">모집단위명</th>
+                      <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">대학명</th>
+                      <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">모집단위명</th>
                     </template>
                   </tr>
                 </thead>
                 <tbody>
                   <tr v-for="(row, i) in scorePage.rows" :key="i"
                     :style="{
-                      background: isDemoHighlighted(row) ? '#fefce8' : (i % 2 === 1 ? '#f8fafc' : 'white'),
-                      borderBottom: '1px solid #f1f5f9',
+                      background: isDemoHighlighted(row) ? 'var(--color-yellow-soft)' : (i % 2 === 1 ? 'var(--color-surface-sunken)' : 'var(--color-surface)'),
+                      borderBottom: '1px solid var(--color-line-soft)',
                       fontWeight: isDemoHighlighted(row) ? '600' : '400',
                     }">
-                    <td class="text-base" style="padding: 11px 18px; color: #1e293b;">
+                    <td class="text-base" style="padding: 11px 18px; color: var(--color-ink);">
                       {{ selected.calc_type === 'NUMERIC' ? row.threshold : row.category }}
                     </td>
-                    <td class="text-base" style="padding: 11px 18px; color: #1e293b;">{{ row.score }}</td>
+                    <td class="text-base" style="padding: 11px 18px; color: var(--color-ink);">{{ row.score }}</td>
                     <template v-if="selected.lookup_scope === 'COMPOSITE'">
-                      <td class="text-base" style="padding: 11px 18px; color: #1e293b;">{{ row.univ_name }}</td>
-                      <td class="text-base" style="padding: 11px 18px; color: #1e293b;">{{ row.track_name }}</td>
+                      <td class="text-base" style="padding: 11px 18px; color: var(--color-ink);">{{ row.univ_name }}</td>
+                      <td class="text-base" style="padding: 11px 18px; color: var(--color-ink);">{{ row.track_name }}</td>
                     </template>
                   </tr>
                 </tbody>
               </table>
             </div>
             <div v-if="scorePage.total > 0" class="mt-4 flex items-center justify-center gap-4">
-              <button
+              <button data-role="secondary"
                 class="text-base rounded-lg disabled:opacity-40 disabled:cursor-not-allowed"
-                style="padding: 8px 18px; border: 1px solid #e2e8f0; background: white; color: #475569; cursor: pointer;"
+                style="padding: 8px 18px; cursor: pointer;"
                 :disabled="scorePage.page <= 1"
                 @click="loadScoreRows(scorePage.page - 1)">&lt; 이전</button>
-              <span class="text-base" style="color: #64748b;">
+              <span class="text-base" style="color: var(--color-ink-faint);">
                 {{ scorePage.page }} / {{ Math.ceil(scorePage.total / scorePage.per_page) }} 페이지
                 (총 {{ scorePage.total }}행)
               </span>
-              <button
+              <button data-role="secondary"
                 class="text-base rounded-lg disabled:opacity-40 disabled:cursor-not-allowed"
-                style="padding: 8px 18px; border: 1px solid #e2e8f0; background: white; color: #475569; cursor: pointer;"
+                style="padding: 8px 18px; cursor: pointer;"
                 :disabled="scorePage.page >= Math.ceil(scorePage.total / scorePage.per_page)"
                 @click="loadScoreRows(scorePage.page + 1)">다음 &gt;</button>
             </div>
@@ -439,28 +437,28 @@
             <HelpBox class="mb-4" storage-key="areas-base" :title="HELP_BASE.title" :intro="HELP_BASE.intro" :items="HELP_BASE.items" />
             <!-- 양식 예시 -->
             <div class="rounded-xl mb-4"
-              style="padding: 16px 18px; background: #eff6ff; border: 1px solid #bfdbfe;">
-              <p class="text-base font-semibold mb-3" style="color: #1d4ed8;">양식 예시 — {{ baseEx.desc }}</p>
+              style="padding: 16px 18px; background: var(--color-brand-soft); border: 1px solid var(--color-brand-line);">
+              <p class="text-base font-semibold mb-3" style="color: var(--color-brand-strong);">양식 예시 — {{ baseEx.desc }}</p>
               <div class="overflow-x-auto">
                 <table style="border-collapse: collapse;">
                   <thead>
                     <tr>
                       <th v-for="hd in baseEx.headers" :key="hd"
                         class="text-base font-semibold text-left whitespace-nowrap"
-                        style="padding: 8px 14px; background: #bfdbfe; border: 1px solid #93c5fd; color: #1d4ed8;">{{ hd }}</th>
+                        style="padding: 8px 14px; background: var(--color-brand-line); border: 1px solid var(--color-brand-line-strong); color: var(--color-brand-strong);">{{ hd }}</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr v-for="(row, i) in baseEx.rows" :key="i">
                       <td v-for="(cell, j) in row" :key="j"
                         class="text-base whitespace-nowrap"
-                        style="padding: 7px 14px; border: 1px solid #bfdbfe; color: #1e293b;">{{ cell }}</td>
+                        style="padding: 7px 14px; border: 1px solid var(--color-brand-line); color: var(--color-ink);">{{ cell }}</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
             </div>
-            <p class="text-base mb-4" style="color: #64748b;">
+            <p class="text-base mb-4" style="color: var(--color-ink-faint);">
               <template v-if="baseStudentType === 'enrolled'">학년·반·번호로 재학생을 찾아 값을 등록합니다.</template>
               <template v-else>학생코드로 졸업생을 찾아 값을 등록합니다.</template>
               소수점 최대 5자리까지 지원합니다.
@@ -478,13 +476,13 @@
             <div v-if="selected.lookup_scope === 'COMPOSITE'"
                  v-show="baseStudentType === 'enrolled'"
                  class="mt-3 flex flex-wrap gap-2">
-              <label class="text-base rounded-lg cursor-pointer"
-                style="padding: 9px 16px; border: 1px solid #e2e8f0; background: white; color: #475569;">
+              <label data-role="secondary" class="text-base rounded-lg cursor-pointer"
+                style="padding: 9px 16px;">
                 대교협 석차연명부
                 <input type="file" accept=".xlsx" class="hidden" @change="onExternalFile('daegyo', $event)" />
               </label>
-              <label class="text-base rounded-lg cursor-pointer"
-                style="padding: 9px 16px; border: 1px solid #e2e8f0; background: white; color: #475569;">
+              <label data-role="secondary" class="text-base rounded-lg cursor-pointer"
+                style="padding: 9px 16px;">
                 유니브 석차연명부
                 <input type="file" accept=".xls" class="hidden" @change="onExternalFile('univ', $event)" />
               </label>
@@ -497,7 +495,7 @@
             <div v-if="selected.lookup_scope === 'COMPOSITE'"
                  v-show="baseStudentType === 'enrolled'"
                  class="mt-3 rounded-lg text-base"
-                 style="padding: 10px 14px; background: #fffbeb; border: 1px solid #fcd34d; color: #92400e;">
+                 style="padding: 10px 14px; background: var(--color-caution-soft); border: 1px solid var(--color-caution-line-strong); color: var(--color-caution-ink);">
               석차연명부를 가져오면 파일에 들어 있는 <strong>대학·모집단위가 자동으로 생성</strong>됩니다.
               파일을 잘못 골랐다면 올바른 파일을 다시 올리는 것만으로는 지워지지 않으므로,
               <strong>대학 설정</strong> 탭에서 잘못 생긴 모집단위(또는 대학)를 삭제하십시오.
@@ -509,12 +507,12 @@
             <ImportResultBox v-if="baseResult" :result="baseResult" class="mt-3" />
 
             <!-- 기초 데이터 목록 -->
-            <div class="mt-5 rounded-xl overflow-hidden"
-              style="background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04); max-height: 400px; overflow-x: auto; overflow-y: auto;">
-              <p v-if="baseLoadError" class="text-base text-center" style="padding: 32px; color: #ef4444;">
+            <div class="panel mt-5 rounded-xl overflow-hidden"
+              style="max-height: 400px; overflow-x: auto; overflow-y: auto;">
+              <p v-if="baseLoadError" class="text-base text-center" style="padding: 32px; color: var(--color-danger);">
                 기초 데이터를 불러오지 못했습니다: {{ baseLoadError }}
               </p>
-              <p v-else-if="basePage.rows.length === 0" class="text-base text-center" style="padding: 32px; color: #94a3b8;">
+              <p v-else-if="basePage.rows.length === 0" class="text-base text-center" style="padding: 32px; color: var(--color-ink-muted);">
                 등록된 기초 데이터 없음
               </p>
               <table v-else class="w-full" style="border-collapse: collapse; table-layout: fixed;" :style="selected.lookup_scope === 'COMPOSITE' ? 'min-width: 680px' : 'min-width: 360px'">
@@ -529,43 +527,43 @@
                   <col v-else>
                 </colgroup>
                 <thead style="position: sticky; top: 0; z-index: 1;">
-                  <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;">
-                    <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: #475569;">학생코드</th>
-                    <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: #475569;">이름</th>
-                    <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: #475569;">값</th>
+                  <tr style="background: var(--color-surface-sunken); border-bottom: 1px solid var(--color-line);">
+                    <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">학생코드</th>
+                    <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">이름</th>
+                    <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">값</th>
                     <template v-if="selected.lookup_scope === 'COMPOSITE'">
-                      <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: #475569;">대학명</th>
-                      <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: #475569;">모집단위명</th>
+                      <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">대학명</th>
+                      <th class="text-base font-semibold text-left" style="padding: 13px 18px; color: var(--color-ink-soft);">모집단위명</th>
                     </template>
                   </tr>
                 </thead>
                 <tbody>
                   <tr v-for="(row, i) in basePage.rows" :key="i"
-                    :style="{ background: i % 2 === 1 ? '#f8fafc' : 'white', borderBottom: '1px solid #f1f5f9' }">
-                    <td class="text-base font-mono" style="padding: 11px 18px; color: #475569;">{{ row.student_code }}</td>
-                    <td class="text-base" style="padding: 11px 18px; color: #1e293b;">{{ row.name }}</td>
-                    <td class="text-base" style="padding: 11px 18px; color: #1e293b;">{{ row.value }}</td>
+                    :style="{ background: i % 2 === 1 ? 'var(--color-surface-sunken)' : 'var(--color-surface)', borderBottom: '1px solid var(--color-line-soft)' }">
+                    <td class="text-base font-mono" style="padding: 11px 18px; color: var(--color-ink-soft);">{{ row.student_code }}</td>
+                    <td class="text-base" style="padding: 11px 18px; color: var(--color-ink);">{{ row.name }}</td>
+                    <td class="text-base" style="padding: 11px 18px; color: var(--color-ink);">{{ row.value }}</td>
                     <template v-if="selected.lookup_scope === 'COMPOSITE'">
-                      <td class="text-base" style="padding: 11px 18px; color: #1e293b;">{{ row.univ_name }}</td>
-                      <td class="text-base" style="padding: 11px 18px; color: #1e293b;">{{ row.track_name }}</td>
+                      <td class="text-base" style="padding: 11px 18px; color: var(--color-ink);">{{ row.univ_name }}</td>
+                      <td class="text-base" style="padding: 11px 18px; color: var(--color-ink);">{{ row.track_name }}</td>
                     </template>
                   </tr>
                 </tbody>
               </table>
             </div>
             <div v-if="basePage.total > 0" class="mt-4 flex items-center justify-center gap-4">
-              <button
+              <button data-role="secondary"
                 class="text-base rounded-lg disabled:opacity-40 disabled:cursor-not-allowed"
-                style="padding: 8px 18px; border: 1px solid #e2e8f0; background: white; color: #475569; cursor: pointer;"
+                style="padding: 8px 18px; cursor: pointer;"
                 :disabled="basePage.page <= 1"
                 @click="loadBaseRows(basePage.page - 1)">&lt; 이전</button>
-              <span class="text-base" style="color: #64748b;">
+              <span class="text-base" style="color: var(--color-ink-faint);">
                 {{ basePage.page }} / {{ Math.ceil(basePage.total / basePage.per_page) }} 페이지
                 (총 {{ basePage.total }}행)
               </span>
-              <button
+              <button data-role="secondary"
                 class="text-base rounded-lg disabled:opacity-40 disabled:cursor-not-allowed"
-                style="padding: 8px 18px; border: 1px solid #e2e8f0; background: white; color: #475569; cursor: pointer;"
+                style="padding: 8px 18px; cursor: pointer;"
                 :disabled="basePage.page >= Math.ceil(basePage.total / basePage.per_page)"
                 @click="loadBaseRows(basePage.page + 1)">다음 &gt;</button>
             </div>
@@ -574,7 +572,7 @@
 
         <!-- 비어있는 상태 -->
         <div v-else class="flex items-center justify-center" style="height: 240px;">
-          <p class="text-base text-center" style="color: #94a3b8;">
+          <p class="text-base text-center" style="color: var(--color-ink-muted);">
             왼쪽에서 전형요소를 선택하면<br class="hidden md:block" />학교장추천전형의 영역별 반영비율과 만점을 관리할 수 있습니다.
           </p>
         </div>
@@ -589,59 +587,59 @@
   <Teleport to="body">
     <div v-if="extModal.open"
          class="fixed inset-0 z-50 flex items-center justify-center"
-         style="background: rgba(0,0,0,0.35);">
-      <div class="bg-white flex flex-col"
-        style="border-radius: 14px; box-shadow: 0 8px 32px rgba(0,0,0,0.15); width: 85vw; height: 85vh; max-height: 90vh; overflow-y: auto; padding: 1.75rem;">
-        <h3 class="text-lg font-semibold mb-1" style="color: #1e293b;">{{ extModal.title }}</h3>
-        <p class="text-base" :class="extModal.headerInfo ? 'mb-2' : 'mb-5'" style="color: #475569;">{{ extModal.fileName }}</p>
-        <p v-if="extModal.headerInfo" class="text-base mb-5"
-          style="color: #475569; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; word-break: break-all;">
+         style="background: var(--color-scrim);">
+      <div class="bg-surface flex flex-col"
+        style="border-radius: 14px; box-shadow: var(--shadow-popover); width: 85vw; height: 85vh; max-height: 90vh; overflow-y: auto; padding: 1.75rem;">
+        <h3 class="text-lg font-semibold mb-1" style="color: var(--color-ink);">{{ extModal.title }}</h3>
+        <p class="text-base" :class="extModal.headerInfo ? 'mb-2' : 'mb-5'" style="color: var(--color-ink-soft);">{{ extModal.fileName }}</p>
+        <p v-if="extModal.headerInfo" class="tile-flat text-base mb-5"
+          style="color: var(--color-ink-soft); border: 1px solid var(--color-line); border-radius: 8px; padding: 10px 14px; word-break: break-all;">
           {{ extModal.headerInfo }}
         </p>
 
         <div class="space-y-4 mb-5">
           <div>
-            <label class="block text-base font-medium mb-1.5" style="color: #64748b;">대학명 <span style="color: #ef4444;">*</span></label>
+            <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">대학명 <span style="color: var(--color-danger);">*</span></label>
             <input v-model="extModal.univName" type="text"
               class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-              style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
+              style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
               placeholder="예: 서울대학교" />
           </div>
           <div>
-            <label class="block text-base font-medium mb-1.5" style="color: #64748b;">모집단위명 <span style="color: #ef4444;">*</span></label>
+            <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">모집단위명 <span style="color: var(--color-danger);">*</span></label>
             <div class="flex gap-2 mb-1.5">
-              <button v-for="p in TRACK_PRESETS" :key="p" type="button"
+              <button data-role="secondary" v-for="p in TRACK_PRESETS" :key="p" type="button"
                 class="text-base rounded-lg"
-                style="padding: 6px 14px; border: 1px solid #e2e8f0; background: #f8fafc; color: #475569; cursor: pointer;"
+                style="padding: 6px 14px; cursor: pointer;"
                 @click="extModal.trackName = p">{{ p }}</button>
             </div>
             <input v-model="extModal.trackName" type="text"
               class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-              style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
+              style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
               placeholder="예: 자연계열" />
           </div>
         </div>
 
         <div class="mb-5">
-          <p class="text-base mb-2" style="color: #64748b;">
+          <p class="text-base mb-2" style="color: var(--color-ink-faint);">
             미리보기 (상위 {{ extModal.preview.length }}행 / 총 {{ extModal.total }}행)
           </p>
-          <div class="rounded-xl overflow-hidden" style="border: 1px solid #e2e8f0;">
+          <div class="rounded-xl overflow-hidden" style="border: 1px solid var(--color-line);">
             <div class="overflow-x-auto">
               <table class="w-full" style="border-collapse: collapse;">
                 <thead>
-                  <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;">
+                  <tr style="background: var(--color-surface-sunken); border-bottom: 1px solid var(--color-line);">
                     <th v-for="hd in ['학년','반','번호','이름', extModal.valueHeader]" :key="hd"
                       class="text-base font-semibold text-left whitespace-nowrap"
-                      style="padding: 11px 16px; color: #475569;">{{ hd }}</th>
+                      style="padding: 11px 16px; color: var(--color-ink-soft);">{{ hd }}</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr v-for="(row, i) in extModal.preview" :key="i"
-                    :style="{ background: i % 2 === 1 ? '#f8fafc' : 'white', borderBottom: '1px solid #f1f5f9' }">
+                    :style="{ background: i % 2 === 1 ? 'var(--color-surface-sunken)' : 'var(--color-surface)', borderBottom: '1px solid var(--color-line-soft)' }">
                     <td v-for="(cell, j) in row" :key="j"
                       class="text-base whitespace-nowrap"
-                      style="padding: 10px 16px; color: #1e293b;">{{ cell }}</td>
+                      style="padding: 10px 16px; color: var(--color-ink);">{{ cell }}</td>
                   </tr>
                 </tbody>
               </table>
@@ -649,16 +647,16 @@
           </div>
         </div>
 
-        <p v-if="extModal.error" class="text-base mb-4" style="color: #ef4444;">{{ extModal.error }}</p>
+        <p v-if="extModal.error" class="text-base mb-4" style="color: var(--color-danger);">{{ extModal.error }}</p>
 
         <div class="flex justify-end gap-2">
-          <button
+          <button data-role="secondary"
             class="text-base rounded-lg"
-            style="padding: 10px 20px; border: 1px solid #e2e8f0; background: white; color: #64748b; cursor: pointer;"
+            style="padding: 10px 20px; cursor: pointer;"
             @click="closeExtModal">취소</button>
-          <button
+          <button data-role="primary"
             class="text-base font-semibold rounded-lg disabled:opacity-50"
-            style="padding: 10px 20px; border: none; background: #2563eb; color: white; cursor: pointer;"
+            style="padding: 10px 20px; cursor: pointer;"
             :disabled="extModal.importing || !extModal.univName.trim() || !extModal.trackName.trim()"
             @click="doExtImport">
             {{ extModal.importing ? '가져오는 중…' : '가져오기' }}
@@ -1274,15 +1272,15 @@ const ExcelPanel = defineComponent({
       finally { uploading.value = false; evt.target.value = '' }
     }
 
-    const btnStyle = 'padding: 9px 16px; border: 1px solid #e2e8f0; background: white; color: #475569; border-radius: 8px; font-size: 16px; cursor: pointer;'
-    const uploadStyle = (up) => `padding: 9px 16px; border-radius: 8px; font-size: 16px; cursor: pointer; color: white; background: ${up ? '#94a3b8' : '#2563eb'};`
+    // 색은 data-role 이 정한다(styles/glass.css)
+    const btnStyle = 'padding: 9px 16px; border-radius: 8px; font-size: 16px; cursor: pointer;'
 
     return () => h('div', { class: 'space-y-2' }, [
       h('div', { class: 'flex flex-wrap gap-2 items-center' }, [
 
         // ── 기초 데이터: 재학생/졸업생 라디오
         ...(props.panel === 'base' ? [
-          h('label', { style: 'display: flex; align-items: center; gap: 6px; font-size: 16px; cursor: pointer; color: #475569;' }, [
+          h('label', { style: 'display: flex; align-items: center; gap: 6px; font-size: 16px; cursor: pointer; color: var(--color-ink-soft);' }, [
             h('input', {
               type: 'radio',
               name: `st-${props.areaId}`,
@@ -1292,7 +1290,7 @@ const ExcelPanel = defineComponent({
             }),
             '재학생',
           ]),
-          h('label', { style: 'display: flex; align-items: center; gap: 6px; font-size: 16px; cursor: pointer; color: #475569;' }, [
+          h('label', { style: 'display: flex; align-items: center; gap: 6px; font-size: 16px; cursor: pointer; color: var(--color-ink-soft);' }, [
             h('input', {
               type: 'radio',
               name: `st-${props.areaId}`,
@@ -1302,10 +1300,10 @@ const ExcelPanel = defineComponent({
             }),
             '졸업생',
           ]),
-          h('span', { style: 'color: #cbd5e1; user-select: none;' }, '|'),
+          h('span', { style: 'color: var(--color-ink-ghost); user-select: none;' }, '|'),
         ] : []),
 
-        h('button', { style: btnStyle, disabled: downloading.value, onClick: dlTemplate },
+        h('button', { 'data-role': 'secondary', style: btnStyle, disabled: downloading.value, onClick: dlTemplate },
         props.panel === "base"
             ? (props.studentType === 'enrolled'
                 ? '재학생 양식 다운로드'
@@ -1313,7 +1311,7 @@ const ExcelPanel = defineComponent({
             : '양식 다운로드'
         ),
 
-        h('label', { style: uploadStyle(uploading.value) }, [
+        h('label', { 'data-role': 'primary', 'data-busy': uploading.value ? '' : undefined, style: btnStyle }, [
           uploading.value
               ? '가져오는 중…'
               : props.panel === 'base'
@@ -1324,14 +1322,14 @@ const ExcelPanel = defineComponent({
           h('input', { type: 'file', accept: '.xlsx,.csv', style: 'display: none;', disabled: uploading.value, onChange: onFile }),
         ]),
 
-        h('span', { style: 'color: #cbd5e1; user-select: none;' }, '|'),
-        h('button', { style: btnStyle, disabled: downloading.value, onClick: dlExport }, '전체 목록 다운로드'),
+        h('span', { style: 'color: var(--color-ink-ghost); user-select: none;' }, '|'),
+        h('button', { 'data-role': 'secondary', style: btnStyle, disabled: downloading.value, onClick: dlExport }, '전체 목록 다운로드'),
       ]),
-      h('p', { style: 'font-size: 16px; color: #92400e;' },
+      h('p', { style: 'font-size: 16px; color: var(--color-caution-ink);' },
         props.panel === 'base'
           ? `※ 파일에 포함된 학생의 기초 데이터만 업데이트됩니다. 파일에 없는 학생의 데이터는 유지됩니다.`
           : '※ 가져오기 시 기존 점수 기준이 모두 교체됩니다.'),
-      err.value ? h('p', { style: 'font-size: 16px; color: #ef4444;' }, err.value) : null,
+      err.value ? h('p', { style: 'font-size: 16px; color: var(--color-danger);' }, err.value) : null,
     ])
   },
 })
@@ -1348,21 +1346,21 @@ const ImportResultBox = defineComponent({
       // 이름 불일치는 "행이 한 칸 밀린 파일"의 신호라 관리자가 반드시 봐야 한다.
       // amber 는 이 화면이 이미 쓰는 주의 색이다(위 '기존 점수 기준이 교체됩니다' 문구).
       const bgStyle = hasErrors
-        ? 'padding: 14px 18px; border-radius: 12px; border: 1px solid #fca5a5; background: #fef2f2;'
+        ? 'padding: 14px 18px; border-radius: 12px; border: 1px solid var(--color-danger-line-strong); background: var(--color-danger-soft);'
         : hasWarnings
-          ? 'padding: 14px 18px; border-radius: 12px; border: 1px solid #fcd34d; background: #fffbeb;'
-          : 'padding: 14px 18px; border-radius: 12px; border: 1px solid #86efac; background: #f0fdf4;'
-      const titleColor = hasErrors ? '#991b1b' : hasWarnings ? '#92400e' : '#15803d'
+          ? 'padding: 14px 18px; border-radius: 12px; border: 1px solid var(--color-caution-line-strong); background: var(--color-caution-soft);'
+          : 'padding: 14px 18px; border-radius: 12px; border: 1px solid var(--color-success-line-strong); background: var(--color-success-soft);'
+      const titleColor = hasErrors ? 'var(--color-danger-ink)' : hasWarnings ? 'var(--color-caution-ink)' : 'var(--color-success-strong)'
       const countStr = r.rows != null ? `${r.rows}건` : r.inserted != null ? `신규 ${r.inserted}명, 수정 ${r.updated}명` : ''
       return h('div', { style: bgStyle }, [
         h('p', { style: `font-size: 16px; font-weight: 600; margin: 0 0 4px; color: ${titleColor};` },
           hasErrors ? '오류 발생 — 가져오기 실패' : `완료 — ${countStr} 처리됨`),
         hasWarnings
-          ? h('ul', { style: 'font-size: 16px; color: #92400e; padding-left: 20px; margin: 0;' },
+          ? h('ul', { style: 'font-size: 16px; color: var(--color-caution-ink); padding-left: 20px; margin: 0;' },
               r.warnings.map((w, i) => h('li', { key: i }, w)))
           : null,
         hasErrors
-          ? h('ul', { style: 'font-size: 16px; color: #991b1b; padding-left: 20px; margin: 0;' },
+          ? h('ul', { style: 'font-size: 16px; color: var(--color-danger-ink); padding-left: 20px; margin: 0;' },
               r.errors.map((e, i) => h('li', { key: i }, e)))
           : null,
       ])
@@ -1376,6 +1374,6 @@ const ImportResultBox = defineComponent({
   transition: border-color 0.15s;
 }
 .template-btn:hover {
-  border-color: #93c5fd !important;
+  border-color: var(--color-brand-line-strong) !important;
 }
 </style>
