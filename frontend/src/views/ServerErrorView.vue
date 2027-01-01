@@ -1,8 +1,8 @@
 <template>
   <div class="min-h-screen flex items-center justify-center p-6" style="background: var(--color-canvas);">
     <div
-      class="w-full bg-surface"
-      style="max-width: 840px; border-radius: 20px; box-shadow: var(--shadow-raised); padding: 2.5rem;"
+      class="panel panel-raised w-full"
+      style="max-width: 840px; border-radius: 20px; padding: 2.5rem;"
     >
       <!-- 헤더 -->
       <div class="text-center mb-8">
@@ -72,8 +72,8 @@
 
       <!-- 공통 안내 -->
       <div
-        class="rounded-xl text-base"
-        style="padding: 14px 18px; background: var(--color-surface-sunken); border: 1px solid var(--color-line); color: var(--color-ink-faint);"
+        class="tile-flat rounded-xl text-base"
+        style="padding: 14px 18px; border: 1px solid var(--color-line); color: var(--color-ink-faint);"
       >
         서버를 실행 중인 컴퓨터의 담당자에게 문의하세요.
       </div>

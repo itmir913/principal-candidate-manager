@@ -36,8 +36,8 @@
     <!-- 빈 상태 -->
     <div
       v-else-if="students.length === 0"
-      class="rounded-xl flex items-center justify-center"
-      style="background: var(--color-surface); box-shadow: var(--shadow-panel); height: 240px;"
+      class="panel rounded-xl flex items-center justify-center"
+      style="height: 240px;"
     >
       <p class="text-base" style="color: var(--color-ink-muted);">학생이 없습니다. 관리자에게 학생 데이터 등록을 요청하세요.</p>
     </div>
@@ -45,8 +45,7 @@
     <!-- 학생 테이블 -->
     <div
       v-else
-      class="rounded-xl overflow-hidden"
-      style="background: var(--color-surface); box-shadow: var(--shadow-panel);"
+      class="panel rounded-xl overflow-hidden"
     >
       <div class="overflow-x-auto">
         <!-- min-width 는 **고정 열 합계보다 커야 한다.** 같으면 가변 열(지원 대학)이
@@ -78,7 +77,6 @@
             <tr
               v-for="s in students"
               :key="s.id"
-              class="hover:bg-slate-50"
               style="border-bottom: 1px solid var(--color-line-soft); transition: background 0.1s;"
             >
               <td v-if="auth.teacherKind !== 'graduate'" class="text-base" style="padding: 13px 20px; color: var(--color-ink-muted);">{{ s.seq_no }}</td>
@@ -109,10 +107,10 @@
                   <span v-if="app.abandoned" class="text-base font-semibold" style="color: var(--color-danger);">(포기됨)</span>
                   <span v-else-if="app.recommended && app.round_status === 'FINALIZED'" class="text-base font-semibold" style="color: var(--color-success);">추천 확정</span>
                   <span v-else-if="!app.recommended && app.round_status === 'FINALIZED'" class="text-base font-semibold" style="color: var(--color-danger);">미선발</span>
-                  <button
+                  <button data-role="danger" data-weak
                     v-if="currentRound && app.round_id === currentRound.id && !app.abandoned"
                     class="text-base"
-                    style="padding: 4px 12px; border: 1px solid var(--color-danger-line-strong); border-radius: 6px; background: var(--color-surface); color: var(--color-danger); cursor: pointer;"
+                    style="padding: 4px 12px; border-radius: 6px; cursor: pointer;"
                     @click="removeApplication(app)"
                   >취소</button>
                 </div>

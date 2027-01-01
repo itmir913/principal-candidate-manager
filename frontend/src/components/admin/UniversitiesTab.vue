@@ -11,29 +11,29 @@
         <h1 class="text-2xl font-semibold" style="color: var(--color-ink); margin: 0;">대학 설정</h1>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <button
+        <button data-role="secondary"
             class="text-base font-medium rounded-lg disabled:opacity-40"
-            style="padding: 8px 16px; border: none; background: var(--color-success); color: var(--color-ink-invert); cursor: pointer;"
+            style="padding: 8px 16px; cursor: pointer;"
             :disabled="downloading"
             @click="doExportQuotaStats(true)"
         >전체 명단·정원 현황 내보내기</button>
         <span style="color: var(--color-ink-ghost); user-select: none;">|</span>
-        <button
+        <button data-role="secondary"
           class="text-base font-medium rounded-lg disabled:opacity-40"
-          style="padding: 8px 16px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-soft); cursor: pointer;"
+          style="padding: 8px 16px; cursor: pointer;"
           :disabled="settingsBusy"
           @click="dlSettingsTemplate"
         >대학 설정 양식 다운로드</button>
-        <button
+        <button data-role="secondary"
             class="text-base font-medium rounded-lg disabled:opacity-40"
-            style="padding: 8px 16px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-soft); cursor: pointer;"
+            style="padding: 8px 16px; cursor: pointer;"
             :disabled="settingsBusy"
             @click="dlSettingsExport"
         >대학 설정 내보내기</button>
-        <label
+        <label data-role="primary"
             class="text-base font-medium rounded-lg cursor-pointer"
             :class="settingsBusy ? 'opacity-60 pointer-events-none' : ''"
-            style="padding: 8px 16px; background: var(--color-brand); color: var(--color-ink-invert);"
+            style="padding: 8px 16px;"
         >
           {{ settingsBusy ? '불러오는 중…' : '대학 설정 가져오기' }}
           <input type="file" accept=".xlsx,.csv" class="hidden" :disabled="settingsBusy" @change="onSettingsFile" />
@@ -55,7 +55,7 @@
           v-model="search"
           type="text"
           class="text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-          style="border: 1px solid var(--color-line); border-radius: 8px; padding: 9px 12px; width: 260px; box-sizing: border-box;"
+          style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px; width: 260px; box-sizing: border-box;"
           placeholder="대학명 · 모집단위명 검색"
         />
         <span class="text-base" style="color: var(--color-ink-muted);">
@@ -63,9 +63,9 @@
           <template v-else>{{ univs.length }}개 대학</template>
         </span>
       </div>
-      <button
+      <button data-role="primary"
         class="text-base font-medium rounded-lg disabled:opacity-40"
-        style="padding: 8px 16px; border: none; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
+        style="padding: 8px 16px; cursor: pointer;"
         :disabled="saving"
         @click="startAddUniv"
       >+ 대학 추가</button>
@@ -74,15 +74,15 @@
     <p v-if="error" class="text-base mb-4" style="color: var(--color-danger);">{{ error }}</p>
 
     <!-- 대학 추가 폼 — "+ 추가"는 모달이 아니라 목록 위 inline (저장소 공통 패턴) -->
-    <div v-if="addingUniv" data-testid="univ-add-form" class="rounded-xl mb-4"
-      style="padding: 18px 22px; background: var(--color-surface); box-shadow: var(--shadow-panel);">
+    <div v-if="addingUniv" data-testid="univ-add-form" class="panel rounded-xl mb-4"
+      style="padding: 18px 22px;">
       <h3 class="text-base font-semibold mb-3" style="color: var(--color-ink);">새 대학 추가</h3>
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div>
           <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">대학명</label>
           <input v-model="univForm.univ_name" type="text"
             class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-            style="border: 1px solid var(--color-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;"
+            style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;"
             placeholder="예) 한국대학교" />
         </div>
         <div>
@@ -97,15 +97,15 @@
         </div>
       </div>
       <div class="flex gap-2 mt-4">
-        <button
+        <button data-role="primary"
           class="text-base font-semibold rounded-lg disabled:opacity-40"
-          style="padding: 8px 18px; border: none; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
+          style="padding: 8px 18px; cursor: pointer;"
           :disabled="saving || !univFormValid"
           @click="saveAddUniv"
         >{{ saving ? '저장 중…' : '저장' }}</button>
-        <button
+        <button data-role="secondary"
           class="text-base rounded-lg"
-          style="padding: 8px 18px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-faint); cursor: pointer;"
+          style="padding: 8px 18px; cursor: pointer;"
           :disabled="saving"
           @click="addingUniv = false"
         >취소</button>
@@ -124,8 +124,7 @@
       <div
         v-for="u in visibleUnivs"
         :key="u.id"
-        class="rounded-xl overflow-hidden"
-        style="background: var(--color-surface); box-shadow: var(--shadow-panel);"
+        class="panel rounded-xl overflow-hidden"
       >
         <!-- 카드 머리: 대학 정보 + 동작 -->
         <!-- 대학명 길이에 따라 버튼이 같은 줄에 붙기도 하고 아래로 접히기도 해서 카드마다
@@ -152,15 +151,15 @@
             </p>
           </div>
           <div class="flex items-center gap-2 flex-wrap" style="margin-top: 12px;">
-            <button
+            <button data-role="secondary"
               class="text-base font-medium rounded-lg disabled:opacity-40"
-              style="padding: 7px 14px; border: none; background: var(--color-success); color: var(--color-ink-invert); cursor: pointer;"
+              style="padding: 7px 14px; cursor: pointer;"
               :disabled="downloading"
               @click="doExportQuotaStats(false, u)"
             >명단·정원 현황</button>
-            <button
+            <button data-role="primary"
               class="text-base font-medium rounded-lg disabled:opacity-40"
-              style="padding: 7px 14px; border: none; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
+              style="padding: 7px 14px; cursor: pointer;"
               :disabled="saving"
               @click="startAddTrack(u.id)"
             >+ 모집단위</button>
@@ -181,7 +180,7 @@
               <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">대학명</label>
               <input v-model="univForm.univ_name" type="text"
                 class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                style="border: 1px solid var(--color-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;" />
+                style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;" />
             </div>
             <div>
               <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">전체 정원</label>
@@ -196,14 +195,14 @@
             </div>
           </div>
           <div class="flex gap-2 mt-4">
-            <button
+            <button data-role="primary"
               class="text-base font-semibold rounded-lg disabled:opacity-40"
-              style="padding: 8px 18px; border: none; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
+              style="padding: 8px 18px; cursor: pointer;"
               :disabled="saving || !univFormValid"
               @click="saveEditUniv(u.id)"
             >{{ saving ? '저장 중…' : '저장' }}</button>
-            <button class="text-base rounded-lg"
-              style="padding: 8px 18px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-faint); cursor: pointer;"
+            <button data-role="secondary" class="text-base rounded-lg"
+              style="padding: 8px 18px; cursor: pointer;"
               :disabled="saving" @click="editingUnivId = null">취소</button>
           </div>
         </div>
@@ -252,14 +251,14 @@
                   <!-- whitespace-nowrap 이 없으면 좁은 열에서 버튼이 눌려 글자가 세로로 쪼개진다.
                        flex-wrap 은 "저장 중…" 처럼 라벨이 길어질 때 버튼끼리 줄을 나누는 안전망이다. -->
                   <div class="flex gap-2 flex-wrap">
-                    <button
+                    <button data-role="primary" data-weak
                       class="text-base font-semibold rounded-lg disabled:opacity-40 whitespace-nowrap"
-                      style="flex: 0 0 auto; padding: 7px 14px; border: none; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
+                      style="flex: 0 0 auto; padding: 7px 14px; cursor: pointer;"
                       :disabled="saving || !trackFormValid"
                       @click="saveAddTrack(u.id)"
                     >{{ saving ? '저장 중…' : '저장' }}</button>
-                    <button class="text-base rounded-lg whitespace-nowrap"
-                      style="flex: 0 0 auto; padding: 7px 14px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-faint); cursor: pointer;"
+                    <button data-role="secondary" class="text-base rounded-lg whitespace-nowrap"
+                      style="flex: 0 0 auto; padding: 7px 14px; cursor: pointer;"
                       :disabled="saving" @click="addingTrackUnivId = null">취소</button>
                   </div>
                 </td>
@@ -268,7 +267,6 @@
               <template v-for="t in tracksOf(u.id)" :key="t.id">
                 <!-- 보기 행 -->
                 <tr v-if="editingTrackId !== t.id"
-                  class="hover:bg-slate-50"
                   style="border-bottom: 1px solid var(--color-line-soft); transition: background 0.1s;">
                   <td class="text-base" style="padding: 13px 14px; color: var(--color-ink);">{{ t.track_name }}</td>
                   <td class="text-base" style="padding: 13px 14px; color: var(--color-ink);">
@@ -317,14 +315,14 @@
                   </td>
                   <td style="padding: 10px 12px;">
                     <div class="flex gap-2">
-                      <button
+                      <button data-role="primary" data-weak
                         class="text-base font-semibold rounded-lg disabled:opacity-40"
-                        style="padding: 7px 14px; border: none; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
+                        style="padding: 7px 14px; cursor: pointer;"
                         :disabled="saving || !trackFormValid"
                         @click="saveEditTrack(t.id)"
                       >{{ saving ? '저장 중…' : '저장' }}</button>
-                      <button class="text-base rounded-lg"
-                        style="padding: 7px 14px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-faint); cursor: pointer;"
+                      <button data-role="secondary" class="text-base rounded-lg"
+                        style="padding: 7px 14px; cursor: pointer;"
                         :disabled="saving" @click="editingTrackId = null">취소</button>
                     </div>
                   </td>
@@ -342,13 +340,13 @@
       </div>
 
       <div v-if="univs.length === 0 && !addingUniv"
-        class="rounded-xl text-base text-center @min-[1456px]:col-span-2"
-        style="padding: 48px 0; color: var(--color-ink-muted); background: var(--color-surface); box-shadow: var(--shadow-panel);">
+        class="panel rounded-xl text-base text-center @min-[1456px]:col-span-2"
+        style="padding: 48px 0; color: var(--color-ink-muted);">
         등록된 대학이 없습니다.
       </div>
       <div v-else-if="visibleUnivs.length === 0"
-        class="rounded-xl text-base text-center @min-[1456px]:col-span-2"
-        style="padding: 48px 0; color: var(--color-ink-muted); background: var(--color-surface); box-shadow: var(--shadow-panel);">
+        class="panel rounded-xl text-base text-center @min-[1456px]:col-span-2"
+        style="padding: 48px 0; color: var(--color-ink-muted);">
         검색과 일치하는 대학·모집단위가 없습니다.
       </div>
       </div>
@@ -432,9 +430,9 @@
       </div>
 
       <div class="flex justify-end flex-shrink-0" style="padding: 14px 22px; border-top: 1px solid var(--color-line-soft);">
-        <button
+        <button data-role="secondary"
           class="text-base rounded-lg"
-          style="padding: 9px 20px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-faint); cursor: pointer;"
+          style="padding: 9px 20px; cursor: pointer;"
           @click="modal.open = false">닫기</button>
       </div>
     </div>
@@ -549,12 +547,12 @@
         <p v-if="settings.applyError" class="text-base" style="color: var(--color-danger); margin: 0;">{{ settings.applyError }}</p>
         <span v-else></span>
         <div class="flex gap-2">
-          <button class="text-base rounded-lg"
-            style="padding: 9px 20px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-faint); cursor: pointer;"
+          <button data-role="secondary" class="text-base rounded-lg"
+            style="padding: 9px 20px; cursor: pointer;"
             :disabled="settings.applying"
             @click="closeSettings">취소</button>
-          <button class="text-base font-semibold rounded-lg disabled:opacity-40"
-            style="padding: 9px 20px; border: none; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
+          <button data-role="caution" class="text-base font-semibold rounded-lg disabled:opacity-40"
+            style="padding: 9px 20px; cursor: pointer;"
             :disabled="!canApplySettings"
             @click="applySettings"
           >{{ settings.applying ? '적용 중…' : '확인하고 적용' }}</button>

@@ -7,12 +7,12 @@
         <p class="text-base mb-1" style="color: var(--color-ink-muted);">관리자</p>
         <h1 class="text-2xl font-semibold" style="color: var(--color-ink); margin: 0;">매뉴얼</h1>
       </div>
-      <a
+      <a data-role="secondary"
         href="/manual.html"
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex items-center gap-1.5 text-base font-medium rounded-lg"
-        style="padding: 9px 16px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-soft); text-decoration: none;"
+        style="padding: 9px 16px; text-decoration: none;"
       >
         <component :is="ExternalLink" :size="16" />
         더 자세한 매뉴얼 확인하기
@@ -43,11 +43,11 @@
       <p class="text-base mb-6" style="color: var(--color-ink-soft); line-height: 1.7;">
         학교장추천 선발은 크게 <strong>사전 설정 → 라운드 운영 → 선발 완료</strong> 순서로 진행됩니다.
         처음 시스템을 사용할 때는 사전 설정을 먼저 완료해 주세요. 이후 매 선발마다 라운드 운영만 반복하면 됩니다.
-        관리자·담임교사의 주요 화면 상단에는 파란색 <strong>도움말</strong> 박스가 표시되어, 현재 화면에서 해야 할 일과 주의사항을
+        관리자·담임교사의 주요 화면 상단에는 보라색 <strong>도움말</strong> 박스가 표시되어, 현재 화면에서 해야 할 일과 주의사항을
         라운드 상태(없음·진행중·종료·마감)에 맞추어 안내합니다. 제목 줄을 클릭하면 접고 펼 수 있으며, 접은 상태는 브라우저에 기억됩니다.
       </p>
 
-      <div class="rounded-xl mb-5" style="background: var(--color-surface); box-shadow: var(--shadow-panel); overflow: hidden;">
+      <div class="panel rounded-xl mb-5" style="overflow: hidden;">
         <div class="px-6 pt-5 pb-5">
           <div class="flex items-center gap-2 mb-3">
             <span class="text-base font-bold" style="color: var(--color-brand-strong); background: var(--color-brand-tint); padding: 3px 12px; border-radius: 6px;">1단계 · 사전 설정</span>
@@ -57,8 +57,8 @@
             <div
               v-for="step in setupSteps"
               :key="step.num"
-              class="flex items-start gap-3 rounded-xl"
-              style="padding: 14px 16px; background: var(--color-surface-sunken); border: 1px solid var(--color-line); flex: 1 1 190px;"
+              class="tile-flat flex items-start gap-3 rounded-xl"
+              style="padding: 14px 16px; border: 1px solid var(--color-line); flex: 1 1 190px;"
             >
               <div
                 class="flex items-center justify-center rounded-full flex-shrink-0 font-bold text-base"
@@ -143,8 +143,8 @@
         <div
           v-for="item in setupGuides"
           :key="item.step"
-          class="rounded-xl"
-          style="background: var(--color-surface); box-shadow: var(--shadow-panel); overflow: hidden;"
+          class="panel rounded-xl"
+          style="overflow: hidden;"
         >
           <div class="flex items-center gap-4 px-6 py-4" style="border-bottom: 1px solid var(--color-line-soft);">
             <div
@@ -183,7 +183,7 @@
       </p>
 
       <!-- 계산 유형 -->
-      <div class="rounded-xl mb-5" style="background: var(--color-surface); box-shadow: var(--shadow-panel); overflow: hidden;">
+      <div class="panel rounded-xl mb-5" style="overflow: hidden;">
         <div class="px-6 py-4" style="border-bottom: 1px solid var(--color-line-soft);">
           <h2 class="text-base font-semibold" style="color: var(--color-ink); margin: 0;">계산 유형</h2>
           <p class="text-base" style="color: var(--color-ink-faint); margin: 4px 0 0;">전형요소를 등록할 때 아래 네 가지 계산 방식 중 하나를 선택합니다.</p>
@@ -193,8 +193,8 @@
             <div
               v-for="ct in calcTypes"
               :key="ct.key"
-              class="rounded-xl text-base"
-              style="padding: 14px 16px; background: var(--color-surface-sunken); border: 1px solid var(--color-line);"
+              class="tile-flat rounded-xl text-base"
+              style="padding: 14px 16px; border: 1px solid var(--color-line);"
             >
               <p class="font-semibold mb-1" style="color: var(--color-ink);">{{ ct.label }}</p>
               <p style="color: var(--color-ink-faint); margin: 0; line-height: 1.6;">{{ ct.desc }}</p>
@@ -205,7 +205,7 @@
       </div>
 
       <!-- 점수 기준표 업로드 -->
-      <div class="rounded-xl mb-5" style="background: var(--color-surface); box-shadow: var(--shadow-panel); overflow: hidden;">
+      <div class="panel rounded-xl mb-5" style="overflow: hidden;">
         <div class="px-6 py-4" style="border-bottom: 1px solid var(--color-line-soft);">
           <h2 class="text-base font-semibold" style="color: var(--color-ink); margin: 0;">점수 기준표 업로드</h2>
           <p class="text-base" style="color: var(--color-ink-faint); margin: 4px 0 0;">어떤 값에 몇 점을 줄지 정하는 기준표입니다. 수치 범위·범주 전형요소에만 사용하며, 직접 입력 전형요소에는 필요 없습니다.</p>
@@ -232,7 +232,7 @@
       </div>
 
       <!-- 기초 데이터 업로드 -->
-      <div class="rounded-xl mb-5" style="background: var(--color-surface); box-shadow: var(--shadow-panel); overflow: hidden;">
+      <div class="panel rounded-xl mb-5" style="overflow: hidden;">
         <div class="px-6 py-4" style="border-bottom: 1px solid var(--color-line-soft);">
           <h2 class="text-base font-semibold" style="color: var(--color-ink); margin: 0;">기초 데이터 업로드</h2>
           <p class="text-base" style="color: var(--color-ink-faint); margin: 4px 0 0;">학생별 실제 데이터(내신 등급, 수상 실적 등)입니다.</p>
@@ -262,7 +262,7 @@
       </div>
 
       <!-- 대학별 다른 기준 -->
-      <div class="rounded-xl" style="background: var(--color-surface); box-shadow: var(--shadow-panel); overflow: hidden;">
+      <div class="panel rounded-xl" style="overflow: hidden;">
         <div class="px-6 py-4" style="border-bottom: 1px solid var(--color-line-soft);">
           <h2 class="text-base font-semibold" style="color: var(--color-ink); margin: 0;">대학마다 다른 기준 적용하기</h2>
           <p class="text-base" style="color: var(--color-ink-faint); margin: 4px 0 0;">같은 전형요소라도 대학별로 점수 기준이 다를 때 사용합니다.</p>
@@ -270,11 +270,11 @@
         <div class="px-6 py-5 text-base" style="color: var(--color-ink-soft); line-height: 1.7;">
           <p class="mb-3">전형요소를 등록할 때 점수 기준을 모든 대학에 동일하게 적용할지, 대학·모집단위별로 다르게 적용할지 선택할 수 있습니다(<strong>데이터 조회 기준</strong>).</p>
           <div class="grid gap-3" style="grid-template-columns: 1fr 1fr;">
-            <div class="rounded-xl" style="padding: 14px 16px; background: var(--color-surface-sunken); border: 1px solid var(--color-line);">
+            <div class="tile-flat rounded-xl" style="padding: 14px 16px; border: 1px solid var(--color-line);">
               <p class="text-base font-semibold mb-1" style="color: var(--color-ink);">공통 기준</p>
               <p class="text-base" style="color: var(--color-ink-faint); margin: 0; line-height: 1.6;">모든 대학에 동일한 점수 기준표를 적용합니다.</p>
             </div>
-            <div class="rounded-xl" style="padding: 14px 16px; background: var(--color-surface-sunken); border: 1px solid var(--color-line);">
+            <div class="tile-flat rounded-xl" style="padding: 14px 16px; border: 1px solid var(--color-line);">
               <p class="text-base font-semibold mb-1" style="color: var(--color-ink);">대학별 기준</p>
               <p class="text-base" style="color: var(--color-ink-faint); margin: 0; line-height: 1.6;">대학·모집단위마다 다른 점수 기준을 적용합니다. 점수 기준표에 대학명과 모집단위명을 함께 입력합니다.</p>
             </div>
@@ -293,8 +293,8 @@
         <div
           v-for="step in roundGuides"
           :key="step.id"
-          class="rounded-xl"
-          style="background: var(--color-surface); box-shadow: var(--shadow-panel); overflow: hidden;"
+          class="panel rounded-xl"
+          style="overflow: hidden;"
         >
           <div class="flex items-center gap-3 px-6 py-4" style="border-bottom: 1px solid var(--color-line-soft);">
             <span

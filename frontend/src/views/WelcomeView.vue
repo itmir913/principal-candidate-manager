@@ -1,8 +1,8 @@
 <template>
   <div class="min-h-screen flex items-center justify-center p-6" style="background: var(--color-canvas);">
     <div
-      class="w-full bg-surface"
-      style="max-width: 840px; border-radius: 20px; box-shadow: var(--shadow-raised); padding: 2.5rem;"
+      class="panel panel-raised w-full"
+      style="max-width: 840px; border-radius: 20px; padding: 2.5rem;"
     >
       <!-- 헤더 -->
       <div class="text-center mb-8">
@@ -22,8 +22,8 @@
       <!-- 1단계: 이용 안내 동의 -->
       <template v-if="!agreed">
         <div
-          class="rounded-xl text-base leading-relaxed mb-6"
-          style="padding: 20px 22px; background: var(--color-surface-sunken); border: 1px solid var(--color-line); color: var(--color-ink-strong); line-height: 1.9;"
+          class="tile-flat rounded-xl text-base leading-relaxed mb-6"
+          style="padding: 20px 22px; border: 1px solid var(--color-line); color: var(--color-ink-strong); line-height: 1.9;"
         >
           <p class="font-semibold mb-3" style="color: var(--color-ink);">프로그램 이용 안내</p>
           <p class="mb-3">
@@ -61,11 +61,11 @@
           <span class="text-base" style="color: var(--color-ink-strong);">위 내용을 확인하였으며, 이에 동의합니다.</span>
         </label>
 
-        <button
+        <button data-role="primary"
           @click="agreed = true"
           :disabled="!checked"
           class="w-full text-base font-semibold disabled:opacity-40 transition-colors"
-          style="padding: 12px; border: none; border-radius: 10px; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
+          style="padding: 12px; border-radius: 10px; cursor: pointer;"
         >
           동의하고 계속하기
         </button>
@@ -92,7 +92,7 @@
               minlength="8"
               placeholder="8자 이상"
               class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-              style="border: 1px solid var(--color-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
+              style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
             />
           </div>
           <div>
@@ -106,7 +106,7 @@
               class="w-full text-base focus:outline-none focus:ring-2"
               :class="confirm && password !== confirm ? 'focus:ring-red-400' : 'focus:ring-blue-400'"
               :style="{
-                border: confirm && password !== confirm ? '1px solid var(--color-danger-line-strong)' : '1px solid var(--color-line)',
+                border: confirm && password !== confirm ? '1px solid var(--color-danger-line-strong)' : '1px solid var(--color-field-line)',
                 borderRadius: '8px', padding: '10px 14px', boxSizing: 'border-box',
               }"
             />
@@ -115,11 +115,11 @@
             </p>
           </div>
 
-          <button
+          <button data-role="primary"
             type="submit"
             :disabled="loading || !canSubmit"
             class="w-full text-base font-semibold disabled:opacity-40 transition-colors"
-            style="padding: 12px; border: none; border-radius: 10px; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer; margin-top: 4px;"
+            style="padding: 12px; border-radius: 10px; cursor: pointer; margin-top: 4px;"
           >{{ loading ? '설정 중…' : '시작하기' }}</button>
         </form>
 

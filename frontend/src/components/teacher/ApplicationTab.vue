@@ -13,9 +13,9 @@
       <div v-if="currentRound && loaded" class="flex items-center gap-3 flex-wrap mt-2">
         <!-- 미확정 -->
         <template v-if="!confirmation?.confirmed">
-          <button
+          <button data-role="confirm"
             class="text-base font-semibold rounded-lg disabled:opacity-40"
-            style="padding: 9px 20px; border: none; background: var(--color-success); color: var(--color-ink-invert); cursor: pointer;"
+            style="padding: 9px 20px; cursor: pointer;"
             :disabled="confirmActing"
             @click="handleConfirm"
           >입력 완료 확정</button>
@@ -27,9 +27,9 @@
             style="padding: 7px 16px; border-radius: 8px; background: var(--color-success-soft); color: var(--color-success-strong); border: 1px solid var(--color-success-line);"
           >✓ 입력 확정됨</span>
           <span class="text-base" style="color: var(--color-ink-muted);">{{ fmtLocal(confirmation.confirmed_at) }}</span>
-          <button
+          <button data-role="secondary"
             class="text-base rounded-lg disabled:opacity-40"
-            style="padding: 7px 14px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-faint); cursor: pointer;"
+            style="padding: 7px 14px; cursor: pointer;"
             :disabled="confirmActing"
             @click="handleRevokeConfirmation"
           >확정 취소</button>
@@ -66,8 +66,8 @@
     <!-- 진행 중 라운드 없음 — currentRound 접근 전에 차단 (렌더 오류 방지) -->
     <div v-else-if="!currentRound" class="px-4 sm:px-10 pb-8">
       <div
-        class="rounded-xl flex items-center justify-center"
-        style="background: var(--color-surface); box-shadow: var(--shadow-panel); height: 240px;"
+        class="panel rounded-xl flex items-center justify-center"
+        style="height: 240px;"
       >
         <p class="text-base" style="color: var(--color-ink-muted);">진행 중인 라운드가 없습니다. 관리자가 라운드를 열면 지원자를 등록할 수 있습니다.</p>
       </div>
@@ -78,8 +78,7 @@
 
       <!-- ── 좌측: 학생 목록 ── -->
       <div
-        class="flex flex-col w-full lg:flex-shrink-0 lg:w-[220px] lg:overflow-hidden rounded-xl"
-        style="background: var(--color-surface); box-shadow: var(--shadow-panel);"
+        class="panel flex flex-col w-full lg:flex-shrink-0 lg:w-[220px] lg:overflow-hidden rounded-xl"
       >
         <div class="flex-shrink-0 text-base font-semibold" style="padding: 14px 16px; border-bottom: 1px solid var(--color-line); color: var(--color-ink-soft);">
           학생 목록 ({{ students.length }}명)
@@ -115,8 +114,8 @@
         <!-- 학생 미선택 -->
         <div
           v-if="!selectedStudent"
-          class="rounded-xl flex items-center justify-center"
-          style="background: var(--color-surface); box-shadow: var(--shadow-panel); height: 240px;"
+          class="panel rounded-xl flex items-center justify-center"
+          style="height: 240px;"
         >
           <p class="text-base" style="color: var(--color-ink-muted);">좌측에서 학생을 선택하세요.</p>
         </div>
@@ -124,16 +123,16 @@
         <template v-else>
           <!-- 현재 라운드 지원 현황 -->
           <div
-            class="rounded-xl mb-4"
-            style="background: var(--color-surface); box-shadow: var(--shadow-panel); padding: 1.25rem 1.5rem;"
+            class="panel rounded-xl mb-4"
+            style="padding: 1.25rem 1.5rem;"
           >
             <div class="flex items-center justify-between">
               <h2 class="text-base font-semibold" style="color: var(--color-ink); margin: 0;">
                 {{ selectedStudent.name }} 학생의 {{ currentRound.id }}차 라운드 지원 현황
               </h2>
-              <button
+              <button data-role="primary"
                 class="text-base font-semibold"
-                style="padding: 8px 18px; border: none; background: var(--color-brand); color: var(--color-ink-invert); border-radius: 8px; cursor: pointer;"
+                style="padding: 8px 18px; border-radius: 8px; cursor: pointer;"
                 :style="{ visibility: showForm ? 'hidden' : 'visible' }"
                 @click="openNewForm"
               >+ 새 지원 추가</button>
@@ -146,12 +145,10 @@
             <div
               v-for="app in studentApps"
               :key="`${app.track_id}`"
-              class="flex items-center justify-between gap-2 rounded-lg cursor-pointer"
+              class="tile-link flex items-center justify-between gap-2 rounded-lg cursor-pointer"
               style="padding: 8px 12px; border: 1px solid var(--color-line); transition: background 0.1s; margin-top: 10px;"
-              :style="{ background: detailApp?.track_id === app.track_id ? 'var(--color-brand-soft)' : 'var(--color-surface-subtle)' }"
+              :data-selected="detailApp?.track_id === app.track_id || undefined"
               @click="openDetail(app)"
-              @mouseenter="e => e.currentTarget.style.background = 'var(--color-brand-soft)'"
-              @mouseleave="e => e.currentTarget.style.background = detailApp?.track_id === app.track_id ? 'var(--color-brand-soft)' : 'var(--color-surface-subtle)'"
             >
               <span class="text-base" style="color: var(--color-ink);">
                 {{ app.univ_name }} — {{ app.track_name }}
@@ -164,8 +161,8 @@
           <!-- 새 지원 등록 폼 -->
           <div
             v-if="showForm"
-            class="rounded-xl"
-            style="background: var(--color-surface); box-shadow: var(--shadow-panel); padding: 1.5rem;"
+            class="panel rounded-xl"
+            style="padding: 1.5rem;"
           >
             <div class="flex items-center justify-between mb-5">
               <h3 class="text-base font-semibold" style="color: var(--color-ink); margin: 0;">
@@ -190,7 +187,7 @@
                 <select
                   v-model="form.univId"
                   class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                  style="border: 1px solid var(--color-line); border-radius: 8px; padding: 10px 12px; box-sizing: border-box;"
+                  style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 12px; box-sizing: border-box;"
                   @change="onUnivChange"
                 >
                   <option value="">대학 선택</option>
@@ -204,7 +201,7 @@
                 <select
                   v-model="form.trackId"
                   class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                  style="border: 1px solid var(--color-line); border-radius: 8px; padding: 10px 12px; box-sizing: border-box;"
+                  style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 12px; box-sizing: border-box;"
                   :disabled="!form.univId || tracksLoading"
                   @change="onTrackChange"
                 >
@@ -221,7 +218,7 @@
                   type="text"
                   placeholder="예: 컴퓨터공학과"
                   class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                  style="border: 1px solid var(--color-line); border-radius: 8px; padding: 10px 12px; box-sizing: border-box;"
+                  style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 12px; box-sizing: border-box;"
                   :disabled="!form.trackId"
                 />
               </div>
@@ -347,7 +344,7 @@
                         type="number"
                         step="any"
                         class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                        style="border: 1px solid var(--color-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;"
+                        style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;"
                         :style="{ background: area.editable ? 'var(--color-surface)' : 'var(--color-surface-muted)', color: area.editable ? 'var(--color-ink)' : 'var(--color-ink-muted)' }"
                         :disabled="!area.editable"
                         :placeholder="area.editable ? (area.unit ? `데이터 입력 (${area.unit})` : '데이터 입력') : (area.current_values[0] ?? '데이터 없음')"
@@ -360,7 +357,7 @@
                       <select
                         :value="areaValues[area.area_id] ?? ''"
                         class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                        style="border: 1px solid var(--color-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;"
+                        style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;"
                         :style="{ background: area.editable ? 'var(--color-surface)' : 'var(--color-surface-muted)', color: area.editable ? 'var(--color-ink)' : 'var(--color-ink-muted)' }"
                         :disabled="!area.editable"
                         @change="onCategoryChange(area, $event.target.value)"
@@ -399,7 +396,7 @@
                         type="number"
                         step="any"
                         class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                        style="border: 1px solid var(--color-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;"
+                        style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;"
                         :style="{ background: area.editable ? 'var(--color-surface)' : 'var(--color-surface-muted)', color: area.editable ? 'var(--color-ink)' : 'var(--color-ink-muted)' }"
                         :disabled="!area.editable"
                         :placeholder="area.editable ? '점수 직접 입력 (점)' : (area.current_values[0] ?? '데이터 없음')"
@@ -413,15 +410,15 @@
 
             <!-- 저장 버튼 -->
             <div class="flex items-center gap-3 mt-6 pt-5" style="border-top: 1px solid var(--color-line-soft);">
-              <button
+              <button data-role="primary"
                 class="text-base font-semibold disabled:opacity-40"
-                style="padding: 10px 24px; border: none; background: var(--color-brand); color: var(--color-ink-invert); border-radius: 8px; cursor: pointer;"
+                style="padding: 10px 24px; border-radius: 8px; cursor: pointer;"
                 :disabled="!canSave || saving"
                 @click="saveApplication"
               >{{ saving ? (editingPrevTrackId ? '수정 중...' : '등록 중...') : '저장' }}</button>
-              <button
+              <button data-role="secondary"
                 class="text-base"
-                style="padding: 10px 20px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-soft); border-radius: 8px; cursor: pointer;"
+                style="padding: 10px 20px; border-radius: 8px; cursor: pointer;"
                 @click="closeForm"
               >취소</button>
               <span v-if="saveError" class="text-base" style="color: var(--color-danger);">{{ saveError }}</span>
@@ -658,7 +655,7 @@ const helpBox = computed(() => {
           ? '④ 전형요소 값을 입력하면 예상 점수가 바로 표시됩니다. 관리자가 이미 넣은 값은 미리 채워지며, 고쳐 저장하면 그 값으로 바뀝니다.'
           : '④ 전형요소 값을 입력하면 예상 점수가 바로 표시됩니다. "관리자 입력 고정" 항목은 관리자가 이미 입력해 둔 값이라 수정할 수 없습니다.',
         '모든 항목을 입력해야 "저장" 버튼이 활성화됩니다. 저장 전에 예상 점수가 맞는지 확인하세요.',
-        '저장한 지원은 학생 이름 옆 파란 숫자로 표시됩니다. 지원을 클릭하면 상세 정보를 확인하고 수정하거나 취소할 수 있습니다. 수정 시 대학·모집단위도 변경할 수 있습니다.',
+        '저장한 지원은 학생 이름 옆 보라색 숫자로 표시됩니다. 지원을 클릭하면 상세 정보를 확인하고 수정하거나 취소할 수 있습니다. 수정 시 대학·모집단위도 변경할 수 있습니다.',
         '모든 학생의 지원 입력을 마쳤으면 오른쪽 위 \'입력 완료 확정\' 버튼을 눌러 주세요. 확정 후 지원을 수정하면 확정이 자동으로 해제되니 다시 확정하면 됩니다.',
       ],
     }

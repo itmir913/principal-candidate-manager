@@ -24,8 +24,8 @@
     <!-- 로딩 -->
     <div
       v-if="loading"
-      class="rounded-xl flex items-center justify-center"
-      style="background: var(--color-surface); box-shadow: var(--shadow-panel); height: 240px;"
+      class="panel rounded-xl flex items-center justify-center"
+      style="height: 240px;"
     >
       <p class="text-base" style="color: var(--color-ink-muted);">불러오는 중...</p>
     </div>
@@ -42,8 +42,8 @@
     <!-- 빈 상태 -->
     <div
       v-else-if="rounds.length === 0"
-      class="rounded-xl flex items-center justify-center"
-      style="background: var(--color-surface); box-shadow: var(--shadow-panel); height: 240px;"
+      class="panel rounded-xl flex items-center justify-center"
+      style="height: 240px;"
     >
       <p class="text-base" style="color: var(--color-ink-muted);">아직 개설된 라운드가 없습니다.</p>
     </div>
@@ -54,34 +54,26 @@
       <!-- flex-wrap 이 없으면 좁은 폭에서 버튼들이 한 줄을 두고 다퉈 글자가 세로로
            쌓인다. (CSV 버튼은 `v-if` 라 항상 셋은 아니다.) -->
       <div v-if="results.length > 0" class="flex flex-wrap gap-2">
-        <button
+        <button :data-role="rankView === 'track' ? 'primary' : 'secondary'"
           class="text-base font-medium rounded-lg"
           :style="{
             padding: '6px 14px', cursor: 'pointer',
-            border: '1px solid',
-            borderColor: rankView === 'track' ? 'var(--color-brand)' : 'var(--color-line)',
-            background: rankView === 'track' ? 'var(--color-brand)' : 'var(--color-surface)',
-            color: rankView === 'track' ? 'var(--color-ink-invert)' : 'var(--color-ink-soft)',
           }"
           @click="rankView = 'track'"
         >모집단위별 순위</button>
-        <button
+        <button :data-role="rankView === 'univ' ? 'primary' : 'secondary'"
           class="text-base font-medium rounded-lg"
           :style="{
             padding: '6px 14px', cursor: 'pointer',
-            border: '1px solid',
-            borderColor: rankView === 'univ' ? 'var(--color-brand)' : 'var(--color-line)',
-            background: rankView === 'univ' ? 'var(--color-brand)' : 'var(--color-surface)',
-            color: rankView === 'univ' ? 'var(--color-ink-invert)' : 'var(--color-ink-soft)',
           }"
           @click="rankView = 'univ'"
         >대학 전체 순위</button>
 
         <!-- 문자 일괄발송용 CSV (이슈 #24). 마감된 라운드가 하나도 없으면 받을 것이 없다. -->
-        <button
+        <button data-role="secondary"
           v-if="hasFinalized"
           class="text-base font-medium rounded-lg disabled:opacity-40 ml-auto"
-          style="padding: 6px 14px; border: none; background: var(--color-success); color: var(--color-ink-invert); cursor: pointer;"
+          style="padding: 6px 14px; cursor: pointer;"
           :disabled="downloading"
           @click="downloadAllCsv"
         >{{ downloading ? '내려받는 중…' : '전체 결과 CSV' }}</button>
@@ -91,8 +83,7 @@
       <div
         v-for="round in rounds"
         :key="round.id"
-        class="rounded-xl @container round-card"
-        style="background: var(--color-surface); box-shadow: var(--shadow-panel);"
+        class="panel rounded-xl @container round-card"
       >
         <!-- 카드 헤더 -->
         <!-- 카드 위 두 줄(라운드 제목 / 표 머리글)을 고정한다. 기준 스크롤 영역은
@@ -111,19 +102,15 @@
             <template v-else>{{ auth.grade }}학년 {{ auth.classNo }}반 — {{ round.id }}라운드 결과</template>
           </h2>
           <span
-            class="text-base font-semibold flex-shrink-0 whitespace-nowrap"
+            class="status-badge text-base font-semibold flex-shrink-0 whitespace-nowrap"
+            :data-status="round.status"
             style="padding: 3px 12px; border-radius: 999px;"
-            :style="round.status === 'FINALIZED'
-              ? { background: 'var(--color-violet-tint)', color: 'var(--color-violet)' }
-              : round.status === 'CLOSED'
-                ? { background: 'var(--color-brand-tint)', color: 'var(--color-brand-strong)' }
-                : { background: 'var(--color-success-tint)', color: 'var(--color-success-strong)' }"
           >{{ roundStatusLabel(round.status) }}</span>
 
-          <button
+          <button data-role="secondary"
             v-if="round.status === 'FINALIZED'"
             class="text-base font-medium rounded-lg disabled:opacity-40 ml-auto flex-shrink-0 whitespace-nowrap"
-            style="padding: 6px 14px; border: none; background: var(--color-success); color: var(--color-ink-invert); cursor: pointer;"
+            style="padding: 6px 14px; cursor: pointer;"
             :disabled="downloading"
             @click="downloadRoundCsv(round.id)"
           >{{ downloading ? '내려받는 중…' : '이 라운드 CSV' }}</button>
@@ -242,15 +229,15 @@
                           @keyup.esc="cancelEdit"
                         />
                         <div class="flex gap-1.5 flex-wrap">
-                          <button
+                          <button data-role="primary" data-weak
                             class="text-base whitespace-nowrap"
-                            style="flex: 0 0 auto; padding: 4px 10px; border: 1px solid var(--color-brand); border-radius: 6px; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
+                            style="flex: 0 0 auto; padding: 4px 10px; border-radius: 6px; cursor: pointer;"
                             :disabled="savingDepartment || !editingName.trim()"
                             @click="saveDepartment(r)"
                           >저장</button>
-                          <button
+                          <button data-role="secondary"
                             class="text-base whitespace-nowrap"
-                            style="flex: 0 0 auto; padding: 4px 10px; border: 1px solid var(--color-line-strong); border-radius: 6px; background: var(--color-surface); color: var(--color-ink-faint); cursor: pointer;"
+                            style="flex: 0 0 auto; padding: 4px 10px; border-radius: 6px; cursor: pointer;"
                             :disabled="savingDepartment"
                             @click="cancelEdit"
                           >취소</button>
@@ -274,10 +261,10 @@
                       <span v-else class="text-base font-semibold" style="color: var(--color-danger-ink);">미선발</span>
                     </td>
                     <td class="text-center" style="padding: 12px 16px;">
-                      <button
+                      <button data-role="danger" data-weak
                         v-if="r.recommended && !r.abandoned"
                         class="text-base whitespace-nowrap"
-                        style="padding: 6px 12px; border: 1px solid var(--color-danger-line-strong); border-radius: 6px; background: var(--color-surface); color: var(--color-danger); cursor: pointer;"
+                        style="padding: 6px 12px; border-radius: 6px; cursor: pointer;"
                         @click="handleAbandon(r)"
                       >추천 포기</button>
                     </td>

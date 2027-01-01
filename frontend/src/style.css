@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+@import "./styles/glass.css";
 
 @plugin "@tailwindcss/forms";
 @plugin "@tailwindcss/typography";
@@ -19,16 +20,16 @@
  * `static`: 인라인 style 의 var() 만 쓰는 토큰도 빌드 결과에 반드시 남긴다.
  */
 @theme static {
-    --color-brand: #2563eb;
-    --color-brand-deep: #1e40af;
-    --color-brand-light: #3b82f6;
-    --color-brand-line: #bfdbfe;
-    --color-brand-line-strong: #93c5fd;
-    --color-brand-soft: #eff6ff;
-    --color-brand-strong: #1d4ed8;
-    --color-brand-tint: #dbeafe;
-    --color-canvas: #eeecea;
-    --color-caution: #d97706;
+    --color-brand: #6d28d9;
+    --color-brand-deep: #4c1d95;
+    --color-brand-light: #7c3aed;
+    --color-brand-line: rgb(124 58 237 / .4);
+    --color-brand-line-strong: #a78bfa;
+    --color-brand-soft: rgb(139 92 246 / .17);
+    --color-brand-strong: #5b21b6;
+    --color-brand-tint: rgb(139 92 246 / .2);
+    --color-canvas: transparent;
+    --color-caution: #92400e;
     --color-caution-deep: #78350f;
     --color-caution-ink: #92400e;
     --color-caution-light: #fbbf24;
@@ -36,38 +37,39 @@
     --color-caution-line-strong: #fcd34d;
     --color-caution-max: #5c320a;
     --color-caution-soft: #fffbeb;
-    --color-caution-strong: #b45309;
+    --color-caution-strong: #78350f;
     --color-caution-tint: #fef3c7;
     --color-control-busy: #94a3b8;
     --color-control-ink: #1e293b;
-    --color-danger: #ef4444;
+    --color-danger: #b91c1c;
     --color-danger-deep: #b91c1c;
     --color-danger-ink: #991b1b;
-    --color-danger-light: #f87171;
+    --color-danger-light: #b91c1c;
     --color-danger-line: #fecaca;
     --color-danger-line-strong: #fca5a5;
     --color-danger-max: #7f1d1d;
     --color-danger-soft: #fef2f2;
-    --color-danger-strong: #dc2626;
+    --color-danger-strong: #991b1b;
     --color-danger-tint: #fee2e2;
     --color-emerald: #059669;
+    --color-field-line: #6b7588;
     --color-indigo: #4f46e5;
     --color-ink: #1e293b;
     --color-ink-body: #374151;
-    --color-ink-faint: #64748b;
+    --color-ink-faint: #44506a;
     --color-ink-ghost: #cbd5e1;
     --color-ink-invert: white;
     --color-ink-max: #0f172a;
-    --color-ink-muted: #94a3b8;
+    --color-ink-muted: #4d586c;
     --color-ink-pale: #e2e8f0;
-    --color-ink-soft: #475569;
+    --color-ink-soft: #2f3a4d;
     --color-ink-strong: #334155;
-    --color-line: #e2e8f0;
+    --color-line: rgb(71 85 105 / .2);
     --color-line-invert: white;
-    --color-line-soft: #f1f5f9;
+    --color-line-soft: rgb(71 85 105 / .13);
     --color-line-stone: #d4d0cc;
-    --color-line-strong: #cbd5e1;
-    --color-line-warm: #e8e5e2;
+    --color-line-strong: rgb(71 85 105 / .42);
+    --color-line-warm: rgb(71 85 105 / .24);
     --color-orange-deep: #7c2d12;
     --color-orange-ink: #9a3412;
     --color-orange-line: #fed7aa;
@@ -80,20 +82,20 @@
     --color-sky-soft: #f0f9ff;
     --color-sky-strong: #0369a1;
     --color-sky-tint: #e0f2fe;
-    --color-success: #16a34a;
+    --color-success: #166534;
     --color-success-ink: #166534;
-    --color-success-light: #4ade80;
+    --color-success-light: #166534;
     --color-success-line: #bbf7d0;
     --color-success-line-strong: #86efac;
     --color-success-mid: #22c55e;
     --color-success-soft: #f0fdf4;
-    --color-success-strong: #15803d;
+    --color-success-strong: #14532d;
     --color-success-tint: #dcfce7;
-    --color-surface: white;
-    --color-surface-muted: #f1f5f9;
+    --color-surface: rgb(255 255 255 / .4);
+    --color-surface-muted: rgb(255 255 255 / .36);
     --color-surface-strong: #e2e8f0;
-    --color-surface-subtle: #fafafa;
-    --color-surface-sunken: #f8fafc;
+    --color-surface-subtle: rgb(255 255 255 / .28);
+    --color-surface-sunken: rgb(255 255 255 / .28);
     --color-surface-warm: #f5f3f0;
     --color-violet: #7c3aed;
     --color-violet-line: #e9d5ff;
@@ -104,11 +106,16 @@
     --color-yellow-soft: #fefce8;
     --color-yellow-tint: #fef9c3;
 
-    --shadow-panel: 0 1px 4px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04);
-    --shadow-panel-flat: 0 1px 4px rgba(0,0,0,0.07);
-    --shadow-popover: 0 8px 32px rgba(0,0,0,0.15);
+    /* Tailwind 기본 파랑 중 화면 클래스(ring-blue-400 등)가 쓰는 것을 보라로 맞춘다 */
+    --color-blue-400: #a78bfa;
+    --color-blue-600: #6d28d9;
+    --color-blue-700: #5b21b6;
+
+    --shadow-panel: 0 0 0 1px rgb(71 85 105 / .26), inset 0 1px 0 rgb(255 255 255 / .9), 0 1px 2px rgb(30 27 75 / .05), 0 12px 28px -16px rgb(49 46 129 / .28);
+    --shadow-panel-flat: 0 0 0 1px rgb(71 85 105 / .26), inset 0 1px 0 rgb(255 255 255 / .9), 0 1px 2px rgb(30 27 75 / .05), 0 12px 28px -16px rgb(49 46 129 / .28);
+    --shadow-popover: 0 0 0 1px rgb(100 116 139 / .4), 0 18px 44px -12px rgb(15 23 42 / .35);
     --shadow-popover-strong: 0 8px 32px rgba(0,0,0,0.2);
-    --shadow-raised: 0 8px 40px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.05);
+    --shadow-raised: 0 0 0 1px rgb(71 85 105 / .26), inset 0 1px 0 rgb(255 255 255 / .9), 0 2px 4px rgb(30 27 75 / .05), 0 28px 56px -28px rgb(49 46 129 / .36);
     --shadow-hairline: 0 1px 3px rgba(0,0,0,0.06);
 }
 

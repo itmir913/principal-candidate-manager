@@ -1,8 +1,8 @@
 <template>
   <div class="min-h-screen flex items-center justify-center p-6" style="background: var(--color-canvas);">
     <div
-      class="w-full bg-surface"
-      style="max-width: 420px; border-radius: 20px; box-shadow: var(--shadow-raised); padding: 2.5rem;"
+      class="panel panel-raised w-full"
+      style="max-width: 420px; border-radius: 20px; padding: 2.5rem;"
     >
       <!-- 헤더 -->
       <div class="text-center mb-8">
@@ -52,7 +52,7 @@
               required
               :disabled="classesLoading"
               class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400 disabled:opacity-50"
-              style="border: 1px solid var(--color-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box; background: var(--color-surface);"
+              style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box; background: var(--color-surface);"
               @change="onGradeChange"
             >
               <option :value="''">{{ classesLoading ? '로딩 중…' : '선택' }}</option>
@@ -66,7 +66,7 @@
               required
               :disabled="classesLoading || !teacherGrade"
               class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400 disabled:opacity-50"
-              style="border: 1px solid var(--color-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box; background: var(--color-surface);"
+              style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box; background: var(--color-surface);"
             >
               <option :value="''">선택</option>
               <option v-for="c in availableClassNos" :key="c" :value="c">{{ c }}반</option>
@@ -88,15 +88,15 @@
             autocomplete="current-password"
             required
             class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-            style="border: 1px solid var(--color-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
+            style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
           />
         </div>
 
-        <button
+        <button data-role="primary"
           type="submit"
           :disabled="loading || teacherGrade === '' || (!isGraduated && !teacherClassNo)"
           class="w-full text-base font-semibold disabled:opacity-40 transition-colors"
-          style="padding: 12px; border: none; border-radius: 10px; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer; margin-top: 4px;"
+          style="padding: 12px; border-radius: 10px; cursor: pointer; margin-top: 4px;"
         >{{ loading ? '로그인 중…' : '로그인' }}</button>
       </form>
 
@@ -110,15 +110,15 @@
             autocomplete="current-password"
             required
             class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-            style="border: 1px solid var(--color-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
+            style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
           />
         </div>
 
-        <button
+        <button data-role="primary"
           type="submit"
           :disabled="loading"
           class="w-full text-base font-semibold disabled:opacity-40 transition-colors"
-          style="padding: 12px; border: none; border-radius: 10px; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer; margin-top: 4px;"
+          style="padding: 12px; border-radius: 10px; cursor: pointer; margin-top: 4px;"
         >{{ loading ? '로그인 중…' : '로그인' }}</button>
       </form>
 

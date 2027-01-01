@@ -29,7 +29,7 @@
       <div class="overflow-y-auto flex-1" style="padding: 18px 22px;">
 
         <!-- 기본 정보 -->
-        <div class="rounded-xl mb-5" style="background: var(--color-surface-sunken); padding: 14px 16px; border: 1px solid var(--color-line);">
+        <div class="tile-flat rounded-xl mb-5" style="padding: 14px 16px; border: 1px solid var(--color-line);">
           <div class="grid grid-cols-1 gap-2" style="grid-template-columns: auto 1fr;">
             <span class="text-base font-medium" style="color: var(--color-ink-faint);">대학</span>
             <span class="text-base" style="color: var(--color-ink);">{{ app.univ_name }}</span>
@@ -125,20 +125,20 @@
         class="flex items-center justify-end gap-3 flex-shrink-0"
         style="padding: 14px 22px; border-top: 1px solid var(--color-line-soft);"
       >
-        <button
+        <button data-role="secondary"
           class="text-base"
-          style="padding: 9px 20px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-soft); border-radius: 8px; cursor: pointer;"
+          style="padding: 9px 20px; border-radius: 8px; cursor: pointer;"
           @click="$emit('close')"
         >닫기</button>
-        <button
+        <button data-role="danger" data-weak
           class="text-base font-medium"
-          style="padding: 9px 20px; border: 1px solid var(--color-danger-line-strong); background: var(--color-surface); color: var(--color-danger); border-radius: 8px; cursor: pointer;"
+          style="padding: 9px 20px; border-radius: 8px; cursor: pointer;"
           :disabled="deleting"
           @click="onDelete"
         >{{ deleting ? '취소 중...' : '지원 취소' }}</button>
-        <button
+        <button data-role="primary"
           class="text-base font-semibold"
-          style="padding: 9px 22px; border: none; background: var(--color-brand); color: var(--color-ink-invert); border-radius: 8px; cursor: pointer;"
+          style="padding: 9px 22px; border-radius: 8px; cursor: pointer;"
           @click="onEdit"
         >수정</button>
       </div>

@@ -25,9 +25,9 @@
       <div class="flex flex-col w-full lg:w-[300px]">
         <div class="flex items-center justify-between mb-4">
           <h2 class="text-lg font-semibold" style="color: var(--color-ink);">전형요소 목록</h2>
-          <button
+          <button data-role="primary"
             class="text-base font-medium rounded-lg"
-            style="padding: 7px 14px; border: none; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
+            style="padding: 7px 14px; cursor: pointer;"
             @click="openAddForm">+ 전형요소 추가</button>
         </div>
 
@@ -37,11 +37,9 @@
         <div class="flex flex-col gap-2">
           <div
             v-for="area in areas" :key="area.id"
-            class="rounded-xl transition-all"
+            class="panel rounded-xl transition-all"
             :style="{
-              background: 'var(--color-surface)',
               border: editingAreaId === area.id ? '1px solid var(--color-caution-light)' : (selected?.id === area.id ? '1px solid var(--color-brand-line-strong)' : '1px solid var(--color-line)'),
-              boxShadow: 'var(--shadow-panel-flat)',
             }"
           >
             <!-- 보기 모드 -->
@@ -69,14 +67,14 @@
                     <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">전형요소 이름</label>
                     <input v-model="editArea.name" type="text"
                       class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                      style="border: 1px solid var(--color-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;" />
+                      style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;" />
                   </div>
                   <!-- MANUAL은 단위가 항상 '점'(프로그램 강제)이므로 NUMERIC만 단위 입력 -->
                   <div v-if="area.calc_type === 'NUMERIC'">
                     <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">기준값 단위 <span style="color: var(--color-ink-muted);">(선택)</span></label>
                     <input v-model="editArea.unit" type="text" placeholder="예: 시간, 등급 (선택)"
                       class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                      style="border: 1px solid var(--color-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;" />
+                      style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;" />
                   </div>
                   <div class="flex items-center gap-2">
                     <input v-model="editArea.teacher_editable" type="checkbox"
@@ -86,14 +84,14 @@
                   <p v-if="editError" class="text-base" style="color: var(--color-danger);">{{ editError }}</p>
                 </div>
                 <div class="flex gap-2 mt-4">
-                  <button
+                  <button data-role="primary"
                     class="text-base font-semibold rounded-lg"
-                    style="padding: 8px 18px; border: none; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
+                    style="padding: 8px 18px; cursor: pointer;"
                     :disabled="savingArea"
                     @click="saveEdit">저장</button>
-                  <button
+                  <button data-role="secondary"
                     class="text-base rounded-lg"
-                    style="padding: 8px 18px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-faint); cursor: pointer;"
+                    style="padding: 8px 18px; cursor: pointer;"
                     @click="cancelEdit">취소</button>
                 </div>
               </div>
@@ -117,8 +115,8 @@
       <div class="flex-1 min-w-0">
 
         <!-- 전형요소 추가 폼 -->
-        <div v-if="showAddForm" class="rounded-xl @container"
-             style="padding: 20px; background: var(--color-surface); box-shadow: var(--shadow-panel);">
+        <div v-if="showAddForm" class="panel rounded-xl @container"
+             style="padding: 20px;">
           <h3 class="text-base font-semibold mb-4" style="color: var(--color-ink);">새 전형요소 추가</h3>
 
           <!-- ── 1. 기본 템플릿 (맨 위) ───────────────────────── -->
@@ -155,19 +153,19 @@
               <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">전형요소 이름 <span style="color: var(--color-danger);">*</span></label>
               <input v-model="newArea.name" type="text"
                      class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                     style="border: 1px solid var(--color-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;" />
+                     style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;" />
             </div>
             <div>
               <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">만점(반영 비율) <span style="color: var(--color-danger);">*</span></label>
               <input v-model="newArea.max_score_display" type="number" step="0.00001"
                      class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                     style="border: 1px solid var(--color-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;" />
+                     style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;" />
             </div>
             <div>
               <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">점수 산출 방식 <span style="color: var(--color-danger);">*</span></label>
               <select v-model="newArea.calc_type"
                       class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                      style="border: 1px solid var(--color-line); border-radius: 8px; padding: 9px 12px;">
+                      style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px;">
                 <option value="NUMERIC">수치형 입력</option>
                 <option value="CATEGORY">선택형 입력</option>
                 <option value="MANUAL">점수 직접 입력</option>
@@ -177,7 +175,7 @@
               <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">데이터 조회 기준 <span style="color: var(--color-danger);">*</span></label>
               <select v-model="newArea.lookup_scope"
                       class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                      style="border: 1px solid var(--color-line); border-radius: 8px; padding: 9px 12px;">
+                      style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px;">
                 <option value="SIMPLE">기본 조회</option>
                 <option value="COMPOSITE">대학별 환산점수 조회</option>
               </select>
@@ -186,7 +184,7 @@
               <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">구간 탐색 방향 <span style="color: var(--color-danger);">*</span></label>
               <select v-model="newArea.match_mode"
                       class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                      style="border: 1px solid var(--color-line); border-radius: 8px; padding: 9px 12px;">
+                      style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px;">
                 <option value="">선택하세요</option>
                 <option value="UPPER">▲ 기준값 이상(클수록 만점)</option>
                 <option value="LOWER">▼ 기준값 이하(작을수록 만점)</option>
@@ -197,7 +195,7 @@
               <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">복수 활동 처리 방식 <span style="color: var(--color-danger);">*</span></label>
               <select v-model="newArea.category_agg"
                       class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                      style="border: 1px solid var(--color-line); border-radius: 8px; padding: 9px 12px;">
+                      style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px;">
                 <option value="">선택하세요</option>
                 <option value="SUM">중복 선택 가능 (점수 합산)</option>
                 <option value="MAX">최대 1개만 인정 (최고점 반영)</option>
@@ -207,7 +205,7 @@
               <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">기준값 단위 <span style="color: var(--color-ink-muted);">(선택)</span></label>
               <input v-model="newArea.unit" type="text" placeholder="예: 시간, 등급 (선택)"
                      class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-                     style="border: 1px solid var(--color-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;" />
+                     style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px; box-sizing: border-box;" />
             </div>
             <div class="flex items-center gap-2">
               <input v-model="newArea.teacher_editable" type="checkbox" id="te" class="accent-blue-600 w-4 h-4" />
@@ -215,14 +213,14 @@
             </div>
             <p v-if="addError" class="text-base" style="color: var(--color-danger);">{{ addError }}</p>
             <div class="flex gap-2 pt-1">
-              <button
+              <button data-role="primary"
                   class="text-base font-semibold rounded-lg"
-                  style="padding: 8px 18px; border: none; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
+                  style="padding: 8px 18px; cursor: pointer;"
                   :disabled="savingArea"
                   @click="addArea">저장</button>
-              <button
+              <button data-role="secondary"
                   class="text-base rounded-lg"
-                  style="padding: 8px 18px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-faint); cursor: pointer;"
+                  style="padding: 8px 18px; cursor: pointer;"
                   @click="showAddForm = false">취소</button>
             </div>
           </div>
@@ -236,8 +234,8 @@
           <p class="text-base font-medium mb-2" style="color: var(--color-ink-faint);">점수 산출 방식</p>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
             <div v-for="d in CALC_TYPE_DESCS" :key="d.key"
-                 class="rounded-lg text-base"
-                 style="padding: 12px 14px; background: var(--color-surface-sunken); border: 1px solid var(--color-line);">
+                 class="tile-flat rounded-lg text-base"
+                 style="padding: 12px 14px; border: 1px solid var(--color-line);">
               <p class="font-semibold" style="color: var(--color-ink); margin: 0 0 4px;">{{ d.label }}</p>
               <p style="color: var(--color-ink-faint); margin: 0; line-height: 1.5;">{{ d.desc }}</p>
             </div>
@@ -247,8 +245,8 @@
           <p class="text-base font-medium mb-2" style="color: var(--color-ink-faint);">데이터 조회 기준</p>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
             <div v-for="d in LOOKUP_SCOPE_DESCS" :key="d.key"
-                 class="rounded-lg text-base"
-                 style="padding: 12px 14px; background: var(--color-surface-sunken); border: 1px solid var(--color-line);">
+                 class="tile-flat rounded-lg text-base"
+                 style="padding: 12px 14px; border: 1px solid var(--color-line);">
               <p class="font-semibold" style="color: var(--color-ink); margin: 0 0 4px;">{{ d.label }}</p>
               <p style="color: var(--color-ink-faint); margin: 0; line-height: 1.5;">{{ d.desc }}</p>
             </div>
@@ -274,8 +272,8 @@
           </div>
 
           <!-- 기본 정보 카드 -->
-          <div class="rounded-xl mb-5"
-            style="padding: 18px 20px; background: var(--color-surface); box-shadow: var(--shadow-panel);">
+          <div class="panel rounded-xl mb-5"
+            style="padding: 18px 20px;">
             <div class="flex flex-wrap gap-x-8 gap-y-2">
               <span class="text-base"><span class="font-medium mr-2" style="color: var(--color-ink-muted);">만점</span><span style="color: var(--color-ink);">{{ displayScore(selected.max_score) }}점</span></span>
               <span class="text-base"><span class="font-medium mr-2" style="color: var(--color-ink-muted);">조회 기준</span><span style="color: var(--color-ink);">{{ lookupScopeLabel(selected.lookup_scope) }}</span></span>
@@ -363,8 +361,8 @@
               @highlight="onDemoHighlight" />
 
             <!-- 점수 기준 목록 -->
-            <div class="mt-5 rounded-xl overflow-hidden"
-              style="background: var(--color-surface); box-shadow: var(--shadow-panel); max-height: 400px; overflow-x: auto; overflow-y: auto;">
+            <div class="panel mt-5 rounded-xl overflow-hidden"
+              style="max-height: 400px; overflow-x: auto; overflow-y: auto;">
               <p v-if="scoreLoadError" class="text-base text-center" style="padding: 32px; color: var(--color-danger);">
                 점수 기준을 불러오지 못했습니다: {{ scoreLoadError }}
               </p>
@@ -417,18 +415,18 @@
               </table>
             </div>
             <div v-if="scorePage.total > 0" class="mt-4 flex items-center justify-center gap-4">
-              <button
+              <button data-role="secondary"
                 class="text-base rounded-lg disabled:opacity-40 disabled:cursor-not-allowed"
-                style="padding: 8px 18px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-soft); cursor: pointer;"
+                style="padding: 8px 18px; cursor: pointer;"
                 :disabled="scorePage.page <= 1"
                 @click="loadScoreRows(scorePage.page - 1)">&lt; 이전</button>
               <span class="text-base" style="color: var(--color-ink-faint);">
                 {{ scorePage.page }} / {{ Math.ceil(scorePage.total / scorePage.per_page) }} 페이지
                 (총 {{ scorePage.total }}행)
               </span>
-              <button
+              <button data-role="secondary"
                 class="text-base rounded-lg disabled:opacity-40 disabled:cursor-not-allowed"
-                style="padding: 8px 18px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-soft); cursor: pointer;"
+                style="padding: 8px 18px; cursor: pointer;"
                 :disabled="scorePage.page >= Math.ceil(scorePage.total / scorePage.per_page)"
                 @click="loadScoreRows(scorePage.page + 1)">다음 &gt;</button>
             </div>
@@ -478,13 +476,13 @@
             <div v-if="selected.lookup_scope === 'COMPOSITE'"
                  v-show="baseStudentType === 'enrolled'"
                  class="mt-3 flex flex-wrap gap-2">
-              <label class="text-base rounded-lg cursor-pointer"
-                style="padding: 9px 16px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-soft);">
+              <label data-role="secondary" class="text-base rounded-lg cursor-pointer"
+                style="padding: 9px 16px;">
                 대교협 석차연명부
                 <input type="file" accept=".xlsx" class="hidden" @change="onExternalFile('daegyo', $event)" />
               </label>
-              <label class="text-base rounded-lg cursor-pointer"
-                style="padding: 9px 16px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-soft);">
+              <label data-role="secondary" class="text-base rounded-lg cursor-pointer"
+                style="padding: 9px 16px;">
                 유니브 석차연명부
                 <input type="file" accept=".xls" class="hidden" @change="onExternalFile('univ', $event)" />
               </label>
@@ -509,8 +507,8 @@
             <ImportResultBox v-if="baseResult" :result="baseResult" class="mt-3" />
 
             <!-- 기초 데이터 목록 -->
-            <div class="mt-5 rounded-xl overflow-hidden"
-              style="background: var(--color-surface); box-shadow: var(--shadow-panel); max-height: 400px; overflow-x: auto; overflow-y: auto;">
+            <div class="panel mt-5 rounded-xl overflow-hidden"
+              style="max-height: 400px; overflow-x: auto; overflow-y: auto;">
               <p v-if="baseLoadError" class="text-base text-center" style="padding: 32px; color: var(--color-danger);">
                 기초 데이터를 불러오지 못했습니다: {{ baseLoadError }}
               </p>
@@ -554,18 +552,18 @@
               </table>
             </div>
             <div v-if="basePage.total > 0" class="mt-4 flex items-center justify-center gap-4">
-              <button
+              <button data-role="secondary"
                 class="text-base rounded-lg disabled:opacity-40 disabled:cursor-not-allowed"
-                style="padding: 8px 18px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-soft); cursor: pointer;"
+                style="padding: 8px 18px; cursor: pointer;"
                 :disabled="basePage.page <= 1"
                 @click="loadBaseRows(basePage.page - 1)">&lt; 이전</button>
               <span class="text-base" style="color: var(--color-ink-faint);">
                 {{ basePage.page }} / {{ Math.ceil(basePage.total / basePage.per_page) }} 페이지
                 (총 {{ basePage.total }}행)
               </span>
-              <button
+              <button data-role="secondary"
                 class="text-base rounded-lg disabled:opacity-40 disabled:cursor-not-allowed"
-                style="padding: 8px 18px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-soft); cursor: pointer;"
+                style="padding: 8px 18px; cursor: pointer;"
                 :disabled="basePage.page >= Math.ceil(basePage.total / basePage.per_page)"
                 @click="loadBaseRows(basePage.page + 1)">다음 &gt;</button>
             </div>
@@ -594,8 +592,8 @@
         style="border-radius: 14px; box-shadow: var(--shadow-popover); width: 85vw; height: 85vh; max-height: 90vh; overflow-y: auto; padding: 1.75rem;">
         <h3 class="text-lg font-semibold mb-1" style="color: var(--color-ink);">{{ extModal.title }}</h3>
         <p class="text-base" :class="extModal.headerInfo ? 'mb-2' : 'mb-5'" style="color: var(--color-ink-soft);">{{ extModal.fileName }}</p>
-        <p v-if="extModal.headerInfo" class="text-base mb-5"
-          style="color: var(--color-ink-soft); background: var(--color-surface-sunken); border: 1px solid var(--color-line); border-radius: 8px; padding: 10px 14px; word-break: break-all;">
+        <p v-if="extModal.headerInfo" class="tile-flat text-base mb-5"
+          style="color: var(--color-ink-soft); border: 1px solid var(--color-line); border-radius: 8px; padding: 10px 14px; word-break: break-all;">
           {{ extModal.headerInfo }}
         </p>
 
@@ -604,20 +602,20 @@
             <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">대학명 <span style="color: var(--color-danger);">*</span></label>
             <input v-model="extModal.univName" type="text"
               class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-              style="border: 1px solid var(--color-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
+              style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
               placeholder="예: 서울대학교" />
           </div>
           <div>
             <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">모집단위명 <span style="color: var(--color-danger);">*</span></label>
             <div class="flex gap-2 mb-1.5">
-              <button v-for="p in TRACK_PRESETS" :key="p" type="button"
+              <button data-role="secondary" v-for="p in TRACK_PRESETS" :key="p" type="button"
                 class="text-base rounded-lg"
-                style="padding: 6px 14px; border: 1px solid var(--color-line); background: var(--color-surface-sunken); color: var(--color-ink-soft); cursor: pointer;"
+                style="padding: 6px 14px; cursor: pointer;"
                 @click="extModal.trackName = p">{{ p }}</button>
             </div>
             <input v-model="extModal.trackName" type="text"
               class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-              style="border: 1px solid var(--color-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
+              style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
               placeholder="예: 자연계열" />
           </div>
         </div>
@@ -652,13 +650,13 @@
         <p v-if="extModal.error" class="text-base mb-4" style="color: var(--color-danger);">{{ extModal.error }}</p>
 
         <div class="flex justify-end gap-2">
-          <button
+          <button data-role="secondary"
             class="text-base rounded-lg"
-            style="padding: 10px 20px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-faint); cursor: pointer;"
+            style="padding: 10px 20px; cursor: pointer;"
             @click="closeExtModal">취소</button>
-          <button
+          <button data-role="primary"
             class="text-base font-semibold rounded-lg disabled:opacity-50"
-            style="padding: 10px 20px; border: none; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
+            style="padding: 10px 20px; cursor: pointer;"
             :disabled="extModal.importing || !extModal.univName.trim() || !extModal.trackName.trim()"
             @click="doExtImport">
             {{ extModal.importing ? '가져오는 중…' : '가져오기' }}
@@ -1274,8 +1272,8 @@ const ExcelPanel = defineComponent({
       finally { uploading.value = false; evt.target.value = '' }
     }
 
-    const btnStyle = 'padding: 9px 16px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-soft); border-radius: 8px; font-size: 16px; cursor: pointer;'
-    const uploadStyle = (up) => `padding: 9px 16px; border-radius: 8px; font-size: 16px; cursor: pointer; color: var(--color-ink-invert); background: ${up ? 'var(--color-control-busy)' : 'var(--color-brand)'};`
+    // 색은 data-role 이 정한다(styles/glass.css)
+    const btnStyle = 'padding: 9px 16px; border-radius: 8px; font-size: 16px; cursor: pointer;'
 
     return () => h('div', { class: 'space-y-2' }, [
       h('div', { class: 'flex flex-wrap gap-2 items-center' }, [
@@ -1305,7 +1303,7 @@ const ExcelPanel = defineComponent({
           h('span', { style: 'color: var(--color-ink-ghost); user-select: none;' }, '|'),
         ] : []),
 
-        h('button', { style: btnStyle, disabled: downloading.value, onClick: dlTemplate },
+        h('button', { 'data-role': 'secondary', style: btnStyle, disabled: downloading.value, onClick: dlTemplate },
         props.panel === "base"
             ? (props.studentType === 'enrolled'
                 ? '재학생 양식 다운로드'
@@ -1313,7 +1311,7 @@ const ExcelPanel = defineComponent({
             : '양식 다운로드'
         ),
 
-        h('label', { style: uploadStyle(uploading.value) }, [
+        h('label', { 'data-role': 'primary', 'data-busy': uploading.value ? '' : undefined, style: btnStyle }, [
           uploading.value
               ? '가져오는 중…'
               : props.panel === 'base'
@@ -1325,7 +1323,7 @@ const ExcelPanel = defineComponent({
         ]),
 
         h('span', { style: 'color: var(--color-ink-ghost); user-select: none;' }, '|'),
-        h('button', { style: btnStyle, disabled: downloading.value, onClick: dlExport }, '전체 목록 다운로드'),
+        h('button', { 'data-role': 'secondary', style: btnStyle, disabled: downloading.value, onClick: dlExport }, '전체 목록 다운로드'),
       ]),
       h('p', { style: 'font-size: 16px; color: var(--color-caution-ink);' },
         props.panel === 'base'

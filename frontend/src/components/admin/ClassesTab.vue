@@ -8,31 +8,31 @@
         <h1 class="text-2xl font-semibold" style="color: var(--color-ink); margin: 0;">학급 관리</h1>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <button
+        <button data-role="secondary"
             class="flex items-center gap-1.5 text-base font-medium rounded-lg disabled:opacity-40"
-            style="padding: 9px 16px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-soft); cursor: pointer;"
+            style="padding: 9px 16px; cursor: pointer;"
             :disabled="uploading || downloading"
             @click="dlTemplate"
         >양식 다운로드</button>
-        <label
+        <label data-role="primary"
             class="flex items-center gap-1.5 text-base font-medium rounded-lg cursor-pointer"
             :class="uploading ? 'opacity-60' : ''"
-            style="padding: 9px 16px; background: var(--color-brand); color: var(--color-ink-invert);"
+            style="padding: 9px 16px;"
         >
           {{ uploading ? '가져오는 중…' : '가져오기' }}
           <input type="file" accept=".xlsx,.csv" class="hidden" :disabled="uploading" @change="onFileChange" />
         </label>
         <span style="color: var(--color-ink-ghost); user-select: none;">|</span>
-        <button
+        <button data-role="primary"
             class="flex items-center gap-1.5 text-base font-medium rounded-lg disabled:opacity-40"
-            style="padding: 9px 16px; border: none; background: var(--color-success); color: var(--color-ink-invert); cursor: pointer;"
+            style="padding: 9px 16px; cursor: pointer;"
             :disabled="showAddForm"
             @click="showAddForm = true"
         >+ 추가</button>
         <span style="color: var(--color-ink-ghost); user-select: none;">|</span>
-        <button
+        <button data-role="secondary"
           class="flex items-center gap-1.5 text-base font-medium rounded-lg disabled:opacity-40"
-          style="padding: 9px 16px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-soft); cursor: pointer;"
+          style="padding: 9px 16px; cursor: pointer;"
           :disabled="uploading || downloading"
           @click="dlExport"
         >전체 목록 다운로드</button>
@@ -60,29 +60,29 @@
     </div>
 
     <!-- 학급 추가 폼 -->
-    <div v-if="showAddForm" class="mb-5 rounded-xl"
-      style="padding: 20px 22px; background: var(--color-surface); box-shadow: var(--shadow-panel);">
+    <div v-if="showAddForm" class="panel mb-5 rounded-xl"
+      style="padding: 20px 22px;">
       <h3 class="text-lg font-semibold mb-4" style="color: var(--color-ink);">새 학급 추가</h3>
       <div class="flex gap-4 items-end flex-wrap">
         <div>
           <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">학년</label>
           <input v-model.number="newGrade" type="number" min="1" max="3"
             class="text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-            style="width: 72px; border: 1px solid var(--color-line); border-radius: 8px; padding: 9px 12px;"
+            style="width: 72px; border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px;"
             placeholder="3" />
         </div>
         <div>
           <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">반</label>
           <input v-model.number="newClassNo" type="number" min="1"
             class="text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-            style="width: 72px; border: 1px solid var(--color-line); border-radius: 8px; padding: 9px 12px;"
+            style="width: 72px; border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px;"
             placeholder="1" />
         </div>
         <div>
           <label class="block text-base font-medium mb-1.5" style="color: var(--color-ink-faint);">담임명</label>
           <input v-model="newTeacherName" type="text"
             class="text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-            style="width: 140px; border: 1px solid var(--color-line); border-radius: 8px; padding: 9px 12px;"
+            style="width: 140px; border: 1px solid var(--color-field-line); border-radius: 8px; padding: 9px 12px;"
             placeholder="홍길동" />
         </div>
         <div>
@@ -93,19 +93,19 @@
             class="text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
             :style="{
               width: '170px', border: '1px solid', borderRadius: '8px', padding: '9px 12px',
-              borderColor: newPassword && newPassword.length < 4 ? 'var(--color-danger-light)' : 'var(--color-line)',
+              borderColor: newPassword && newPassword.length < 4 ? 'var(--color-danger-light)' : 'var(--color-field-line)',
             }" />
         </div>
         <div class="flex gap-2 items-center">
-          <button
+          <button data-role="primary"
             class="text-base font-semibold rounded-lg disabled:opacity-40"
-            style="padding: 9px 20px; border: none; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
+            style="padding: 9px 20px; cursor: pointer;"
             :disabled="saving"
             @click="addRow"
           >{{ saving ? '저장 중…' : '저장' }}</button>
-          <button
+          <button data-role="secondary"
             class="text-base rounded-lg"
-            style="padding: 9px 20px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-faint); cursor: pointer;"
+            style="padding: 9px 20px; cursor: pointer;"
             @click="cancelAdd"
           >취소</button>
           <span v-if="newPassword && newPassword.length < 4" class="text-base" style="color: var(--color-danger);">
@@ -118,8 +118,7 @@
     <p v-if="error" class="text-base mb-3" style="color: var(--color-danger);">{{ error }}</p>
 
     <!-- 학급 테이블 -->
-    <div class="rounded-xl overflow-hidden"
-      style="background: var(--color-surface); box-shadow: var(--shadow-panel);">
+    <div class="panel rounded-xl overflow-hidden">
       <div class="overflow-x-auto">
         <table style="border-collapse: collapse; table-layout: fixed; width: 100%; min-width: 660px;">
           <colgroup>
@@ -141,7 +140,7 @@
               <!-- 일반 행 -->
               <tr v-if="editing?.grade !== row.grade || editing?.class_no !== row.class_no"
                 style="border-bottom: 1px solid var(--color-line-soft); transition: background 0.1s;"
-                class="hover:bg-slate-50">
+               >
                 <td class="text-base" style="padding: 14px 20px; color: var(--color-ink);">{{ row.grade }}</td>
                 <td class="text-base" style="padding: 14px 20px; color: var(--color-ink);">{{ row.class_no }}</td>
                 <td class="text-base" style="padding: 14px 20px; color: var(--color-ink);">{{ row.teacher_name ?? '-' }}</td>
@@ -170,15 +169,15 @@
                     <input v-model="editPassword" type="password" placeholder="새 비밀번호"
                       class="text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
                       style="width: 140px; border: 1px solid var(--color-brand-line-strong); border-radius: 6px; padding: 7px 10px;" />
-                    <button
+                    <button data-role="primary" data-weak
                       class="text-base font-semibold rounded-lg disabled:opacity-40"
-                      style="padding: 7px 16px; border: none; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
+                      style="padding: 7px 16px; cursor: pointer;"
                       :disabled="saving"
                       @click="saveEdit(row)"
                     >{{ saving ? '저장 중…' : '저장' }}</button>
-                    <button
+                    <button data-role="secondary"
                       class="text-base rounded-lg"
-                      style="padding: 7px 16px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-faint); cursor: pointer;"
+                      style="padding: 7px 16px; cursor: pointer;"
                       :disabled="saving" @click="editing = null"
                     >취소</button>
                   </div>

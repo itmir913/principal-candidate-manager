@@ -12,7 +12,7 @@
     <HelpBox v-bind="HELP" storage-key="help_settings" class="mb-5" />
 
     <!-- 제목 설정 카드 -->
-    <div class="rounded-xl" style="border: 1px solid var(--color-line); background: var(--color-surface); padding: 24px;">
+    <div class="panel rounded-xl" style="padding: 24px;">
       <h2 class="text-lg font-semibold" style="color: var(--color-ink); margin: 0 0 4px;">프로그램 제목</h2>
       <p class="text-base" style="color: var(--color-ink-faint); margin: 0 0 20px; line-height: 1.6;">
         로그인 화면과 사이드바에 표시됩니다. 학교 이름을 넣거나, 두 개의 프로그램을 함께
@@ -32,7 +32,7 @@
             :disabled="saving"
             placeholder="○○고등학교 학교장추천"
             class="w-full rounded-lg text-base"
-            style="padding: 10px 12px; border: 1px solid var(--color-line-strong);"
+            style="padding: 10px 12px; border: 1px solid var(--color-field-line);"
           />
           <p class="text-base" style="color: var(--color-ink-muted); margin: 4px 0 16px;">{{ title.length }} / {{ MAX_TITLE }}자</p>
 
@@ -44,7 +44,7 @@
             :disabled="saving"
             placeholder="인원 제한 없는 대학"
             class="w-full rounded-lg text-base"
-            style="padding: 10px 12px; border: 1px solid var(--color-line-strong);"
+            style="padding: 10px 12px; border: 1px solid var(--color-field-line);"
           />
           <p class="text-base" style="color: var(--color-ink-muted); margin: 4px 0 0;">
             비워 두면 제목만 표시됩니다. {{ desc.length }} / {{ MAX_DESC }}자
@@ -56,8 +56,8 @@
           <p class="text-base font-medium mb-1.5" style="color: var(--color-ink-soft);">로그인 화면 미리보기</p>
           <!-- flex-1 로 남은 높이를 채운다 — h-full 은 라벨 높이만큼 넘친다 -->
           <div
-            class="rounded-lg flex flex-col items-center justify-center flex-1"
-            style="background: var(--color-surface-sunken); border: 1px solid var(--color-line); padding: 24px 20px; text-align: center; min-height: 140px;"
+            class="tile-flat rounded-lg flex flex-col items-center justify-center flex-1"
+            style="border: 1px solid var(--color-line); padding: 24px 20px; text-align: center; min-height: 140px;"
           >
             <p class="text-2xl font-bold" style="color: var(--color-ink); margin: 0 0 6px;">{{ title.trim() || '제목을 입력하세요' }}</p>
             <p v-if="desc.trim()" class="text-base" style="color: var(--color-ink-muted); margin: 0;">{{ desc.trim() }}</p>
@@ -76,15 +76,15 @@
       <p v-if="error" class="text-base mb-3" style="color: var(--color-danger-strong); margin-top: 0;">{{ error }}</p>
 
       <div class="flex items-center gap-2">
-        <button
+        <button data-role="primary"
           class="text-base font-medium rounded-lg disabled:opacity-40"
-          style="padding: 10px 20px; border: none; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
+          style="padding: 10px 20px; cursor: pointer;"
           :disabled="!canSave"
           @click="save"
         >{{ saving ? '저장 중…' : '저장' }}</button>
-        <button
+        <button data-role="secondary"
           class="text-base font-medium rounded-lg disabled:opacity-40"
-          style="padding: 10px 20px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-soft); cursor: pointer;"
+          style="padding: 10px 20px; cursor: pointer;"
           :disabled="saving || !dirty"
           @click="reset"
         >되돌리기</button>
@@ -95,8 +95,8 @@
     <!-- About — 업데이트 & 백업 탭에서 옮겨 왔다. 프로그램 자체에 대한 정보라
          버전·백업 안내보다 설정 화면에 있는 편이 찾기 쉽다. -->
     <div
-      class="rounded-xl mt-6"
-      style="border: 1px solid var(--color-line); background: var(--color-surface); overflow: hidden;"
+      class="panel rounded-xl mt-6"
+      style="overflow: hidden;"
     >
       <div class="px-6 py-4" style="border-bottom: 1px solid var(--color-line-soft);">
         <h2 class="text-base font-semibold" style="color: var(--color-ink);">About</h2>

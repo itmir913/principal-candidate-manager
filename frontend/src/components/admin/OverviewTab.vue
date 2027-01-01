@@ -30,8 +30,8 @@
       <ProductInfoCard :version="data.version" />
       <div
         v-if="appInfo.loaded && !appInfo.configured"
-        class="rounded-xl flex items-center gap-3 flex-wrap"
-        style="padding: 16px 24px; background: var(--color-surface); box-shadow: var(--shadow-panel);"
+        class="panel rounded-xl flex items-center gap-3 flex-wrap"
+        style="padding: 16px 24px;"
       >
         <div>
           <p class="text-base font-semibold" style="color: var(--color-ink-soft); margin: 0;">프로그램 제목이 지정되지 않았습니다</p>
@@ -40,28 +40,25 @@
             프로그램을 두 개 운영할 때 서로 구분됩니다.
           </p>
         </div>
-        <button
+        <button data-role="primary"
             class="flex items-center gap-1 text-base font-medium rounded-lg ml-auto flex-shrink-0"
-            style="padding: 7px 14px; border: none; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
+            style="padding: 7px 14px; cursor: pointer;"
             @click="setActiveTab('settings')"
         >설정하러 가기 <ArrowRight :size="15" /></button>
       </div>
 
       <!-- ③ 서버 접속 정보 -->
-      <div class="rounded-xl" style="padding: 20px 24px; background: var(--color-surface); box-shadow: var(--shadow-panel);">
+      <div class="panel rounded-xl" style="padding: 20px 24px;">
         <SectionLabel title="서버 접속 정보" />
         <div class="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-2">
-          <div class="rounded-lg font-mono text-base select-all"
-            style="padding: 10px 16px; background: var(--color-surface-sunken); border: 1px solid var(--color-line); color: var(--color-ink); min-width: 0; overflow-x: auto; white-space: nowrap;">
+          <div class="tile-flat rounded-lg font-mono text-base select-all"
+            style="padding: 10px 16px; border: 1px solid var(--color-line); color: var(--color-ink); min-width: 0; overflow-x: auto; white-space: nowrap;">
             http://{{ data.server_addr }}
           </div>
-          <button
+          <button :data-role="copied ? 'confirm' : 'primary'"
             @click="handleCopy"
             class="flex items-center justify-center gap-1.5 text-base font-semibold rounded-lg transition-colors"
-            style="padding: 10px 20px; border: none; cursor: pointer; white-space: nowrap;"
-            :style="copied
-              ? { background: 'var(--color-success)', color: 'var(--color-ink-invert)' }
-              : { background: 'var(--color-brand)', color: 'var(--color-ink-invert)' }"
+            style="padding: 10px 20px; cursor: pointer; white-space: nowrap;"
           >
             <Check v-if="copied" :size="16" />
             <Copy v-else :size="16" />
@@ -74,8 +71,8 @@
       </div>
 
       <!-- 라운드 시작 전 준비 체크리스트 -->
-      <div v-if="!data.round && checklist" class="rounded-xl"
-           style="padding: 20px 24px; background: var(--color-surface); box-shadow: var(--shadow-panel);">
+      <div v-if="!data.round && checklist" class="panel rounded-xl"
+           style="padding: 20px 24px;">
         <SectionLabel title="첫 번째 라운드 시작 전 준비 체크리스트" />
 
         <div class="flex flex-col gap-2">
@@ -96,16 +93,16 @@
               </p>
               <p class="text-base" style="margin: 2px 0 0; color: var(--color-ink-muted);">{{ item.desc }}</p>
             </div>
-            <button
+            <button data-role="primary"
                 v-if="item.count === 0"
                 class="flex items-center gap-1 text-base font-medium rounded-lg ml-auto flex-shrink-0"
-                style="padding: 7px 14px; border: none; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
+                style="padding: 7px 14px; cursor: pointer;"
                 @click="setActiveTab(item.tab)"
             >설정하러 가기 <ArrowRight :size="15" /></button>
-            <button
+            <button data-role="secondary"
                 v-else
                 class="flex items-center gap-1 text-base rounded-lg ml-auto flex-shrink-0"
-                style="padding: 7px 14px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-faint); cursor: pointer;"
+                style="padding: 7px 14px; cursor: pointer;"
                 @click="setActiveTab(item.tab)"
             >보기 <ArrowRight :size="15" /></button>
           </div>
@@ -117,9 +114,9 @@
           <p class="text-base font-semibold" style="margin: 0; color: var(--color-brand-strong);">
             모든 준비가 끝났습니다. 이제 첫 번째 라운드를 열어 담임교사의 입력을 시작할 수 있습니다.
           </p>
-          <button
+          <button data-role="primary"
               class="flex items-center gap-1 text-base font-semibold rounded-lg ml-auto flex-shrink-0"
-              style="padding: 7px 14px; border: none; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
+              style="padding: 7px 14px; cursor: pointer;"
               @click="setActiveTab('rounds')"
           >라운드 관리로 이동 <ArrowRight :size="15" /></button>
         </div>
@@ -135,7 +132,7 @@
       />
 
       <!-- ④ 현재 라운드 -->
-      <div class="rounded-xl" style="padding: 20px 24px; background: var(--color-surface); box-shadow: var(--shadow-panel);">
+      <div class="panel rounded-xl" style="padding: 20px 24px;">
         <SectionLabel title="현재 라운드" />
         <div v-if="data.round" class="flex items-center gap-3 flex-wrap">
           <span class="text-3xl font-bold" style="color: var(--color-ink);">{{ data.round.id }}차 라운드</span>
@@ -157,7 +154,7 @@
 
       <!-- ⑤ 학급별 지원자 현황 (라운드 있을 때만) -->
       <template v-if="data.round">
-        <div class="rounded-xl overflow-hidden flex flex-col" style="min-height: 200px; background: var(--color-surface); box-shadow: var(--shadow-panel);">
+        <div class="panel rounded-xl overflow-hidden flex flex-col" style="min-height: 200px;">
           <div style="padding: 20px 24px 0;">
             <SectionLabel title="이번 라운드 · 학급별 지원자 현황" />
           </div>
@@ -169,11 +166,11 @@
           <div v-else class="flex flex-col lg:flex-row gap-6" style="padding: 0 24px 20px;">
             <!-- 요약 카드 (lg 미만: 표 위에 가로 배치 / lg 이상: 표 오른쪽에 세로 배치) -->
             <div class="flex flex-col md:flex-row lg:flex-col gap-3 lg:justify-center lg:order-last" style="min-width: 140px;">
-              <div class="flex-1 lg:flex-none rounded-xl text-center" style="padding: 16px; background: var(--color-surface-sunken);">
+              <div class="tile flex-1 lg:flex-none rounded-xl text-center" style="padding: 16px;">
                 <p class="text-2xl font-bold" style="color: var(--color-ink);">{{ totalApplicants }}명</p>
                 <p class="text-base mt-0.5" style="color: var(--color-ink-muted);">총 지원자</p>
               </div>
-              <div class="flex-1 lg:flex-none rounded-xl text-center"
+              <div class="tile-ring flex-1 lg:flex-none rounded-xl text-center"
                 :style="zeroClassCount > 0
                   ? { padding: '16px', background: 'var(--color-danger-soft)' }
                   : { padding: '16px', background: 'var(--color-success-soft)' }"
@@ -185,7 +182,7 @@
                   미입력 학급
                 </p>
               </div>
-              <div class="flex-1 lg:flex-none rounded-xl text-center"
+              <div class="tile-ring flex-1 lg:flex-none rounded-xl text-center"
                 :style="unconfirmedCount > 0
                   ? { padding: '16px', background: 'var(--color-caution-soft)' }
                   : { padding: '16px', background: 'var(--color-success-soft)' }"
@@ -289,7 +286,7 @@
         </div>
 
         <!-- ⑥ 모집단위별 지원 현황 -->
-        <div class="rounded-xl overflow-hidden flex flex-col" style="min-height: 200px; background: var(--color-surface); box-shadow: var(--shadow-panel);">
+        <div class="panel rounded-xl overflow-hidden flex flex-col" style="min-height: 200px;">
           <div style="padding: 20px 24px 0;">
             <SectionLabel title="이번 라운드 · 모집단위별 지원 현황" />
           </div>
@@ -339,7 +336,6 @@
                   <tr
                     v-for="track in univ.tracks"
                     :key="track.track_id"
-                    class="hover:bg-slate-50"
                     style="border-bottom: 1px solid var(--color-line-soft); transition: background 0.1s;"
                   >
                     <!-- 파이 차트 or 무제한 표시 -->
@@ -399,12 +395,12 @@
       </template>
 
       <!-- ⑦ 전체 누적 통계 (항상 표시) -->
-      <div class="rounded-xl" style="padding: 20px 24px; background: var(--color-surface); box-shadow: var(--shadow-panel);">
+      <div class="panel rounded-xl" style="padding: 20px 24px;">
         <SectionLabel title="전체 누적 통계" />
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
           <div v-for="stat in allTimeStats" :key="stat.label"
-            class="rounded-xl text-center"
-            style="padding: 18px 12px; background: var(--color-surface-sunken);">
+            class="tile rounded-xl text-center"
+            style="padding: 18px 12px;">
             <p class="text-2xl font-bold" style="color: var(--color-ink);">{{ stat.value }}</p>
             <p class="text-base mt-0.5" style="color: var(--color-ink-muted);">{{ stat.label }}</p>
           </div>

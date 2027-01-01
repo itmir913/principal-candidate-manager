@@ -18,29 +18,40 @@
       :items="HELP_EMPTY.items"
     />
 
-    <div class="flex flex-col lg:flex-row lg:items-start gap-6">
+    <div class="flex flex-col" :class="listOpen ? 'lg:flex-row lg:items-start gap-6' : 'gap-3'">
 
       <!-- ── 좌측: 라운드 목록 ────────────────────────────────── -->
-      <div class="flex-shrink-0 flex flex-col w-full lg:w-[300px]">
-        <div class="flex items-center justify-between mb-4">
-          <h2 class="text-lg font-semibold" style="color: var(--color-ink);">라운드 목록</h2>
-          <button
+      <div class="flex-shrink-0 flex flex-col w-full" :class="{ 'lg:w-[300px]': listOpen }">
+        <div class="flex items-center justify-between" :class="{ 'mb-4': listOpen }">
+          <h2 class="text-lg font-semibold" style="color: var(--color-ink);">
+            <button
+              type="button"
+              class="flex items-center gap-1.5"
+              style="background: none; border: none; padding: 0; cursor: pointer;"
+              :aria-expanded="listOpen"
+              @click="listOpen = !listOpen"
+            >
+              <ChevronDown v-if="listOpen" :size="18" aria-hidden="true" />
+              <ChevronRight v-else :size="18" aria-hidden="true" />
+              라운드 목록
+            </button>
+          </h2>
+          <button data-role="primary"
             class="text-base font-medium rounded-lg whitespace-nowrap disabled:opacity-40"
-            style="padding: 7px 14px; border: none; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
+            :class="{ invisible: !listOpen }"
+            style="padding: 7px 14px; cursor: pointer;"
             :disabled="openRoundLocked"
             @click="handleOpenRound"
           >+ 라운드 열기</button>
         </div>
 
-        <div class="flex flex-col gap-2">
+        <div v-show="listOpen" class="flex flex-col gap-2">
           <div
             v-for="r in rounds"
             :key="r.id"
-            class="rounded-xl transition-all"
+            class="panel rounded-xl transition-all"
             :style="{
-              background: 'var(--color-surface)',
               border: selected?.id === r.id ? '1px solid var(--color-brand-line-strong)' : '1px solid var(--color-line)',
-              boxShadow: 'var(--shadow-panel-flat)',
             }"
           >
             <!-- 클릭 영역 -->
@@ -49,12 +60,9 @@
 
               <div class="mt-1.5 flex items-center justify-start gap-2">
                 <span
-                  class="text-base font-medium"
+                  class="status-badge text-base font-medium"
+                  :data-status="r.status"
                   style="padding: 2px 10px; border-radius: 999px; white-space: nowrap;"
-                  :style="{
-                    background: r.status === 'OPEN' ? 'var(--color-success-tint)' : r.status === 'CLOSED' ? 'var(--color-brand-tint)' : 'var(--color-violet-tint)',
-                    color:      r.status === 'OPEN' ? 'var(--color-success-strong)' : r.status === 'CLOSED' ? 'var(--color-brand-strong)' : 'var(--color-violet)',
-                  }"
                 >
                   {{ roundStatusLabel(r.status) }}
                 </span>
@@ -93,40 +101,36 @@
         </div>
 
         <template v-else>
-          <div class="rounded-xl mb-5"
-            style="padding: 18px 22px; background: var(--color-surface); box-shadow: var(--shadow-panel);">
+          <div class="panel rounded-xl mb-5"
+            style="padding: 18px 22px;">
             <div class="flex items-center gap-3 flex-wrap">
               <span class="text-xl font-bold" style="color: var(--color-ink);">{{ selected.id }}차 라운드</span>
               <span
-                  class="text-base font-semibold"
-                  style="padding: 4px 14px; border: 1px solid; border-radius: 999px;"
-                  :style="{
-                    background:  selected.status === 'OPEN' ? 'var(--color-success-tint)' : selected.status === 'CLOSED' ? 'var(--color-brand-tint)' : 'var(--color-violet-tint)',
-                    color:       selected.status === 'OPEN' ? 'var(--color-success-strong)' : selected.status === 'CLOSED' ? 'var(--color-brand-strong)' : 'var(--color-violet)',
-                    borderColor: selected.status === 'OPEN' ? 'var(--color-success-line)' : selected.status === 'CLOSED' ? 'var(--color-brand-line)' : 'var(--color-violet-line)'
-                  }"
+                  class="status-badge text-base font-semibold border"
+                  :data-status="selected.status"
+                  style="padding: 4px 14px; border-radius: 999px;"
               >
                 {{ roundStatusLabel(selected.status) }}</span>
 
               <!-- 상태 액션 버튼 -->
               <template v-if="selected.status === 'OPEN'">
-                <button
+                <button data-role="danger"
                   class="text-base font-medium rounded-lg whitespace-nowrap disabled:opacity-40"
-                  style="padding: 4px 14px; border: 1px solid var(--color-danger-line-strong); background: var(--color-surface); color: var(--color-danger); cursor: pointer;"
+                  style="padding: 4px 14px; cursor: pointer;"
                   :disabled="roundActing"
                   @click="handleCloseRound(selected.id)"
                 >종료하기</button>
               </template>
               <template v-else-if="selected.status === 'CLOSED'">
-                <button
+                <button data-role="secondary"
                   class="text-base font-medium rounded-lg whitespace-nowrap disabled:opacity-40"
-                  style="padding: 4px 14px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-faint); cursor: pointer;"
+                  style="padding: 4px 14px; cursor: pointer;"
                   :disabled="roundActing"
                   @click="handleReopenRound(selected.id)"
                 >다시 열기</button>
-                <button
+                <button data-role="danger"
                   class="text-base font-medium rounded-lg whitespace-nowrap disabled:opacity-40"
-                  style="padding: 4px 14px; border: 1px solid var(--color-violet-line-strong); background: var(--color-surface); color: var(--color-violet); cursor: pointer;"
+                  style="padding: 4px 14px; cursor: pointer;"
                   :disabled="roundActing"
                   @click="handleFinalizeRound(selected.id)"
                 >마감하기</button>
@@ -151,8 +155,8 @@
           <!-- OPEN 라운드 담임 확정 현황 -->
           <div
             v-if="selected.status === 'OPEN' && confirmationStatus"
-            class="rounded-xl mb-5"
-            style="padding: 18px 22px; background: var(--color-surface); box-shadow: var(--shadow-panel);"
+            class="panel rounded-xl mb-5"
+            style="padding: 18px 22px;"
           >
             <p class="text-base font-semibold mb-3" style="color: var(--color-ink-soft); text-transform: uppercase; letter-spacing: 0.05em;">담임 입력 확정 현황</p>
             <template v-if="confirmationStatus.classes.filter(c => !c.confirmed).length === 0">
@@ -204,9 +208,9 @@
               <div v-if="selected.status === 'CLOSED'" class="flex items-center gap-3">
                 <span v-if="calcMsg" class="text-base font-medium"
                   :style="{ color: calcMsg.ok ? 'var(--color-success)' : 'var(--color-danger)' }">{{ calcMsg.text }}</span>
-                <button
+                <button data-role="primary"
                   class="text-base font-semibold rounded-lg whitespace-nowrap disabled:opacity-40"
-                  style="padding: 9px 18px; border: none; background: var(--color-indigo); color: var(--color-ink-invert); cursor: pointer;"
+                  style="padding: 9px 18px; cursor: pointer;"
                   :disabled="calcLoading || apps.length === 0"
                   @click="handleCalculate"
                 >{{ calcLoading ? '계산 중…' : '점수 전체 재계산' }}</button>
@@ -219,8 +223,7 @@
 
             <div v-for="(group, key) in appsByUniv" :key="key" class="mb-6">
               <h4 class="text-base font-semibold mb-3" style="color: var(--color-ink);">{{ key }}</h4>
-              <div class="rounded-xl overflow-hidden"
-                style="background: var(--color-surface); box-shadow: var(--shadow-panel);">
+              <div class="panel rounded-xl overflow-hidden">
                 <div class="overflow-x-auto">
                   <table style="border-collapse: collapse; table-layout: fixed; width: 100%; min-width: 910px;">
                     <colgroup>
@@ -250,7 +253,6 @@
                            지원하면 student_id 만으로는 이 묶음 안에서 중복된다 —
                            Vue 가 갱신 때 DOM 노드를 잘못 재사용한다(실제 데이터에서 확인). -->
                       <tr v-for="app in group" :key="`${app.student_id}-${app.track_id}`"
-                        class="hover:bg-slate-50"
                         style="border-bottom: 1px solid var(--color-line-soft); transition: background 0.1s;">
                         <td class="text-base" style="padding: 12px 18px; color: var(--color-ink-soft);">
                           <span v-if="app.is_enrolled">{{ app.grade }}학년 {{ app.class_no }}반 {{ app.seq_no }}번</span>
@@ -276,15 +278,15 @@
                               @keyup.esc="cancelDeptEdit"
                             />
                             <div class="flex gap-1.5 flex-wrap">
-                              <button
+                              <button data-role="primary" data-weak
                                 class="text-base whitespace-nowrap"
-                                style="flex: 0 0 auto; padding: 4px 10px; border: 1px solid var(--color-brand); border-radius: 6px; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
+                                style="flex: 0 0 auto; padding: 4px 10px; border-radius: 6px; cursor: pointer;"
                                 :disabled="savingDept || !editingDeptName.trim()"
                                 @click="saveDept(app)"
                               >저장</button>
-                              <button
+                              <button data-role="secondary"
                                 class="text-base whitespace-nowrap"
-                                style="flex: 0 0 auto; padding: 4px 10px; border: 1px solid var(--color-line-strong); border-radius: 6px; background: var(--color-surface); color: var(--color-ink-faint); cursor: pointer;"
+                                style="flex: 0 0 auto; padding: 4px 10px; border-radius: 6px; cursor: pointer;"
                                 :disabled="savingDept"
                                 @click="cancelDeptEdit"
                               >취소</button>
@@ -308,10 +310,10 @@
                         </td>
                         <td class="text-center" style="padding: 12px 18px;">
                           <span v-if="app.abandoned" class="text-base font-semibold" style="color: var(--color-danger);">포기됨</span>
-                          <button
+                          <button data-role="danger" data-weak
                             v-else-if="selected.status === 'FINALIZED' && app.recommended"
                             class="text-base rounded-lg whitespace-nowrap"
-                            style="padding: 5px 12px; border: 1px solid var(--color-danger-line-strong); background: var(--color-surface); color: var(--color-danger); cursor: pointer;"
+                            style="padding: 5px 12px; cursor: pointer;"
                             @click="handleAbandon(app)"
                           >포기하기</button>
                           <span v-else style="color: var(--color-ink-ghost);">-</span>
@@ -339,65 +341,57 @@
               라운드 종료 후 기초 데이터가 변경되어 <strong>표시된 총점·순위가 최신이 아닙니다.</strong>
               위의 "점수 전체 재계산"을 눌러 반영하세요. 재계산 전에는 추천 확정(수동·자동)과 라운드 마감이 차단됩니다.
             </div>
-            <div class="sticky top-0 z-10" style="padding: 10px 0; margin: -10px 0 6px;">
+            <div class="result-bar sticky top-0 z-10">
               <div class="flex items-center gap-3 mb-3 flex-wrap">
                 <select
                   v-model="selectedTrackId"
                   class="text-base rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
-                  style="border: 1px solid var(--color-line); padding: 9px 12px; color: var(--color-ink);"
+                  style="border: 1px solid var(--color-field-line); padding: 9px 12px; color: var(--color-ink);"
                 >
                   <option value="">전체 대학</option>
                   <option v-for="t in tracksInRound" :key="t.id" :value="t.id">
                     {{ t.univ_name }} {{ t.track_name }}
                   </option>
                 </select>
-                <button
+                <button data-role="secondary"
                   class="text-base font-medium rounded-lg whitespace-nowrap"
-                  style="padding: 9px 16px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-soft); cursor: pointer;"
+                  style="padding: 9px 16px; cursor: pointer;"
                   @click="refreshResults"
                 >새로고침</button>
                 <span style="color: var(--color-ink-ghost); user-select: none;">|</span>
-                <button
+                <button data-role="caution"
                   v-if="selected.status === 'CLOSED'"
                   class="text-base font-semibold rounded-lg whitespace-nowrap disabled:opacity-40"
-                  style="padding: 9px 16px; border: none; background: var(--color-caution); color: var(--color-ink-invert); cursor: pointer;"
+                  style="padding: 9px 16px; cursor: pointer;"
                   :disabled="autoRecommendActing"
                   @click="handleAutoRecommend"
                 >자동 추천 확정</button>
-                <button
+                <button data-role="secondary"
                   class="text-base font-medium rounded-lg whitespace-nowrap disabled:opacity-40"
-                  style="padding: 9px 16px; border: none; background: var(--color-emerald); color: var(--color-ink-invert); cursor: pointer;"
+                  style="padding: 9px 16px; cursor: pointer;"
                   :disabled="results.length === 0 || downloading"
                   @click="downloadExcel"
                 >이 라운드 지원자 명단</button>
-                <button
+                <button data-role="secondary"
                   class="text-base font-medium rounded-lg whitespace-nowrap disabled:opacity-40"
-                  style="padding: 9px 16px; border: none; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
+                  style="padding: 9px 16px; cursor: pointer;"
                   :disabled="selected.status !== 'FINALIZED' || downloadingSummary"
                   @click="downloadSummary"
                 >이 라운드 선발 현황</button>
               </div>
 
               <div v-if="results.length > 0" class="flex gap-2">
-                <button
+                <button :data-role="rankView === 'track' ? 'primary' : 'secondary'"
                   class="text-base font-medium rounded-lg whitespace-nowrap"
                   :style="{
                     padding: '6px 14px', cursor: 'pointer',
-                    border: '1px solid',
-                    borderColor: rankView === 'track' ? 'var(--color-brand)' : 'var(--color-line)',
-                    background: rankView === 'track' ? 'var(--color-brand)' : 'var(--color-surface)',
-                    color: rankView === 'track' ? 'var(--color-ink-invert)' : 'var(--color-ink-soft)',
                   }"
                   @click="rankView = 'track'"
                 >모집단위별 순위</button>
-                <button
+                <button :data-role="rankView === 'univ' ? 'primary' : 'secondary'"
                   class="text-base font-medium rounded-lg whitespace-nowrap"
                   :style="{
                     padding: '6px 14px', cursor: 'pointer',
-                    border: '1px solid',
-                    borderColor: rankView === 'univ' ? 'var(--color-brand)' : 'var(--color-line)',
-                    background: rankView === 'univ' ? 'var(--color-brand)' : 'var(--color-surface)',
-                    color: rankView === 'univ' ? 'var(--color-ink-invert)' : 'var(--color-ink-soft)',
                   }"
                   @click="rankView = 'univ'"
                 >대학 전체 순위</button>
@@ -405,7 +399,7 @@
             </div>
 
             <!-- 자동 추천 확정 결과 표시 -->
-            <div v-if="autoRecommendResult" class="mb-5 rounded-xl" style="padding: 16px 20px; background: var(--color-surface); box-shadow: var(--shadow-panel);">
+            <div v-if="autoRecommendResult" class="panel mb-5 rounded-xl" style="padding: 16px 20px;">
               <div v-if="autoRecommendScope" class="text-base mb-2" style="color: var(--color-ink-faint);">
                 처리 범위: {{ autoRecommendScope }}
               </div>
@@ -445,16 +439,15 @@
                     <template v-else>모집단위 정원 무제한</template>
                   </template>
                 </span>
-                <button
+                <button data-role="caution"
                   v-if="selected.status === 'CLOSED' && univAutoButtonKeys.has(key)"
                   class="text-base font-medium rounded-lg whitespace-nowrap disabled:opacity-40"
-                  style="padding: 6px 14px; border: 1px solid var(--color-caution-line-strong); background: var(--color-caution-soft); color: var(--color-caution-ink); cursor: pointer;"
+                  style="padding: 6px 14px; cursor: pointer;"
                   :disabled="autoRecommendActing"
                   @click="handleAutoRecommendUniv(group)"
                 >{{ group.univName }} 전체 자동 추천</button>
               </div>
-              <div class="rounded-xl overflow-hidden"
-                style="background: var(--color-surface); box-shadow: var(--shadow-panel);">
+              <div class="panel rounded-xl overflow-hidden">
                 <div class="overflow-x-auto">
                   <table style="border-collapse: collapse; table-layout: fixed; width: 100%; min-width: 1106px;">
                     <colgroup>
@@ -533,15 +526,15 @@
                                 @keyup.esc="cancelDeptEdit"
                               />
                               <div class="flex gap-1.5 flex-wrap">
-                                <button
+                                <button data-role="primary" data-weak
                                   class="text-base whitespace-nowrap"
-                                  style="flex: 0 0 auto; padding: 4px 10px; border: 1px solid var(--color-brand); border-radius: 6px; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
+                                  style="flex: 0 0 auto; padding: 4px 10px; border-radius: 6px; cursor: pointer;"
                                   :disabled="savingDept || !editingDeptName.trim()"
                                   @click="saveDept(r)"
                                 >저장</button>
-                                <button
+                                <button data-role="secondary"
                                   class="text-base whitespace-nowrap"
-                                  style="flex: 0 0 auto; padding: 4px 10px; border: 1px solid var(--color-line-strong); border-radius: 6px; background: var(--color-surface); color: var(--color-ink-faint); cursor: pointer;"
+                                  style="flex: 0 0 auto; padding: 4px 10px; border-radius: 6px; cursor: pointer;"
                                   :disabled="savingDept"
                                   @click="cancelDeptEdit"
                                 >취소</button>
@@ -563,18 +556,18 @@
                             <span v-if="r.abandoned" class="text-base font-semibold" style="color: var(--color-danger-ink);">포기됨</span>
                             <template v-else-if="r.recommended">
                               <span class="text-base font-semibold" style="color: var(--color-success-ink);">추천 확정됨</span>
-                              <button
+                              <button data-role="danger" data-weak
                                 v-if="selected.status === 'CLOSED'"
                                 class="text-base rounded-lg whitespace-nowrap disabled:opacity-40"
-                                style="padding: 3px 10px; border: 1px solid var(--color-danger-line-strong); background: var(--color-surface); color: var(--color-danger); cursor: pointer;"
+                                style="padding: 3px 10px; cursor: pointer;"
                                 :disabled="resultActing"
                                 @click="handleUnrecommend(r)"
                               >추천 취소</button>
                             </template>
-                            <button
+                            <button data-role="confirm" data-weak
                               v-else-if="selected.status === 'CLOSED' && !r.excluded"
                               class="text-base font-semibold rounded-lg whitespace-nowrap disabled:opacity-40"
-                              style="padding: 5px 12px; border: none; background: var(--color-success); color: var(--color-ink-invert); cursor: pointer;"
+                              style="padding: 5px 12px; cursor: pointer;"
                               :disabled="resultActing"
                               @click="handleRecommend(r)"
                             >추천 확정</button>
@@ -584,10 +577,10 @@
                             </div>
                           </td>
                           <td class="text-center" style="padding: 12px 18px;" @click.stop>
-                            <button
+                            <button data-role="danger" data-weak
                               v-if="r.recommended && !r.abandoned && selected.status === 'FINALIZED'"
                               class="text-base rounded-lg whitespace-nowrap"
-                              style="padding: 5px 12px; border: 1px solid var(--color-danger-line-strong); background: var(--color-surface); color: var(--color-danger); cursor: pointer;"
+                              style="padding: 5px 12px; cursor: pointer;"
                               @click="handleAbandon(r)"
                             >포기하기</button>
                             <span v-else style="color: var(--color-ink-ghost);">-</span>
@@ -596,18 +589,18 @@
                             <div class="flex flex-col items-center gap-1">
                             <template v-if="r.excluded">
                               <span class="text-base font-semibold" :title="r.excluded_reason" style="color: var(--color-caution-ink);">미선발</span>
-                              <button
+                              <button data-role="caution" data-weak
                                 v-if="selected.status === 'CLOSED'"
                                 class="text-base rounded-lg whitespace-nowrap disabled:opacity-40"
-                                style="padding: 3px 10px; border: 1px solid var(--color-caution-line-strong); background: var(--color-surface); color: var(--color-caution-ink); cursor: pointer;"
+                                style="padding: 3px 10px; cursor: pointer;"
                                 :disabled="resultActing"
                                 @click="handleClearExclusion(r)"
                               >미선발 해제</button>
                             </template>
-                            <button
+                            <button data-role="caution" data-weak
                               v-else-if="selected.status === 'CLOSED'"
                               class="text-base rounded-lg whitespace-nowrap disabled:opacity-40"
-                              style="padding: 5px 12px; border: 1px solid var(--color-caution-line-strong); background: var(--color-surface); color: var(--color-caution-ink); cursor: pointer;"
+                              style="padding: 5px 12px; cursor: pointer;"
                               :disabled="resultActing"
                               @click="startExclude(r)"
                             >미선발 처리</button>
@@ -670,14 +663,14 @@
           @keyup.enter="confirmExclude"
         />
         <div class="flex justify-end gap-2 mt-5">
-          <button
+          <button data-role="secondary"
             class="text-base rounded-lg whitespace-nowrap"
-            style="padding: 9px 18px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-faint); cursor: pointer;"
+            style="padding: 9px 18px; cursor: pointer;"
             @click="showExcludeModal = false"
           >취소</button>
-          <button
+          <button data-role="caution"
             class="text-base font-semibold rounded-lg whitespace-nowrap disabled:opacity-40"
-            style="padding: 9px 18px; border: none; background: var(--color-caution); color: var(--color-ink-invert); cursor: pointer;"
+            style="padding: 9px 18px; cursor: pointer;"
             :disabled="!excludeReasonDraft.trim() || resultActing"
             @click="confirmExclude"
           >{{ resultActing ? '처리 중...' : '미선발 확정' }}</button>
@@ -709,7 +702,7 @@
           <div class="overflow-x-auto">
             <table class="w-full min-w-max" style="border-collapse: collapse;">
               <thead>
-                <tr style="background: var(--color-surface-sunken); border-bottom: 1px solid var(--color-line); position: sticky; top: 0;">
+                <tr class="solid" style="background: var(--color-surface-sunken); border-bottom: 1px solid var(--color-line); position: sticky; top: 0;">
                   <th class="text-base font-semibold text-left" style="padding: 11px 16px; color: var(--color-ink-soft); width: 110px;">학년/반</th>
                   <th class="text-base font-semibold text-left" style="padding: 11px 16px; color: var(--color-ink-soft); width: 140px;">학생코드</th>
                   <th class="text-base font-semibold text-left" style="padding: 11px 16px; color: var(--color-ink-soft); width: 100px;">이름</th>
@@ -735,9 +728,9 @@
           </div>
         </div>
         <div class="flex justify-end mt-5">
-          <button
+          <button data-role="secondary"
             class="text-base font-semibold rounded-lg"
-            style="padding: 9px 20px; border: none; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
+            style="padding: 9px 20px; cursor: pointer;"
             @click="showUndecidedModal = false"
           >닫기</button>
         </div>
@@ -764,6 +757,7 @@ import {
 } from '../../api/admin.js'
 import HelpBox from '../common/HelpBox.vue'
 import { dialog } from '../common/dialog.js'
+import { ChevronDown, ChevronRight } from 'lucide-vue-next'
 import { roundStatusLabel } from '../../data/roundStatus.js'
 import { formatScore } from '../../utils/scorePreviewShared.js'
 import { buildResultsView, buildTrackQuotaMap, sortGroups } from '../../logic/rankResults.js'
@@ -789,6 +783,8 @@ const refreshSidebarRound = inject('refreshRound', () => {})
 
 const rounds  = ref([])
 const selected = ref(null)
+// 라운드 목록 접기. 화면 상태일 뿐이라 저장하지 않는다.
+const listOpen = ref(true)
 const view    = ref('apps')
 const loading = ref(false)
 

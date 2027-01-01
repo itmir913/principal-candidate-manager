@@ -7,8 +7,8 @@
        하고 있었다 — 왼쪽 기본 제목이 오른쪽 제품명과 사실상 같은 문구였기 때문이다.
        그래서 지정 전에는 왼쪽에 제품명 한 줄만 두고 설명 줄은 그리지 않는다. -->
   <div
-    class="rounded-xl"
-    style="padding: 20px 24px; background: var(--color-surface); box-shadow: var(--shadow-panel);"
+    class="panel rounded-xl"
+    style="padding: 20px 24px;"
   >
     <!-- 두 열의 줄 수가 다르다(왼쪽 최대 3줄, 오른쪽 2줄). 위로 붙이면 오른쪽 아래가 크게
          비어 카드 절반의 여백이 어긋나 보인다 — 넓은 화면에서는 세로 가운데로 맞춘다.

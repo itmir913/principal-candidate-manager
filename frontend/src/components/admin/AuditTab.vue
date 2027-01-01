@@ -8,9 +8,9 @@
         <h1 class="text-2xl font-semibold" style="color: var(--color-ink); margin: 0;">감사 기록</h1>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <button
+        <button data-role="secondary"
           class="flex items-center gap-1.5 text-base font-medium rounded-lg disabled:opacity-40"
-          style="padding: 9px 16px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-soft); cursor: pointer;"
+          style="padding: 9px 16px; cursor: pointer;"
           :disabled="downloading"
           @click="dlAll"
         >전체 목록 다운로드</button>
@@ -23,7 +23,7 @@
     <div class="flex flex-wrap items-center gap-2 mb-4">
       <select
         v-model.number="filterRound"
-        class="text-base rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 border border-slate-200 py-2 pl-3 pr-8 text-slate-800 bg-surface"
+        class="text-base rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 border border-field-line py-2 pl-3 pr-8 text-slate-800 bg-surface"
       >
         <option :value="null">전체 라운드</option>
         <option v-for="r in rounds" :key="r.id" :value="r.id">{{ r.id }}차 라운드</option>
@@ -31,7 +31,7 @@
 
       <select
         v-model="filterAction"
-        class="text-base rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 border border-slate-200 py-2 pl-3 pr-8 text-slate-800 bg-surface"
+        class="text-base rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 border border-field-line py-2 pl-3 pr-8 text-slate-800 bg-surface"
       >
         <option value="">전체 작업 유형</option>
         <option v-for="(label, key) in AUDIT_ACTION_LABELS" :key="key" :value="key">{{ label }}</option>
@@ -39,7 +39,7 @@
 
       <select
         v-model="filterClass"
-        class="text-base rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 border border-slate-200 py-2 pl-3 pr-8 text-slate-800 bg-surface"
+        class="text-base rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 border border-field-line py-2 pl-3 pr-8 text-slate-800 bg-surface"
       >
         <option value="">전체 학급</option>
         <option v-for="c in classes" :key="`${c.grade}-${c.class_no}`" :value="`${c.grade}-${c.class_no}`">
@@ -47,8 +47,8 @@
         </option>
       </select>
 
-      <button
-        class="text-base font-medium rounded-lg px-[18px] py-2 bg-brand text-ink-invert hover:bg-blue-700 transition-colors"
+      <button data-role="primary"
+        class="text-base font-medium rounded-lg px-[18px] py-2 transition-colors"
         @click="load()"
       >조회</button>
 
@@ -62,8 +62,7 @@
     </div>
 
     <!-- 테이블 -->
-    <div class="rounded-xl overflow-hidden mb-4"
-      style="background: var(--color-surface); box-shadow: var(--shadow-panel);">
+    <div class="panel rounded-xl overflow-hidden mb-4">
       <div class="overflow-x-auto">
         <table class="w-full" style="border-collapse: collapse; table-layout: fixed; min-width: 1040px;">
           <colgroup>
@@ -88,7 +87,6 @@
           </thead>
           <tbody>
             <tr v-for="row in auditPage.rows" :key="row.id"
-              class="hover:bg-slate-50"
               style="border-bottom: 1px solid var(--color-line-soft); transition: background 0.1s;">
               <td class="text-base font-mono" style="padding: 13px 20px; color: var(--color-ink-soft); white-space: nowrap;">{{ fmtDt(row.at) }}</td>
               <td class="text-base" style="padding: 13px 20px; color: var(--color-ink); white-space: nowrap;">{{ fmtActor(row) }}</td>
@@ -112,9 +110,9 @@
 
     <!-- 페이지 내비게이션 -->
     <div v-if="auditPage.total > 0" class="flex items-center justify-center gap-4">
-      <button
+      <button data-role="secondary"
         class="text-base rounded-lg disabled:opacity-40 disabled:cursor-not-allowed"
-        style="padding: 8px 18px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-soft); cursor: pointer;"
+        style="padding: 8px 18px; cursor: pointer;"
         :disabled="auditPage.page <= 1"
         @click="load(auditPage.page - 1)"
       >&lt; 이전</button>
@@ -122,9 +120,9 @@
         {{ auditPage.page }} / {{ Math.ceil(auditPage.total / auditPage.per_page) }} 페이지
         (총 {{ auditPage.total }}건)
       </span>
-      <button
+      <button data-role="secondary"
         class="text-base rounded-lg disabled:opacity-40 disabled:cursor-not-allowed"
-        style="padding: 8px 18px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-soft); cursor: pointer;"
+        style="padding: 8px 18px; cursor: pointer;"
         :disabled="auditPage.page >= Math.ceil(auditPage.total / auditPage.per_page)"
         @click="load(auditPage.page + 1)"
       >다음 &gt;</button>

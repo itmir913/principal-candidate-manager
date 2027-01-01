@@ -58,51 +58,51 @@
         <!-- 버튼 -->
         <div class="flex gap-2 justify-end mt-6">
           <!-- alert: 확인 하나 -->
-          <button
+          <button data-role="primary"
             v-if="s.kind === 'alert'"
             ref="primaryBtn"
             class="text-base font-semibold rounded-lg"
-            style="padding: 9px 20px; border: none; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
+            style="padding: 9px 20px; cursor: pointer;"
             @click="settleDialog(true)"
           >{{ s.confirmText }}</button>
 
           <template v-else>
-            <button
+            <button data-role="secondary"
               ref="cancelBtn"
               class="text-base rounded-lg"
-              style="padding: 9px 20px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink-faint); cursor: pointer;"
+              style="padding: 9px 20px; cursor: pointer;"
               @click="settleDialog(false)"
             >{{ s.cancelText }}</button>
 
             <!-- normal: 파란 배경 -->
-            <button
+            <button data-role="primary"
               v-if="s.level === 'normal'"
               class="text-base font-semibold rounded-lg"
-              style="padding: 9px 20px; border: none; background: var(--color-brand); color: var(--color-ink-invert); cursor: pointer;"
+              style="padding: 9px 20px; cursor: pointer;"
               @click="settleDialog(true)"
             >{{ s.confirmText }}</button>
 
             <!-- warn: 흰 배경 + 빨간 테두리 -->
-            <button
+            <button data-role="danger" data-weak
               v-else-if="s.level === 'warn'"
               class="text-base font-semibold rounded-lg"
-              style="padding: 9px 20px; border: 1px solid var(--color-danger-line-strong); background: var(--color-surface); color: var(--color-danger); cursor: pointer;"
+              style="padding: 9px 20px; cursor: pointer;"
               @click="settleDialog(true)"
             >{{ s.confirmText }}</button>
 
             <!-- danger 1단계: 흰 배경 + 빨간 테두리 → 누르면 2단계 진입 -->
-            <button
+            <button data-role="danger" data-weak
               v-else-if="s.step === 1"
               class="text-base font-semibold rounded-lg"
-              style="padding: 9px 20px; border: 1px solid var(--color-danger-line-strong); background: var(--color-surface); color: var(--color-danger); cursor: pointer;"
+              style="padding: 9px 20px; cursor: pointer;"
               @click="s.step = 2"
             >{{ s.confirmText }}</button>
 
             <!-- danger 2단계: 빨간 배경 최종 실행 -->
-            <button
+            <button data-role="danger"
               v-else
               class="text-base font-semibold rounded-lg"
-              style="padding: 9px 20px; border: none; background: var(--color-danger); color: var(--color-ink-invert); cursor: pointer;"
+              style="padding: 9px 20px; cursor: pointer;"
               @click="settleDialog(true)"
             >{{ s.finalConfirmText }}</button>
           </template>

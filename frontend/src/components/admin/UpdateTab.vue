@@ -9,19 +9,19 @@
 
     <!-- 데이터 백업 및 복원 -->
     <div
-      class="rounded-xl mb-6"
-      style="border: 1px solid var(--color-line); background: var(--color-surface); overflow: hidden;"
+      class="panel rounded-xl mb-6"
+      style="overflow: hidden;"
     >
       <div class="px-6 py-4 flex items-center justify-between" style="border-bottom: 1px solid var(--color-line-soft);">
         <div class="flex items-center gap-2">
           <Database :size="16" style="color:var(--color-ink-faint);" />
           <h2 class="text-base font-semibold" style="color: var(--color-ink);">데이터 백업 및 복원</h2>
         </div>
-        <button
+        <button data-role="secondary"
           @click="downloadBackup"
           :disabled="downloading"
           class="flex items-center gap-1.5 text-base font-medium disabled:opacity-40"
-          style="background:var(--color-brand);border:none;border-radius:8px;padding:7px 14px;cursor:pointer;color:var(--color-ink-invert);"
+          style="border-radius:8px; padding:7px 14px; cursor:pointer;"
         >
           <Download :size="14" />
           {{ downloading ? '다운로드 중...' : '백업 파일 다운로드' }}
@@ -121,27 +121,27 @@
 
     <!-- 버전 상태 카드 -->
     <div
-      class="rounded-xl mb-6"
-      style="border: 1px solid var(--color-line); background: var(--color-surface); overflow: hidden;"
+      class="panel rounded-xl mb-6"
+      style="overflow: hidden;"
     >
       <div class="px-6 py-4 flex items-center justify-between" style="border-bottom: 1px solid var(--color-line-soft);">
         <h2 class="text-base font-semibold" style="color: var(--color-ink);">버전 정보</h2>
         <div class="flex items-center gap-2">
-          <a
+          <a data-role="secondary"
             v-if="!loading && !error && !isLatest && releaseUrl"
             :href="releaseUrl"
             target="_blank"
             rel="noopener noreferrer"
             class="flex items-center gap-1.5 text-base font-medium"
-            style="background:var(--color-brand);border:none;border-radius:8px;padding:7px 14px;cursor:pointer;color:var(--color-ink-invert);text-decoration:none;"
+            style="border-radius:8px; padding:7px 14px; cursor:pointer; text-decoration:none;"
           >
             <Download :size="14" /> 최신 버전 다운로드
           </a>
-          <button
+          <button data-role="secondary"
             @click="checkUpdate"
             :disabled="loading"
             class="flex items-center gap-1.5 text-base disabled:opacity-40"
-            style="background:none;border:1px solid var(--color-line);border-radius:8px;padding:7px 14px;cursor:pointer;color:var(--color-ink-faint);"
+            style="border-radius:8px; padding:7px 14px; cursor:pointer;"
           >
             <RefreshCw :size="14" /> 다시 확인
           </button>
@@ -207,8 +207,8 @@
     <!-- 업데이트 방법 (업데이트가 있거나, 자동 확인 자체에 실패했을 때) -->
     <div
         v-if="!loading && (error || !isLatest)"
-        class="rounded-xl mb-6"
-        style="border: 1px solid var(--color-line); background: var(--color-surface); overflow: hidden;"
+        class="panel rounded-xl mb-6"
+        style="overflow: hidden;"
     >
       <div class="px-6 py-4" style="border-bottom: 1px solid var(--color-line-soft);">
         <h2 class="text-base font-semibold" style="color: var(--color-ink);">업데이트 방법</h2>
@@ -261,8 +261,8 @@
     <!-- 최신 릴리스 노트 -->
     <div
       v-if="!loading && !error && releaseNotes"
-      class="rounded-xl mb-6"
-      style="border: 1px solid var(--color-line); background: var(--color-surface); overflow: hidden;"
+      class="panel rounded-xl mb-6"
+      style="overflow: hidden;"
     >
       <div class="px-6 py-4 flex items-center justify-between" style="border-bottom: 1px solid var(--color-line-soft);">
         <h2 class="text-base font-semibold" style="color: var(--color-ink);">

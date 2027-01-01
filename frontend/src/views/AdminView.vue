@@ -52,7 +52,8 @@
           :key="item.key"
           @click="active = item.key"
           :title="item.label"
-          class="w-full rounded-lg text-base transition-all duration-150"
+          :data-active="active === item.key || undefined"
+          class="nav-item w-full rounded-lg text-base transition-all duration-150"
           :style="{
             display: 'flex',
             alignItems: 'center',
@@ -62,8 +63,6 @@
             border: 'none',
             cursor: 'pointer',
             fontWeight: active === item.key ? '600' : '400',
-            color: active === item.key ? 'var(--color-brand-strong)' : 'var(--color-ink-faint)',
-            background: active === item.key ? 'var(--color-brand-soft)' : 'transparent',
           }"
         >
           <span class="relative flex-shrink-0 flex">
@@ -80,7 +79,8 @@
           :key="item.key"
           @click="active = item.key"
           :title="item.label"
-          class="w-full rounded-lg text-base transition-all duration-150"
+          :data-active="active === item.key || undefined"
+          class="nav-item w-full rounded-lg text-base transition-all duration-150"
           :style="{
             display: 'flex',
             alignItems: 'center',
@@ -90,8 +90,6 @@
             border: 'none',
             cursor: 'pointer',
             fontWeight: active === item.key ? '600' : '400',
-            color: active === item.key ? 'var(--color-brand-strong)' : 'var(--color-ink-faint)',
-            background: active === item.key ? 'var(--color-brand-soft)' : 'transparent',
           }"
         >
           <span class="relative flex-shrink-0 flex">
@@ -125,7 +123,7 @@
         <!-- 펼침: 정보 카드 -->
         <div
           v-else
-          style="background: var(--color-surface-warm); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px;"
+          style="padding: 6px 8px; display: flex; flex-direction: column; gap: 10px;"
         >
           <!-- 라운드 상태 -->
           <div class="flex items-center gap-2 pb-2" style="border-bottom: 1px solid var(--color-line-warm);">
@@ -197,7 +195,7 @@
               type="password"
               autocomplete="current-password"
               class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-              style="border: 1px solid var(--color-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
+              style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
             />
           </div>
           <div>
@@ -207,7 +205,7 @@
               type="password"
               autocomplete="new-password"
               class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-              style="border: 1px solid var(--color-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
+              style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
             />
           </div>
           <div>
@@ -217,23 +215,23 @@
               type="password"
               autocomplete="new-password"
               class="w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-              style="border: 1px solid var(--color-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
+              style="border: 1px solid var(--color-field-line); border-radius: 8px; padding: 10px 14px; box-sizing: border-box;"
               @keyup.enter="changePw"
             />
           </div>
         </div>
         <p v-if="pwError" class="text-base text-red-500 mb-3">{{ pwError }}</p>
         <div class="flex gap-2 justify-end">
-          <button
+          <button data-role="secondary"
             @click="closePwModal"
             class="text-base"
-            style="padding: 10px 20px; border-radius: 8px; border: 1px solid var(--color-line); background: var(--color-surface); cursor: pointer; color: var(--color-ink-faint);"
+            style="padding: 10px 20px; border-radius: 8px; cursor: pointer;"
           >취소</button>
-          <button
+          <button data-role="primary"
             :disabled="!currentPw || !newPw || !confirmPw || pwLoading"
             @click="changePw"
             class="text-base font-semibold disabled:opacity-40"
-            style="padding: 10px 20px; border-radius: 8px; border: none; background: var(--color-brand); cursor: pointer; color: var(--color-ink-invert);"
+            style="padding: 10px 20px; border-radius: 8px; cursor: pointer;"
           >{{ pwLoading ? '변경 중...' : '변경' }}</button>
         </div>
       </div>
